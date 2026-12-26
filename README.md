@@ -2,6 +2,16 @@
 
 **An offline survival horror game for Android by DEADBOLT**
 
+## [Download CLOCK OUT v25 for Android (APK · 342 MB)](https://github.com/RIZWANNAVEED/CLOCK-OUT-Public/releases/download/v25/CLOCK-OUT-Overtime-v25-final.apk)
+
+Requires Android 7.1 or newer and an ARM64 device. [Release notes and SHA-256 checksum](https://github.com/RIZWANNAVEED/CLOCK-OUT-Public/releases/tag/v25)
+
+1. Tap the download link on your phone and open the APK from **Downloads**.
+2. If Android asks, allow this browser or file manager to install the APK. Tap **Install** or **Update**.
+3. Open **CLOCK OUT**, turn your phone to landscape and select **New Game** or **Continue**. You can play offline.
+
+## Story
+
 Ayaan Malik promised his family he would be home early. By the time he leaves his desk, the office is in lockdown. Getting home means slipping past infected colleagues, finding a way through the building with Sana Iqbal, and crossing a city in the rain.
 
 ![Ayaan and Sana in the conference room](Docs/References/RescueContinuity/Conference.png)
@@ -34,7 +44,7 @@ Choose **Easy**, **Medium** or **Hard** when starting a new story. Medium preser
 
 **Android 1.0.25 · version code 25 · ARM64 · landscape**
 
-The local build passed signature verification with the same certificate as v24. Physical device testing is pending. APKs are kept outside Git.
+The release APK passed signature verification with the same certificate as v24. Physical device testing is pending.
 
 ## Run in Unity
 
