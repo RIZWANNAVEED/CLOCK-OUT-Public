@@ -19,11 +19,28 @@ Load **09 The Run Home → Society gate** if that stop is unlocked. Climb, walk 
 | 09 | The Run Home | 16–18 |
 | 10 | The Broken Promise | 23 entrance, 24 upstairs, 25 complete |
 
+## Door connections
+
+| Floor | Hall X | Destination |
+| --- | ---: | --- |
+| Left hall | −16 | Drawing room |
+| Left hall | −8 | Kitchen |
+| Left hall | −5.15 | TV lounge left |
+| Right hall | +5.15 | TV lounge right |
+| Right hall | +8 | Bathroom |
+| Right hall | +16 | Guest bedroom |
+| Right hall | +20 to +27 | Stairs to upper hall after five searches |
+| Upper | +32 | Children's bedroom |
+| Upper | +40 | Study |
+| Upper | +48 | Master bedroom, original letter and scored struggle only |
+
+The lounge is unlocked. The left and right halls end at their respective lounge doors. To change wings, enter the lounge, cross it and exit through the opposite door. Holding a movement key cannot switch wings. The kitchen inspection is now at the broken cup by the sink. The six ordinary rooms share the household keys. The door anchor is the same on both faces. The hall arrival is 0.76 units left of the anchor except at the right lounge door, where it is 0.76 units right. Re-entry reverses the direction.
+
 ## Testing the house
 
-1. Inspect the fallen photograph. Try a locked door, open the living room drawer and wait for Take Keys. A second tap during opening must leave the keys inside.
-2. Unlock and inspect the drawing room, kitchen, guest bedroom and bathroom. Return through each doorway. Use Up at the staircase after all five checks.
-3. Visit the children's bedroom and study. A folded letter lies outside the closed master bedroom. Use **Read Letter**. Read five pages with Next and the back arrow. Left and right also turn pages. Continue is available on the last page only after twenty unpaused seconds of readable paper. Use a new tap, Space, E or Enter when ready. The old pressure meter has been retired.
+1. Inspect the fallen photograph in the TV lounge. Walk to either side, use **Exit Room** and try a locked hall door. Return via that hall’s **TV Lounge** door, open the lounge drawer and wait for Take Keys. A second tap during opening must leave the keys inside.
+2. Unlock and inspect the drawing room, kitchen, guest bedroom and bathroom. Walk left to the inner door and press **Exit Room**. Use E, Space or a new tap. Holding a direction against a wall never triggers travel. Use Up at the staircase after all five checks.
+3. Visit the children's bedroom and study. A folded letter lies outside the closed master bedroom. Use **Read Letter**. Read five pages with Next and the back arrow. Left and right also turn pages. Use **Skip** or S to dismiss early. **Continue** is available immediately on the final page. There is no minimum reading time or automatic dismissal. Use a new tap, Space, E or Enter when ready. The old pressure meter has been retired.
 4. Wait for **Open**. Use E, Space, Enter or the on-screen button. Each of six timed attempts accepts one optional accent. The song carries the scene forward with or without input. There is no deadline, failure or mode-dependent tuning.
 5. Only the last action opens the bedroom. The original family reveal, memories, embrace, bedside photograph, final words and credits follow. Only reaching Complete after the credits records slot 25.
 
@@ -55,7 +72,7 @@ Run **Check The Broken Promise** for the scripted route and **Record Sang Banay 
 
 ## Performance and staging
 
-The road and porch use the Chapter 09 colony plate. Inside, each room shares its hall doorway's world coordinate. A hinged leaf and near jamb frame the cutaway. The house shader clips the room and occupants to that opening. Two room atlases supply the interior plates. Hall consoles and pilasters have separate depth. The stair rig advances over 22 treads with alternating plant and lift targets behind a masked copy of the original banister.
+The road and porch use the Chapter 09 colony plate. Inside, each room shares its hall doorway's world coordinate. The hallways and door returns use continuous plaster walls with low skirting. The door frames remain fixed while the carved leaves swing. At the open threshold the view cuts to the matching doorway, preserving world X and walking direction. FinaleStage enables the current interior or the halls, then confines the smoothed camera to the plate and its door returns. The house shader handles the front entrance, stone joins, stair rail and special master reveal. Run **Check house coverage** in a separate Play session for the [paired doors review](References/HouseDoors/README.md). The stair rig advances over 22 treads with alternating plant and lift targets behind a masked copy of the original banister.
 
 The note starts on the floor. Pickup, Letter and Grief precede Knock. The same paper lowers from Ayaan’s hands before he approaches the door. The camera follows his face and hands. Arm targets use the existing sleeve and forearm lengths. Body language carries the reaction. There is no facial blendshape rig or recorded sob performance. The rain mix recedes under the letter and reveal.
 

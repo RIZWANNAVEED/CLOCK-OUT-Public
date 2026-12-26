@@ -244,6 +244,18 @@ namespace ClockOut.Editor
                 var run=new FinaleRun(Campaign.House);
                 foreach(var key in keys)
                 {
+                    if(hz==30 && run.CanContinue && key.act)
+                    {
+                        for(int i=0;i<400;i++)run.Tick(.08f,default);
+                        Check(!run.Read && run.CanContinue,"no automatic close");
+                    }
+                    if(hz==24 && run.State==Beat.Letter)
+                    {
+                        Check(run.Page==0 && !run.Read,"first page");
+                        run.Tick(.01f,new HouseInput{skipLetter=true});
+                        Check(run.Scored && run.SongTime==0,"immediate skip");
+                        break;
+                    }
                     var input=key;
                     for(float left=.08f;left>.000001f;)
                     {
@@ -271,7 +283,107 @@ namespace ClockOut.Editor
         {
             var e=Play(host,false);while(e.MoveNext()){}
         }
-        static IEnumerator Play(Overtime host,bool record,Touchscreen screen=null,List<HouseInput> tape=null)
+        [UnityEditor.MenuItem("CLOCK OUT/Check house coverage")]
+        public static void Coverage()
+        {
+            var host=UnityEngine.Object.FindFirstObjectByType<Overtime>();
+            if(Application.isPlaying && !host.ManualAdvance)host.StartCoroutine(Viewports(host));
+        }
+        static IEnumerator Viewports(Overtime host)
+        {
+            float volume=AudioListener.volume;
+            bool background=Application.runInBackground;
+            try
+            {
+                host.ManualAdvance=true;AudioListener.volume=0;Application.runInBackground=true;
+                int frames=0;
+                foreach(var (w,h) in new[]{(1280,720),(1920,1080),(2160,1080),(2340,1080),
+                    (2400,1080),(2520,1080),(2048,1536)})
+                {
+                    Status="Checking "+w;
+                    host.ReviewFinale(23);
+                    var camera=GameObject.Find("House camera").GetComponent<Camera>();
+                    var root=camera.transform.parent;
+                    var hall=root.Find("Connected halls");
+                    var stairs=hall.Find("Stairwell").GetComponent<SpriteRenderer>();
+                    var target=RenderTexture.GetTemporary(w,h,24);
+                    var previous=RenderTexture.active;
+                    string folder="Library/HouseWings/"+w+"/";
+                    Directory.CreateDirectory(folder);
+                    var r=host.Finale;
+                    int frame=0;
+                    void Inspect(string shot)
+                    {
+                        if(shot==null)
+                        {
+                            frames++;frame++;
+                            var eye=camera.transform.position;
+                            float y=camera.orthographicSize,x=y*camera.aspect;
+                            Check(Mathf.Abs(camera.aspect-w/(float)h)<.001f,"aspect");
+                            if(!hall.gameObject.activeSelf)
+                            {
+                                if(r.Entry<1)return;
+                                int id=(int)r.Room;
+                                string name=FinaleRun.Rooms[id];
+                                var room=root.Find(id==7?name:name+" interior/"+name).GetComponent<SpriteRenderer>();
+                                var bounds=room.bounds;
+                                if(id!=7)
+                                    foreach(var child in room.transform.parent.GetComponentsInChildren<SpriteRenderer>())
+                                        if(child.name=="Door floor")bounds.Encapsulate(child.bounds);
+                                Check(room.gameObject.activeInHierarchy && room.enabled,"room enabled");
+                                Check(eye.x-x>=bounds.min.x && eye.x+x<=bounds.max.x &&
+                                    eye.y-y>=bounds.min.y && eye.y+y<=bounds.max.y,"room bounds "+r.Room+" "+r.State);
+                            }
+                            else
+                            {
+                                Check(r.Passage<1 && r.State<Beat.Reunion,"hall leak "+r.State);
+                                var bounds=stairs.bounds;
+                                if(r.Entry>=1)
+                                {
+                                    Check(eye.x-x>=-20 && eye.x+x<=52,"hall ends");
+                                    if(!r.Upstairs)Check(r.LeftWing?eye.x+x<0:eye.x-x>0,"opposite wing visible");
+                                    if(eye.x-x<bounds.min.x)Check(eye.y+y<3.5f && eye.y-y>-.52f,"lower "+r.State);
+                                    if(eye.x+x>bounds.max.x)Check(eye.y-y>FinaleRun.Height-.85f,"upper "+r.State);
+                                    if(eye.x-x<bounds.max.x)Check(eye.y+y<=bounds.max.y,"stair top");
+                                }
+                            }
+                            if(w!=1280)return;
+                            if(r.State==Beat.Climb || r.State==Beat.Enter || (r.Room==FinaleRun.Site.Guest || r.Room==FinaleRun.Site.Living) &&
+                                (r.State==Beat.Unlock || r.State==Beat.Return))shot="Motion"+frame.ToString("D4");
+                            else return;
+                        }
+                        if(w!=1280 && w!=2520 && w!=2048 && shot!="KitchenRight")return;
+                        camera.Render();
+                        RenderTexture.active=target;
+                        var image=new Texture2D(w,h,TextureFormat.RGB24,false);
+                        image.ReadPixels(new Rect(0,0,w,h),0,0,false);
+                        File.WriteAllBytes(folder+shot+".jpg",image.EncodeToJPG(90));
+                        UnityEngine.Object.DestroyImmediate(image);
+                        RenderTexture.active=previous;
+                    }
+                    try
+                    {
+                        camera.targetTexture=target;camera.aspect=w/(float)h;
+                        var route=Play(host,false,inspect:Inspect);
+                        while(route.MoveNext())yield return route.Current;
+                    }
+                    finally
+                    {
+                        camera.targetTexture=null;camera.ResetAspect();RenderTexture.active=previous;
+                        RenderTexture.ReleaseTemporary(target);
+                    }
+                    host.ReviewFinale(24);
+                    Check(host.Finale.Upstairs && host.Finale.GroundDone && !host.Finale.Read,"restore");
+                    yield return null;
+                }
+                Status="PASS seven house viewports, "+frames+" frames";
+            }
+            finally
+            {
+                host.ManualAdvance=false;Application.runInBackground=background;AudioListener.volume=volume;
+            }
+        }
+        static IEnumerator Play(Overtime host,bool record,Touchscreen screen=null,List<HouseInput> tape=null,Action<string> inspect=null)
         {
             var r=host.Finale;
             void Step(HouseInput k=default)
@@ -279,6 +391,7 @@ namespace ClockOut.Editor
                 tape?.Add(k);
                 float x=r.X,y=r.Y;
                 host.HouseStep(.08f,k);
+                inspect?.Invoke(null);
                 Check(Mathf.Abs(r.X-x)<.35f && Mathf.Abs(r.Y-y)<.16f,"displacement "+r.State);
                 if(!r.Read || r.Attempts<6)Check(r.Opening==0 && r.State<Beat.Give,"premature room");
             }
@@ -303,52 +416,131 @@ namespace ClockOut.Editor
                 Step(host.ReadHouse());
             }
             Check(r!=null && r.Save==23,"handoff");
-            Wait(21);if(record)yield return Shot("Arrival");
+            Wait(21);inspect?.Invoke("Arrival");if(record)yield return Shot("Arrival");
             Reach(Beat.Outside);Step(press);Wait(11);if(record)yield return Shot("FrontDoor");
             Wait(8);if(record)yield return Shot("Entrance");
-            Reach(Beat.Hall);Wait(5);
+            Reach(Beat.Room);Wait(5);
+            inspect?.Invoke("Living");
             if(record)yield return Shot("Living");
             Walk(-1.32f);Step(press);Wait(11);if(record)yield return Shot("Photo");
+            Reach(Beat.Room);
+            void Wall(int dir,string side)
+            {
+                var key=new HouseInput{left=dir<0,right=dir>0};
+                for(int n=0;n<110;n++)Step(key);
+                float x=r.X;
+                for(int n=0;n<66;n++)Step(key);
+                Check(r.State==Beat.Room && r.Inside && r.X==x && r.Speed==0 && r.Action=="EXIT ROOM","solid "+side);
+                inspect?.Invoke(side);
+                Step(press);Wait(10);inspect?.Invoke(side+"Open");
+                Reach(Beat.Hall);
+                for(int i=0;i<6;i++)Step(new HouseInput{held=true});
+                Check(r.State==Beat.Hall && r.Door==0 && Mathf.Abs(r.X-dir*(FinaleRun.LoungeDoor+.76f))<.02f,"arrival "+side);
+                inspect?.Invoke(side+"Hall");
+                for(int n=0;n<86;n++)Step(new HouseInput{left=dir>0,right=dir<0});
+                Check(r.State==Beat.Hall && r.Speed==0 && r.Door==0 &&
+                    Mathf.Abs(r.X-dir*FinaleRun.LoungeDoor)<.01f,"independent "+side);
+                inspect?.Invoke(side+"End");
+                Step(press);Reach(Beat.Room);Wait(6);
+                Check(r.Room==FinaleRun.Site.Living && r.Visited(0) && Mathf.Sign(r.X)==dir,"lounge return "+side);
+            }
+            if(inspect!=null)
+            {
+                Wall(-1,"Left");yield return null;Wall(1,"Right");yield return null;
+            }
+            Walk(-4.47f);
+            if(record){yield return Shot("LoungeLeft");yield return Touch(2,true);yield return Touch(2,false);}
+            else Step(press);
             Reach(Beat.Hall);
             Walk(-10.91f);if(record)yield return Shot("Depth");
             Walk(-8.75f);Step(press);Wait(11);if(record)yield return Shot("Latch");Wait(30);
             Check(r.Learned && !r.Keys && r.State==Beat.Hall,"locked");
             if(record)yield return Shot("Locked");
+            Walk(-5.9f);Step(press);Reach(Beat.Room);
             Walk(1.42f);Step(press);Wait(9);Step(press);Check(!r.Keys,"wait for drawer");Wait(8);if(record)yield return Shot("Drawer");
             if(record){yield return Touch(9,true);yield return Touch(9,false);}else Step(press);
-            Reach(Beat.Hall);Check(r.Keys,"manual keys");
+            Reach(Beat.Room);Check(r.Keys,"manual keys");
+            Walk(-4.38f);
+            if(record){yield return Shot("ExitWithKeys");yield return Touch(2,true);yield return Touch(2,false);}
+            else Step(press);
+            Reach(Beat.Hall);
+            Check(r.LeftWing,"left hallway");
+            if(inspect!=null){Walk(-17.6f);inspect("LeftWing");}
             for(int i=1;i<=6;i++)
             {
                 if(i==5)
                 {
+                    if(inspect!=null){Walk(17.6f);inspect("Approach");}
                     if(record){Walk(17.6f);yield return Shot("StairJoin");}
                     Walk(20);Step(new HouseInput{up=true});Wait(49);
-                    if(record)yield return Shot("Stairs");
-                    Reach(Beat.Hall);if(record)yield return Shot("Landing");Check(r.Save==24 && r.Upstairs,"climb");
-                    Walk(35);if(record)yield return Shot("Upper");
-                    Walk(46.24f);Step(press);Check(r.State==Beat.Hall,"master gate");
+                    if(inspect!=null)yield return null;
+                    inspect?.Invoke("Stairs");if(record)yield return Shot("Stairs");
+                    Reach(Beat.Hall);inspect?.Invoke("Landing");if(record)yield return Shot("Landing");Check(r.Save==24 && r.Upstairs,"climb");
+                    Walk(35);inspect?.Invoke("Upper");if(record)yield return Shot("Upper");
+                    Walk(46.24f);Step(press);Check(r.State==Beat.Hall && !r.Read && r.Opening==0,"master gate");
                 }
-                if(record && i==3){Walk(3.4f);yield return Shot("LivingJoin");}
+                if(i==3)
+                {
+                    Walk(-5.9f);Step(press);Reach(Beat.Room);
+                    Check(r.Room==FinaleRun.Site.Living && r.Keys && r.Count==3,"through lounge");
+                    Walk(4.38f);
+                    if(record){yield return Shot("LoungeRight");yield return Touch(2,true);yield return Touch(2,false);}
+                    else Step(press);
+                    Reach(Beat.Hall);
+                    Check(!r.LeftWing && r.Door==0,"right hallway");
+                    Walk(11);inspect?.Invoke("RightWing");
+                    if(record)yield return Shot("LivingJoin");
+                }
                 if(record && i==4){Walk(11.7f);yield return Shot("Gallery");}
                 float x=FinaleRun.Centres[i];
-                Walk(x-.77f);Step(press);Wait(18);if(record && i==1)yield return Shot("Threshold");
-                Reach(Beat.Room);Walk(x+1.21f);
+                Walk(x-.77f);inspect?.Invoke(((FinaleRun.Site)i)+"Door");Step(press);Wait(10);if(record && i==1)yield return Shot("Threshold");
+                Reach(Beat.Room);
+                if(inspect!=null)
+                {
+                    void Edge(int direction)
+                    {
+                        for(int j=0;j<88;j++)Step(new HouseInput{left=direction<0,right=direction>0});
+                        Wait(40);
+                        Check(Mathf.Abs(r.X-(direction<0?r.LeftLimit:r.RightLimit))<.01f && r.Speed==0,"edge "+i);
+                        inspect(r.Room+(direction<0?"Left":"Right"));
+                    }
+                    Edge(-1);Walk(r.InteriorX+.55f);inspect(r.Room+"Middle");Edge(1);
+                }
+                else Walk(r.InteriorX+1.21f);
                 if(record)yield return Shot(r.Room.ToString());
-                Step(press);Wait(13);
+                if(i==1){Walk(r.InteriorX-.99f);Check(r.Action=="INSPECT","broken cup");inspect?.Invoke("KitchenCup");}
+                Step(press);Wait(13);inspect?.Invoke(r.Room+"Inspect");
                 if(i==5 && record)yield return Shot("Bear");
                 Reach(Beat.Room);Check(r.Visited(i),"inspection "+i);
-                Walk(x-.66f);Step(press);Reach(Beat.Hall);
+                Walk(x+.76f);Step(press);Reach(Beat.Hall);
+                Check(r.Door==i && Mathf.Abs(r.X-x+.76f)<.02f,"paired door "+i);
+                if(inspect!=null)
+                {
+                    yield return null;
+                    Step(press);Reach(Beat.Room);Check(r.Visited(i),"re-entry");
+                    Step(press);Reach(Beat.Hall);
+                }
             }
             Check(r.All,"all rooms");Walk(45.8f);
             Walk(46.16f);Check(r.Action=="READ LETTER","physical note");
             if(record)yield return Shot("Note");
             Step(press);Reach(Beat.Pickup);Wait(29);if(record)yield return Shot("Pickup");
             Wait(16);if(record)yield return Shot("Lift");
-            Reach(Beat.Letter);Wait(10);
+            Reach(Beat.Letter);
+            if(record)
+            {
+                InputSystem.QueueStateEvent(screen,new TouchState{touchId=2,position=host.HousePoint(10),phase=Phase.Began});
+                yield return new WaitForEndOfFrame();
+                Check(host.ReadHouse().skipLetter,"skip touch");
+                InputSystem.QueueStateEvent(screen,new TouchState{touchId=2,position=host.HousePoint(10),phase=Phase.Ended});
+                yield return new WaitForEndOfFrame();
+            }
+            Wait(10);
             for(int page=0;page<=FinaleRun.LastPage;page++)
             {
                 Check(r.Page==page,"page "+page);
                 if(record)yield return Shot(page==0?"Letter":"Letter"+(page+1));
+                if(page==FinaleRun.LastPage)break;
                 if(record){yield return Touch(2,true);yield return Touch(2,false);}else Step(press);
             }
             if(record)
@@ -356,9 +548,8 @@ namespace ClockOut.Editor
                 float read=r.Age;Step(new HouseInput{pause=true});Wait(18);
                 Check(r.Age==read,"paused letter");host.Menu.ReviewResumeForAccess();
             }
-            while(r.Age<20.38f)Step(press);
-            Check(!r.Read && !r.CanContinue && !host.ReviewSource.isPlaying,"early dismissal");
-            Wait(150);Check(r.CanContinue && !r.Read,"unlimited reading");
+            Check(r.Age<3 && r.CanContinue && !r.Read && !host.ReviewSource.isPlaying,"immediate Continue");
+            if(inspect!=null){Wait(380);Check(r.CanContinue && !r.Read,"unlimited reading");}
             if(record){yield return Shot("Continue");yield return Touch(2,true);yield return Touch(2,false);}else Step(press);
             Reach(Beat.Grief);Wait(22);if(record)yield return Shot("Disbelief");
             Wait(62);if(record)yield return Shot("Realization");
@@ -386,7 +577,7 @@ namespace ClockOut.Editor
             }
             Check(Mathf.Abs(r.SongTime-51.05f)<.09f,"first chorus");
             Reach(Beat.Give);Wait(13);if(record)yield return Shot("Opening");
-            Reach(Beat.Reunion);Wait(26);if(record)yield return Shot("Found");
+            Reach(Beat.Reunion);Wait(26);inspect?.Invoke("Family");if(record)yield return Shot("Found");
             Reach(Beat.Reveal);Wait(24);if(record)yield return Shot("Reveal");
 
             Reach(Beat.Reach);Wait(21);if(record)yield return Shot("Eyes");

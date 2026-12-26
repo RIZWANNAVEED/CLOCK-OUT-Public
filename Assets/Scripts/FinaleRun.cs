@@ -5,12 +5,12 @@ namespace ClockOut
 {
     public struct HouseInput
     {
-        public bool left,right,up,act,held,pause,back;
+        public bool left,right,up,act,held,pause,back,skipLetter;
         public int choice,page;
         public HouseInput Held()=>new(){left=left,right=right,held=held};
     }
 
-    // The hall is continuous. Each bedroom sits on a short parallel path
+    // The downstairs wings meet only through the lounge. Each room has a path
     // starting at its threshold. Door and stair transitions preserve world X.
     public sealed partial class FinaleRun
     {
@@ -19,9 +19,9 @@ namespace ClockOut
             Photo, Black, Promise, Studio, Credits, Complete }
         public enum Site { Living, Kitchen, Drawing, Bath, Guest, Children, Study, Master }
         public static readonly float[] Centres={0,-8,-16,8,16,32,40,48};
-        public static readonly string[] Rooms={"LIVING ROOM","KITCHEN","DRAWING ROOM","BATHROOM","GUEST BEDROOM","CHILDREN'S ROOM","STUDY","MASTER BEDROOM"};
+        public static readonly string[] Rooms={"TV LOUNGE","KITCHEN","DRAWING ROOM","BATHROOM","GUEST BEDROOM","CHILDREN'S ROOM","STUDY","MASTER BEDROOM"};
         static readonly string[] Replies={"What happened here?","They were here...","We were supposed to leave tomorrow.","[Only the dripping tap]","Nothing...","Where are you, sweetheart?","[The room is empty]"};
-        static readonly string[] Visits={"PHOTO","TABLE","LUGGAGE","INSPECT","INSPECT","TOY","INSPECT","DOOR"};
+        static readonly string[] Visits={"PHOTO","INSPECT","LUGGAGE","INSPECT","INSPECT","TOY","INSPECT","DOOR"};
         public const float Stair=20,Landing=27,Height=4.15f;
         public const float NoteX=46.69f, Grip=46.98f;
         public const int Steps=22, FinalPress=6;
@@ -30,14 +30,30 @@ namespace ClockOut
         public float Stroke {get;private set;}
         public float Duration=>Attempts switch {1=>.76f,2=>.93f,3=>.84f,4=>.97f,5=>1.04f,_=>1.2f};
         public bool Ready=>State==Beat.Push && !Accented;
-        public float Passage=>State==Beat.Unlock?S((Age-1.14f)/.99f):
-            State==Beat.Return?1-S((Age-returnWalk)/1.04f):State==Beat.Room || State==Beat.Search && Room!=Site.Living?1:0;
-        public float Aperture=>State==Beat.Unlock?S((Age-.84f)/.62f):
-            State==Beat.Return?1-S((Age-returnWalk-.8f)/.64f):Passage;
+        // Both faces of each door have the same world X. Cut only at the open leaf.
+        public const float LoungeDoor=5.15f;
+        // Left portions of the source plates containing baked, non-interactive doors.
+        public static float DoorCrop(Site room)=>room switch
+        {
+            Site.Kitchen=>2.32f, Site.Drawing=>1.16f, Site.Bath=>1.24f, Site.Guest=>1.02f, _=>0
+        };
+        public static float RoomOffset(Site room)=>LoungeDoor-DoorCrop(room);
+        public float DoorX {get;private set;}
+        public bool Crossing=>State is Beat.Unlock or Beat.Return;
+        public bool Inside=>State<=Beat.Enter || State is Beat.Room or Beat.Search or Beat.Drawer or Beat.KeyTaken ||
+            State==Beat.Unlock && DoorTime>=.99f || State==Beat.Return && DoorTime<.99f;
+        public float Passage=>Inside?1:0;
+        public float Aperture=>Crossing?S((DoorTime-.53f)/.36f)*(1-S((DoorTime-1.18f)/.32f)):0;
+        public float InteriorX=>Room==Site.Living?0:Centre+RoomOffset(Room);
+        public float LeftLimit=>Room==Site.Living?-LoungeDoor+.76f:Centre+.76f;
+        public float RightLimit=>Room==Site.Living?LoungeDoor-.76f:InteriorX+(Room is Site.Drawing or Site.Study?1.48f:2.1f);
+        public bool AtExit=>X<=LeftLimit+.6f || Room==Site.Living && X>=RightLimit-.6f;
         public float Entry=>State==Beat.Enter?S((Age-1.01f)/1.24f):State<Beat.Enter?0:1;
         public float Opening=>State==Beat.Give?S(Age/1.27f):State>Beat.Give?1:0;
         public float StairIndex=>Steps*InverseLerp(Stair,Landing,X);
-        float returnWalk,returnX;
+        int directionThrough;
+        float approach;
+        public float DoorTime=>Age-approach;
 
         public Beat State{get;private set;}
         public Site Room{get;private set;}
@@ -49,14 +65,22 @@ namespace ClockOut
         public bool UpperDone=>(Mask&96)==96;
         public bool All=>GroundDone && UpperDone;
         public int Count{get{int sum=0;for(int i=Upstairs?5:0;i<(Upstairs?7:5);i++)sum+=(Mask>>i)&1;return sum;}}
-        public bool AtDrawer=>!Upstairs && Abs(X-1.42f)<.9f && !Keys;
-        public bool AtPhoto=>!Upstairs && Abs(X+1.35f)<1;
+        public bool AtDrawer=>Inside && Room==Site.Living && Abs(X-1.42f)<.9f && !Keys;
+        public bool AtPhoto=>Inside && Room==Site.Living && Abs(X+1.35f)<1;
+        public bool LeftWing=>!Upstairs && X<0;
         public bool AtStairs=>!Upstairs && X>=Stair-1.1f;
         public int Door
         {
-            get{for(int i=1;i<Centres.Length;i++)if(Upstairs==(i>=5) && Abs(X-(Centres[i]-.7f))<1.27f)return i;return -1;}
+            get
+            {
+                if(!Upstairs && Abs(Abs(X)-LoungeDoor)<1.15f)return 0;
+                for(int i=1;i<Centres.Length;i++)
+                    if(Upstairs==(i>=5) && Abs(X-Centres[i])<1.2f)return i;
+                return -1;
+            }
         }
-        public bool AtItem=>X>=Centre+.21f && X<=Centre+2.32f;
+        public bool AtItem=>Room==Site.Living?AtPhoto:
+            Room==Site.Kitchen?Abs(X-InteriorX+.33f)<1.04f:X>=InteriorX+.21f && X<=InteriorX+2.32f;
 
         public bool Visited(int i)=>(Mask&(1<<i))!=0;
         public string Objective=>State is Beat.Blocked or Beat.Push or Beat.Give?"OPEN THE BEDROOM DOOR":
@@ -67,13 +91,13 @@ namespace ClockOut
             Beat.Outside=>"ENTER",
             Beat.Drawer=>Age>1.06f?"TAKE KEYS":null,
             Beat.Hall when AtStairs=>GroundDone?"UP":"CHECK",
-            Beat.Hall when AtDrawer=>"INSPECT",
-            Beat.Hall when AtPhoto=>"PHOTO",
+            Beat.Room when AtDrawer=>"INSPECT",
+            Beat.Hall when Door==0=>"TV LOUNGE",
             Beat.Hall when Upstairs && X>NoteX-1.32f && UpperDone=>"READ LETTER",
             Beat.Hall when Door>=1=>(Unlocked&(1<<Door))!=0?"ENTER":"OPEN",
             Beat.Room when AtItem=>Visits[(int)Room],
-            Beat.Room when X<Centre+.21f=>"LEAVE",
-            Beat.Letter when Age>.5f=>Page<LastPage?"NEXT":CanContinue?"CONTINUE":null,
+            Beat.Room when AtExit=>"EXIT ROOM",
+            Beat.Letter=>CanContinue?"CONTINUE":"NEXT",
             Beat.Push when Ready=>"OPEN",
             _=>null
         };
@@ -118,7 +142,7 @@ namespace ClockOut
             float pace=State==Beat.Room?1.48f:Upstairs && X>44?1.69f:2.35f;
             if(State==Beat.Hall)
             {
-                float distance=Upstairs?Abs(X-NoteX):Min(Abs(X+1.35f),Abs(X-1.42f));
+                float distance=Upstairs?Abs(X-NoteX):Abs(Abs(X)-LoungeDoor);
                 if(Door>0)distance=Min(distance,Abs(X-Centres[Door]+1));
                 pace=Lerp(1.36f,pace,S(distance/1.26f));
             }
@@ -136,18 +160,25 @@ namespace ClockOut
         void InspectDoor(int id)
         {
             Room=(Site)id;
-            if(!Keys)
+            if(id!=0 && !Keys)
             {
                 Learned=true;Facing=X>Centre-1.02f?-1:1;
                 Begin(Beat.TryLatch);return;
             }
             if(id==7 && !UpperDone){Say("I should check the other rooms first.");return;}
-            Facing=X>(id==7?NoteX-.58f:Centre-1.02f)?-1:1;
+            DoorX=id==0?Sign(X)*LoungeDoor:Centre;
+            directionThrough=id==0 && X>0?-1:1;
+            Facing=X>(id==7?NoteX-.58f:DoorX-directionThrough*.9f)?-1:1;
+            approach=Max(0,Abs(X-DoorX+directionThrough*.9f)*.54f-.38f);
             Begin(id==7?Beat.Pickup:Beat.Unlock);
         }
         void Hall(float dt,HouseInput k)
         {
-            Move(dt,k,Upstairs?Landing:-17.6f,Upstairs?NoteX-.54f:Stair);
+            // The lounge doorway is the end of each hall. Only the crossing
+            // animation may travel beyond it, never directional input.
+            if(Upstairs)Move(dt,k,Landing,NoteX-.54f);
+            else if(LeftWing)Move(dt,k,-17.6f,-LoungeDoor);
+            else Move(dt,k,LoungeDoor,Stair);
             if(AtStairs && (k.up || k.act))
             {
                 if(GroundDone){Facing=1;Begin(Beat.Climb);}
@@ -155,10 +186,8 @@ namespace ClockOut
                 return;
             }
             if(!k.act)return;
-            if(AtDrawer){Facing=X>1.42f?-1:1;Begin(Beat.Drawer);return;}
-            if(AtPhoto){Facing=X>-1.35f?-1:1;Room=Site.Living;Mask|=1;Begin(Beat.Search);return;}
-            if(Upstairs && X>NoteX-1.32f && UpperDone)InspectDoor(7);
-            else if(Door>=1)InspectDoor(Door);
+            if(Upstairs && X>NoteX-1.32f)InspectDoor(7);
+            else if(Door>=0)InspectDoor(Door);
         }
         // Inputs are edges. Each performance must finish before accepting another.
         public void Tick(float dt,HouseInput k)
@@ -173,12 +202,12 @@ namespace ClockOut
                 case Beat.Enter:
                     Travel(0,Age/2.08f,dt);
 
-                    if(Age>=5.53f)Begin(Beat.Hall);break;
+                    if(Age>=5.53f)Begin(Beat.Room);break;
                 case Beat.Hall:Hall(dt,k);break;
                 case Beat.Drawer:
-                    if(k.back)Begin(Beat.Hall);
+                    if(k.back)Begin(Beat.Room);
                     else if(k.act && Action!=null){Keys=true;Begin(Beat.KeyTaken);Say("[House keys collected]");}break;
-                case Beat.KeyTaken:if(Age>1.36f)Begin(Beat.Hall);break;
+                case Beat.KeyTaken:if(Age>1.36f)Begin(Beat.Room);break;
                 case Beat.TryLatch:
                     if(Age>.55f)Facing=1;
                     Travel(Centre-1.02f,Age/.72f,dt);
@@ -189,40 +218,42 @@ namespace ClockOut
                     }
                     break;
                 case Beat.Unlock:
-                    if(Age>.55f)Facing=1;
-                    if(Age<1.16f)Travel(Centre-1.02f,Age/.62f,dt);
-                    if(Age>=1.16f)
+                case Beat.Return:
+                    float grip=DoorX-directionThrough*.9f;
+                    if(DoorTime<.38f)Travel(grip,Age/(.38f+approach),dt);
+                    else
                     {
-                        start=Centre-1.02f;
-                        Travel(Centre+.06f,(Age-1.16f)/1.08f,dt);
+                        Facing=directionThrough;
+                        start=grip;
+                        Travel(DoorX+directionThrough*.76f,(DoorTime-.62f)/.7f,dt);
                     }
-
-                    if(Age>=2.28f){Unlocked|=1<<(int)Room;Begin(Beat.Room);}break;
-                case Beat.Room:
-                    Move(dt,k,Centre-.83f,Centre+(Room is Site.Drawing or Site.Study?1.48f:2.1f));
-                    if(k.act && AtItem)
-                    {Facing=X>Centre+(Room==Site.Children?.77f:1.29f)?-1:1;Mask|=1<<(int)Room;Begin(Beat.Search);}
-                    else if(k.back || k.act && X<Centre+.21f)
+                    if(DoorTime>=1.5f)
                     {
-                        returnX=X;returnWalk=Max(.48f,Abs(X-Centre)/1.24f);
+                        bool entering=State==Beat.Unlock;
+                        if(entering)Unlocked|=1<<(int)Room;
+                        Begin(entering?Beat.Room:Beat.Hall);
+                        if(!entering && !Upstairs && GroundDone)Say("They're not down here.","Maybe they're upstairs.");
+                    }
+                    break;
+                case Beat.Room:
+                    Move(dt,k,LeftLimit,RightLimit);
+                    if(k.act && AtDrawer){Facing=X>1.42f?-1:1;Begin(Beat.Drawer);return;}
+                    if(k.act && AtItem)
+                    {
+                        Facing=X>InteriorX+(Room==Site.Living?-1.35f:Room==Site.Kitchen?-.33f:Room==Site.Children?.77f:1.29f)?-1:1;
+                        Mask|=1<<(int)Room;Begin(Beat.Search);
+                    }
+                    else if(k.act && AtExit)
+                    {
+                        DoorX=Room==Site.Living?Sign(X)*LoungeDoor:Centre;
+                        directionThrough=Room==Site.Living && X>0?1:-1;
+                        approach=0;
                         Begin(Beat.Return);
                     }
                     break;
                 case Beat.Search:
-                    if(Age>(Room==Site.Children?5.46f:2.86f))
-                    {
-                        Begin(Room==Site.Living?Beat.Hall:Beat.Room);
-                        if(Room==Site.Living && GroundDone)Say("They're not down here.","Maybe they're upstairs.");
-                    }break;
-                case Beat.Return:
-                    Facing=Age<returnWalk && returnX<Centre?1:-1;
-                    if(Age<returnWalk)Travel(Centre,Age/returnWalk,dt);
-                    else {start=Centre;Travel(Centre-1.02f,(Age-returnWalk)/1.1f,dt);}
-                    if(Age>returnWalk+1.51f)
-                    {
-                        Begin(Beat.Hall);
-                        if(!Upstairs && GroundDone)Say("They're not down here.","Maybe they're upstairs.");
-                    }break;
+                    if(Age>(Room==Site.Children?5.46f:2.86f))Begin(Beat.Room);
+                    break;
                 case Beat.Climb:
                     if(Age<.84f)Travel(Stair,Age/.84f,dt);
                     else
@@ -238,10 +269,9 @@ namespace ClockOut
                     if(Age>.95f)Facing=1;
                     if(Age>4.08f)Begin(Beat.Letter);break;
                 case Beat.Letter:
-                    if(Age<=.5f)break;
-                    if(k.page!=0 || k.back)Page=Clamp(Page+(k.back?-1:k.page),0,LastPage);
+                    if(k.skipLetter || k.act && CanContinue){Read=true;Begin(Beat.Grief);}
+                    else if(k.page!=0 || k.back)Page=Clamp(Page+(k.back?-1:k.page),0,LastPage);
                     else if(k.act && Page<LastPage)Page++;
-                    else if(k.act && CanContinue){Read=true;Begin(Beat.Grief);}
                     break;
                 case Beat.Credits:if(Age>=11.4f)Begin(Beat.Complete);break;
             }

@@ -16,14 +16,19 @@ namespace ClockOut
         readonly Material plain,halo;
         readonly CharacterMotion actor;
         readonly SpriteRenderer street,frontDoor,shadow,front,drawerWell,casework,note,family,photo,fallen;
-        readonly SpriteRenderer[] porch=new SpriteRenderer[3];
-        readonly SpriteRenderer[] wings=new SpriteRenderer[8],rooms=new SpriteRenderer[8],dark=new SpriteRenderer[8];
+        readonly SpriteRenderer[] rooms=new SpriteRenderer[8];
+        readonly GameObject[] interiors=new GameObject[7];
+        readonly Bounds[] safe=new Bounds[8];
+        readonly SpriteRenderer masterDoor;
+        readonly List<(SpriteRenderer leaf,float x,float y,bool reverse)> leaves=new();
         readonly Sprite backs,faces;
         readonly Material portal,streetCut,keyLight;
-        readonly SpriteRenderer jamb,handle,leverBack,pool,matShadow,table;
-        readonly SpriteRenderer[] near=new SpriteRenderer[7];
+        readonly SpriteRenderer lintel,jamb,farJamb,handle,leverBack,pool,matShadow,table;
         readonly SpriteRenderer[] shades=new SpriteRenderer[2];
         float eye,level,size;
+        readonly GameObject hallRoot=new("Connected halls");
+        readonly SpriteRenderer stairPlate;
+        Transform layout;
         Sprite Slice(Texture2D t,float x=0,float y=0,float w=1,float h=1)
         {
             var rect=new Rect(x*t.width,Max(0,(1-y-h)*t.height),w*t.width,h*t.height);
@@ -33,7 +38,7 @@ namespace ClockOut
         SpriteRenderer Item(string name,int order,Sprite sprite,float x,float y,float w,float h,Material m=null)
         {
             var obj=new GameObject(name){layer=Layer};
-            obj.transform.SetParent(root.transform,false);
+            obj.transform.SetParent(layout?layout:root.transform,false);
             var p=obj.AddComponent<SpriteRenderer>();p.sharedMaterial=m??plain;p.sprite=sprite;p.sortingOrder=order;
             Fit(p,x,y,w,h);return p;
         }
@@ -80,14 +85,19 @@ namespace ClockOut
             // Uninterrupted floor and dado. Windows and picture bays stop at the
             // skirting, so a new wall section can never cut through the runner.
             var runner=Slice(hall,.095f,.797f,.81f,.201f);
-            var oak=Slice(hall,.269f,.576f,.142f,.219f);
-            var plaster=Slice(hall,.581f,.027f,.033f,.386f);
-            var wallFinish=Ink(7,Color.white);
-            var endRug=Slice(hall,.088f,.797f,.91f,.201f);
-            var pictures=Slice(hall,.27f,.003f,.141f,.576f);
-            var garden=Slice(hall,.58f,.003f,.146f,.795f);
-            var window=Slice(hall,.891f,.003f,.108f,.795f);
-            var trim=Slice(props,.14f,.049f,.02f,.393f);
+            var plaster=Slice(hall,.284f,.434f,.128f,.12f);
+            var baseboard=Slice(hall,.278f,.751f,.133f,.043f);
+            var wallFinish=Mask(4);
+            var pictureLight=Mask(5);
+            void Wall(float mid,float floor,float width)
+            {
+                Item("Plaster",-14,plaster,mid,floor+1.98f,width+.008f,3.74f,wallFinish);
+                Item("Skirting",-13,baseboard,mid,floor+.196f,width+.008f,.17f);
+            }
+            var startRug=Slice(hall,.002f,.797f,.903f,.201f);
+            var endRug=Slice(hall,.095f,.797f,.903f,.201f);
+            var pictures=Slice(hall,.27f,.003f,.151f,.548f);
+            var window=Slice(hall,.934f,.003f,.065f,.795f);
             void Corridor(float left,float right,float floor)
             {
                 int count=CeilToInt((right-left)/8);
@@ -96,80 +106,128 @@ namespace ClockOut
                 {
                     float mid=left+(j+.5f)*width;
                     bool end=j==count-1;
-                    Item("Marble and runner",-15,end?endRug:runner,mid,floor-.36f,width+.008f,.98f).flipX=!end && j%2!=0;
-                    Item("Plaster",-14,plaster,mid,floor+2.48f,width+.008f,2.74f,wallFinish);
-                }
-                for(float start=left;start<right;start+=1.5f)
-                {
-                    float span=Min(1.5f,right-start);
-                    Item("Panelling",-13,oak,start+span/2,floor+.62f,span+.01f,1.01f);
+                    var carpet=j==0?startRug:end?endRug:runner;
+                    Item("Marble and runner",-15,carpet,mid,floor-.36f,width+.008f,.98f);
+                    Wall(mid,floor,width);
                 }
             }
-            Corridor(-20,19.12f,0);
+            layout=hallRoot.transform;
+            layout.SetParent(root.transform,false);
+            Corridor(-20,-.10f,0);
+            Corridor(.10f,19.12f,0);
             Corridor(27.45f,52,Height);
             void Bay(float x,float y,Sprite image,bool mirror=false)
             {
-                bool upperOnly=image==pictures;
-                float width=image==window?1.57f:2;
-                Item("Hall bay",-12,image,x,y+(upperOnly?2.48f:1.98f),width,upperOnly?2.74f:3.74f).flipX=mirror;
-                for(int side=-1;side<=1;side+=2)
-                    Item("Oak trim",-11,trim,x+side*width*.5f,y+1.98f,.095f,3.76f,mat);
+                if(image==pictures)
+                    Item("Family photographs",-12,image,x,y+2.48f,2.35f,2.74f,pictureLight);
+                else Item("Hall window",-12,image,x,y+1.98f,1.18f,3.74f).flipX=mirror;
             }
             Bay(-18.5f,0,window);
-            Bay(-13.7f,0,garden);
+            Bay(-13.7f,0,pictures);
             Bay(-10.4f,0,window,true);
-            Bay(-5.58f,0,pictures);
-            Bay(5.61f,0,window);
+            Bay(-2.44f,0,pictures);
+
+            Bay(2.61f,0,window);
             Bay(10.36f,0,pictures);
             Bay(13.64f,0,window,true);
-            Bay(29.64f,Height,garden);
+            Bay(29.64f,Height,pictures);
             Bay(34.47f,Height,window);
             Bay(37.58f,Height,pictures);
             Bay(42.48f,Height,window,true);
-            Bay(45.53f,Height,garden);
+            Bay(45.53f,Height,pictures);
             Bay(50.52f,Height,window);
+            // Split the original carved door into stationary casing and a hinged leaf.
+            var leaf=Slice(props,.173f,.044f,.155f,.437f);
+            var casing=Slice(props,.136f,.043f,.038f,.437f);
+            var crown=Slice(props,.134f,.009f,.223f,.036f);
+            var stone=Slice(hall,.452f,.803f,.014f,.057f);
+            void Doorway(float x,float y,bool reverse,Sprite glimpse)
+            {
+                var recess=Item("View through open door",-5,glimpse,x,y+1.43f,1.42f,2.72f);
+                recess.color=new Color(.44f,.46f,.5f);
+                Item("Lintel",0,crown,x,y+2.92f,1.97f,.23f,mat);
+                for(int sign=-1;sign<=1;sign+=2)
+                    Item("Carved casing",0,casing,x+sign*.802f,y+1.45f,.272f,2.75f,mat).flipX=sign>0;
+                var panel=Item("Hinged leaf",-1,leaf,x,y+1.45f,1.41f,2.74f,mat);
+                panel.flipX=!reverse;
+                leaves.Add((panel,x,y,reverse));
+            }
             for(int i=0;i<8;i++)
             {
                 float x=Centres[i],y=i>=5?Height:0;
-                rooms[i]=Item(Rooms[i],i==0?-10:1,images[i],x,y+1.49f,8.04f,4.02f,i==0?plain:portal);
-                if(i==0)continue;
-                dark[i]=Item("Doorway",-6,paper,x,y+1.52f,1.65f,2.78f);
-                dark[i].color=new Color(.017f,.014f,.016f);
-                wings[i]=Item("Timber door",3,door,x,y+1.49f,2.11f,3,mat);
-                wings[i].flipX=true;
-                float edge=x-2.92f;
-                var post=Item("Passage post",19,Slice(props,.136f,.04f,.024f,.415f),x-4,y+1.94f,.205f,3.82f,mat);
-                var postShadow=Item("Post shadow",20,paper,x-4,y+.035f,.55f,.22f,halo);
-                if(i==3){porch[0]=post;porch[1]=postShadow;}
-                postShadow.color=new Color(.014f,.009f,.008f,.88f);
-                near[i-1]=Item("Hall console",21,chest,edge,y+.245f,1.46f,1.06f,mat);
-                near[i-1].color=new Color(.57f,.56f,.61f);
-
+                if(i==7)
+                {
+                    Item("Doorway",-6,paper,x,y+1.52f,1.65f,2.78f).color=new Color(.017f,.014f,.016f);
+                    masterDoor=Item("Timber door",3,door,x,y+1.49f,2.11f,3,mat);
+                    masterDoor.flipX=true;
+                    layout=null;
+                    rooms[i]=Item(Rooms[i],1,images[i],x,y+1.49f,8.04f,4.02f,portal);
+                    safe[i]=rooms[i].bounds;
+                    break;
+                }
+                var room=interiors[i]=new GameObject(Rooms[i]+" interior");
+                room.transform.SetParent(root.transform,false);
+                layout=room.transform;
+                float mid=i==0?0:x+RoomOffset((Site)i);
+                var plate=images[i];
+                var rect=plate.rect;
+                var tex=plate.texture;
+                Sprite Detail(float u,float v,float w,float h)=>Slice(tex,(rect.x+u*rect.width)/tex.width,
+                    1-(rect.y+(1-v)*rect.height)/tex.height,w*rect.width/tex.width,h*rect.height/tex.height);
+                float crop=DoorCrop((Site)i);
+                var picture=crop>0?Detail(crop/8.04f,0,1-crop/8.04f,1):plate;
+                rooms[i]=Item(Rooms[i],-10,picture,mid+crop*.5f,y+1.49f,8.04f-crop,4.02f);
+                safe[i]=rooms[i].bounds;
+                for(int side=-1;side<=(i==0?1:-1);side+=2)
+                {
+                    // Build a recessed doorway beyond the artwork, never over furniture.
+                    float centre=i==0?side*LoungeDoor:x;
+                    float edge=centre-side*1.14f;
+                    float wall=edge+side*1.7f;
+                    Wall(wall,y,3.41f);
+                    // Continue the clear aisle without widening the carpet or reflected props.
+                    var stoneFloor=Mask(3);
+                    stoneFloor.SetVector("_Cut",new Vector4(edge,side,y,3));
+                    var floorSlice=Slice(hall,side<0?.34f:.525f,.8f,.144f,.061f);
+                    var extension=Item("Door floor",-8,floorSlice,wall-side*.185f,y-.202f,3.79f,.66f,stoneFloor);
+                    extension.color=i==(int)Site.Bath?new Color(1,.89f,.73f):new Color(.72f,.72f,.75f);
+                    safe[i].Encapsulate(new Vector3(edge+side*3.38f,y,0));
+                    Doorway(centre,y,side<0,side<0?pictures:window);
+                    layout=hallRoot.transform;
+                    var viewSlice=Slice(tex,(rect.x+rect.width*.42f)/tex.width,
+                        1-(rect.y+rect.height*.86f)/tex.height,.17f*rect.width/tex.width,.72f*rect.height/tex.height);
+                    Doorway(centre,y,side>0,viewSlice);
+                    layout=room.transform;
+                }
+                layout=hallRoot.transform;
+                room.SetActive(false);
             }
+            layout=hallRoot.transform;
             var stairs=Slice(Tex("Steps"));
-            Item("Stone threshold",-3,Slice(hall,.452f,.797f,.014f,.188f),19.01f,-.37f,.2f,.96f);
-            Item("Upper beam",-16,Slice(stairs.texture,.003f,.004f,.991f,.04f),23.25f,7.03f,8.47f,.55f);
-            // Return wall and landing behind the cutaway, including the wide-screen overscan.
-            Item("Stair return",-16,Slice(hall,.032f,.022f,.32f,.69f),17.93f,5.19f,4.02f,3.22f);
-            Item("Landing soffit",-17,Slice(hall,.395f,.22f,.042f,.45f),26.42f,2.09f,4.22f,3.91f);
-            Item("Stair casing",18,Slice(props,.14f,.045f,.022f,.42f),19.05f,1.94f,.24f,3.82f,mat);
-            Item("Landing casing",18,Slice(props,.14f,.045f,.022f,.42f),27.48f,Height+1.94f,.19f,3.82f,mat);
-            porch[2]=Item("Lower left post",18,Slice(props,.14f,.045f,.022f,.42f),-4,1.94f,.24f,3.82f,mat);
-            Item("Stairwell",-5,stairs,23.25f,2.79f,8.47f,7.99f);
+            Item("Stone threshold",-3,stone,19.01f,-.37f,.2f,.96f);
+            Item("Landing threshold",-3,stone,27.47f,Height-.36f,.19f,.98f);
+            Item("Stair casing",-1,Slice(props,.14f,.045f,.022f,.42f),19.05f,1.94f,.24f,3.82f,mat);
+            Item("Landing casing",-1,Slice(props,.14f,.045f,.022f,.42f),27.48f,Height+1.94f,.19f,3.82f,mat);
+            stairPlate=Item("Stairwell",-5,stairs,23.25f,2.79f,8.47f,7.99f);
             Item("Near banister",24,stairs,23.25f,2.79f,8.47f,7.99f,Mask(2));
+            layout=null;
             jamb=Item("Near jamb",23,Slice(props,.139f,.043f,.016f,.415f),0,0,.123f,2.96f,mat);
+            farJamb=Item("Far jamb",23,jamb.sprite,0,0,.123f,2.96f,mat);
+            farJamb.flipX=true;
+            lintel=Item("Porch lintel",8,jamb.sprite,0,0,.11f,1,mat);
             leverBack=Item("Lever recess",12,Slice(props,.207f,.25f,.032f,.024f),0,0,.27f,.13f,mat);
             handle=Item("Lever",13,Slice(props,.278f,.251f,.038f,.019f),0,0,.34f,.12f,mat);
             handle.flipX=true;
-            table=Item("Passage sill",2,paper,0,0,1,.05f);
-            table.color=new Color(.15f,.09f,.05f);
+            table=Item("Passage sill",2,Slice(hall,.28f,.804f,.3f,.042f),0,0,1,.05f);
             for(int j=0;j<2;j++)shades[j]=Item("Side reveal",22,paper,0,0,.15f,4.12f,halo);
+            layout=interiors[0].transform;
             Item("Entrance drawers",0,chest,1.42f,.625f,1.9f,1.35f,mat);
             drawerWell=Item("Drawer interior",1,paper,1.42f,1.04f,1.68f,.19f);
             drawerWell.color=new Color(.066f,.039f,.022f);
             front=Item("Top drawer",2,Slice(props,.55f,.135f,.386f,.085f),1.42f,1.04f,1.54f,.32f,mat);
             fallen=Item("Fallen photograph",2,Slice(Resources.Load<Texture2D>("Promise/Family"),.429f,.04f,.417f,.772f),-1.36f,.175f,.48f,.34f);
             fallen.transform.localEulerAngles=new Vector3(0,0,-21);
+            layout=null;
             // The original bear sits between the two beds on the room atlas.
             casework=Item("Barricade",-4,chest,48,Height+.72f,1.78f,1.4f,mat);
             note=Item("Folded letter",17,Slice(Tex("Paper"),.27f,.22f,.40f,.52f),NoteX,Height+.06f,.35f,.12f);
@@ -187,6 +245,8 @@ namespace ClockOut
             foreach(var s in art)Object.Destroy(s);
             if(root)Object.Destroy(root);
         }
+        static float Within(float value,float left,float right,float radius)=>
+            right-left<=2*radius?(left+right)*.5f:Clamp(value,left+radius,right-radius);
         static float S(float x)=>SmoothStep(0,1,x);
         public void Render(FinaleRun r,float dt)
         {
@@ -194,14 +254,24 @@ namespace ClockOut
             float enter=r.Entry,depth=r.Passage,give=r.Opening;
             bool outside=enter<1;
             street.enabled=outside;
-            foreach(var post in porch)post.enabled=!outside || enter>.74f;
             bool opening=b==Beat.Enter && a>=.59f && a<1.68f;
             frontDoor.enabled=opening;
             float step=b<=Beat.Outside?0:b==Beat.Enter?S(a/1.67f):1;
             if(outside)
             {
                 street.transform.localPosition=new Vector2(-3.504f,3.6f-1.56f*step);
-                streetCut.SetVector("_Cut",new Vector4(0,enter*6,0,opening?-2:-1));
+                float baseY=street.transform.localPosition.y-1.965f;
+                float top=baseY+2.25f+2*enter;
+                float bottom=baseY-enter*1.4f;
+                float width=.596f+4.6f*enter;
+                streetCut.SetVector("_Cut",new Vector4(top,width,bottom,opening || enter>0?-2:-1));
+                if(enter>0)
+                {
+                    Fit(jamb,-width,(top+bottom)*.5f,.12f,top-bottom);
+                    Fit(farJamb,width,(top+bottom)*.5f,.12f,top-bottom);
+                    Fit(lintel,0,top,.11f,2*width+.12f,90);
+                    Fit(table,0,bottom,2*width,.08f);
+                }
                 if(opening)
                 {
                     float swing=S((a-.59f)/.86f);
@@ -216,28 +286,40 @@ namespace ClockOut
             float open=id==7?give:r.Aperture;
             float cut=id==7?S((a-.86f)/1.31f)*(b==Beat.Give?1:0):depth;
             if(b>=Beat.Reunion)cut=1;
-            float span=.83f+3.2f*cut;
-            portal.SetVector("_Cut",new Vector4(r.Centre,span,floor-.14f-.39f*cut,1));
-            bool latch=b is Beat.Unlock or Beat.TryLatch;
-            float tremor=(b==Beat.TryLatch?Arc(a,.73f,.48f):force)*Sin(52*a)*.018f;
-            for(int i=1;i<=7;i++)
+            // Only the current interior is active. The master reveal retains its scored portal.
+            bool enclosed=cut>=1;
+            if(hallRoot.activeSelf==enclosed)hallRoot.SetActive(!enclosed);
+            for(int i=0;i<interiors.Length;i++)
             {
-                float baseY=i>=5?Height:0;
-                bool active=i==id;
-                float angle=active?open:0;
-                Fit(wings[i],Centres[i]+angle*.87f+(active?tremor:0),baseY+1.595f,1.97f*(1-.965f*angle),2.98f);
-                rooms[i].enabled=active && open>0;
-                wings[i].enabled=!active || cut<.18f;
-                float foreground=active?1-S(cut*1.42f):1;
-                near[i-1].enabled=foreground>0 && (i==1 || i==6);
-                near[i-1].color=new Color(.57f,.56f,.61f,foreground);
+                bool show=i==id && enclosed;
+                if(interiors[i].activeSelf!=show)interiors[i].SetActive(show);
             }
-            bool threshold=id>0 && open>0 && cut<1;
-            jamb.enabled=table.enabled=threshold;
+            float span=.83f+3.2f*cut;
+            float sill=floor-.025f-.51f*cut;
+            portal.SetVector("_Cut",new Vector4(r.Centre,span,sill,1));
+            bool latch=b==Beat.TryLatch;
+            float tremor=(latch?Arc(a,.73f,.48f):force)*Sin(52*a)*.018f;
+            foreach(var (leaf,xDoor,yDoor,reverse) in leaves)
+            {
+                if(!leaf.gameObject.activeInHierarchy)continue;
+                float swing=r.Crossing && Abs(xDoor-r.DoorX)<.01f?open:0;
+                float shake=latch && Abs(xDoor-r.Centre)<.01f?tremor:0;
+                Fit(leaf,xDoor+(reverse?-1:1)*.68f*swing+shake,yDoor+1.45f,1.41f*(1-.96f*swing),2.74f);
+            }
+            Fit(masterDoor,48+give*.87f+(id==7?tremor:0),Height+1.595f,1.97f*(1-.965f*give),2.98f);
+            rooms[7].enabled=id==7 && give>0;
+            rooms[7].sharedMaterial=enclosed?plain:portal;
+            masterDoor.enabled=id!=7 || cut<.18f;
+            bool threshold=id==7 && open>0 && cut<1;
+            lintel.enabled=outside && enter>0;
+            jamb.enabled=farJamb.enabled=table.enabled=threshold || lintel.enabled;
+            table.sortingOrder=outside?8:2;
             if(threshold)
             {
-                Fit(jamb,r.Centre-span,floor+1.49f,.124f,3);
-                Fit(table,r.Centre,floor+.027f,span*2,.06f);
+                float height=floor+3.46f-sill;
+                Fit(jamb,r.Centre-span,sill+height*.5f,.124f,height);
+                Fit(farJamb,r.Centre+span,sill+height*.5f,.124f,height);
+                Fit(table,r.Centre,sill,span*2,.07f);
             }
             for(int j=0;j<2;j++)
             {
@@ -248,14 +330,17 @@ namespace ClockOut
                     shades[j].color=new Color(.014f,.008f,.021f,.87f*(1-cut));
                 }
             }
-            handle.enabled=id>0 && (b>=Beat.Knock && give<.12f || latch && open<.28f);
+            bool turning=r.Crossing && r.DoorTime>=.34f && r.DoorTime<.58f;
+            handle.enabled=turning || id>0 && (b>=Beat.Knock && give<.12f || latch && open<.28f);
             leverBack.enabled=handle.enabled;
             if(handle.enabled)
             {
-                float pullAngle=latch?Arc(a,.52f,.64f):force;
+                float pullAngle=turning?Arc(r.DoorTime,.34f,.24f):latch?Arc(a,.52f,.64f):force;
                 float leverX=r.Centre-.46f+open*1.31f+tremor;
+                if(turning)leverX=r.DoorX-r.Facing*.44f;
+                handle.flipX=!turning || r.Facing>0;
                 Fit(leverBack,leverX,floor+1.50f,.26f,.107f);
-                Fit(handle,leverX,floor+1.50f-.064f*pullAngle,.34f,.12f,-26*pullAngle);
+                Fit(handle,leverX,floor+1.50f-.064f*pullAngle,.34f,.12f,(handle.flipX?-26:26)*pullAngle);
             }
 
             float pull=b==Beat.Drawer?S(a/.63f):b==Beat.KeyTaken?1-S((a-.49f)/.79f):0;
@@ -276,7 +361,7 @@ namespace ClockOut
             float gx=50.95f-approach*.94f;
             Fit(family,gx,Height+1.027f,2.11f,2.16f);
             family.color=Color.Lerp(new Color(.64f,.71f,.78f,1),new Color(.088f,.11f,.15f),approach);
-            float x=r.X,y=r.Y+.089f*depth;
+            float x=r.X,y=r.Y;
             if(outside)y=.52f*(1-step);
             if(b==Beat.Give || b>=Beat.Reunion)y+=.17f*cut;
             bool climbing=b==Beat.Climb && a>=.84f;
@@ -286,13 +371,14 @@ namespace ClockOut
             if(climbing)pose.drop=(.131f+.025f*Cos(2*PI*r.StairIndex))*S(r.StairIndex*1.8f)*S((Steps-r.StairIndex)*1.8f);
             if(b==Beat.Enter)Hands(ref pose,Arc(a,.17f,1.04f),new Vector2(.68f,1.28f),new Vector2(.35f,1.11f));
             if(b==Beat.Drawer || b==Beat.KeyTaken){pose.reach=pull;pose.crouch=.53f*pull;}
+            if(r.Crossing)Hands(ref pose,S((r.DoorTime-.24f)/.19f)*(1-S((r.DoorTime-.59f)/.25f)),new Vector2(.52f,1.42f),new Vector2(.39f,1.11f));
             if(latch)Hands(ref pose,S((a-.54f)/.31f)*(1-S((a-.95f)/.46f)),new Vector2(.67f,1.455f),new Vector2(.41f,1.2f));
             if(b==Beat.Search){pose.nod=16*Arc(a,0,2.8f);pose.crouch=.32f*Arc(a,0,2.8f);}
             if(b==Beat.Reunion)pose.relief=1;
             Performance(r,ref pose,ref x,y,force);
             float light=.5f+.5f*Cos((x-1)*1.57f);
             keyLight.SetColor("_Tint",Color.Lerp(new Color(.68f,.76f,.87f),new Color(1,.89f,.76f),light*.71f+depth*.18f));
-            Fit(pool,r.Centre+.83f,floor+1.37f,3.85f,3.76f);
+            Fit(pool,(r.Inside?r.InteriorX:r.Centre)+.83f,floor+1.37f,3.85f,3.76f);
             pool.color=new Color(.24f,.49f,.86f,.063f*(.94f+.06f*Sin(r.Time*1.16f))*cut);
             pool.enabled=cut>0;
             actor.Street(new Vector2(x,y),16,dt,pose);
@@ -300,7 +386,7 @@ namespace ClockOut
             Fit(matShadow,x,y-.016f,climbing?.35f:.69f,.078f,climbing?31:0);
             float cam=x+.22f,cy=y+1.22f,zoom=1.81f;
             if(outside){cam=Lerp(-.66f,x,step);cy=Lerp(1.78f,1.22f,step);zoom=Lerp(2.19f,1.81f,step);}
-            else if(b==Beat.Climb){cam=x+.42f;cy=y+1.32f;zoom=1.91f;}
+            else if(b==Beat.Climb){cam=x+.42f;cy=y+1.32f;zoom=1.69f;}
             else if(b>=Beat.Pickup)
             {
                 float tight=b==Beat.Pickup?S((a-.67f)/3):b==Beat.Letter?1:b==Beat.Grief?1-S((a-16)/5):0;
@@ -335,13 +421,73 @@ namespace ClockOut
                 if(b==Beat.Pickup)cy-=.35f*Arc(a,1,2.66f);
             }
             else if(b==Beat.Search){cam=x+.19f;zoom=1.48f;cy=y+1.02f;}
-            else if(depth>0){cam=Lerp(cam,r.Centre+.18f*(x-r.Centre),depth);zoom=Lerp(zoom,1.66f,depth);}
-            if(!outside && !climbing && b<Beat.Pickup)zoom=Min(zoom,4.1f/view.aspect);
+            else if(depth>0){cam=Lerp(cam,x,depth);zoom=Lerp(zoom,1.66f,depth);}
+            float aspect=view.aspect;
+            zoom=Lerp(zoom,Min(zoom,3.94f/aspect),outside?step:1);
+            if(r.Upstairs && !r.Inside && b<Beat.Pickup)
+            {
+                float landing=1-S((x-Landing-4.4f)/1.9f);
+                zoom=Lerp(zoom,Min(zoom,1.69f),landing);
+                cy-=.32f*landing;
+            }
+            if(r.Crossing)
+            {
+                float focus=S(r.Age/.52f)*(1-S((r.DoorTime-1.07f)/.43f));
+                // Match the camera on both sides of the cut, including ultrawide displays.
+                float inward=id==0?-Sign(r.DoorX):1;
+                float shift=Max(0,1.47f*aspect-2.1f);
+                cam=Lerp(cam,r.DoorX+inward*shift,focus);
+                zoom=Lerp(zoom,Min(1.43f,zoom),focus);
+            }
+            if(b==Beat.Climb)
+            {
+                // Establish the stair composition before the ground-floor wall ends.
+                var stair=stairPlate.bounds;
+                float half=zoom*aspect;
+                float framed=Clamp(cam,stair.min.x+.18f+half,stair.max.x-.15f-half);
+                cam=Lerp(cam,framed,S(a/1.42f)*(1-S((a-6.55f)/1.12f)));
+                cy+=.32f*S((a-5)/1.35f);
+            }
             float k=dt<=0?1:1-Exp(-dt*(b>=Beat.Pickup?3.3f:5.35f));
 
             size=Lerp(size,zoom,k);
-            eye=Lerp(eye,Clamp(cam,-20+size*view.aspect,52-size*view.aspect),k);
+            eye=Lerp(eye,cam,k);
             level=Lerp(level,cy,k);
+            if(outside && enter>0)level=Max(level,size-.48f);
+            if(!outside)
+            {
+                size=Min(size,3.94f/aspect);
+                if(enclosed)
+                {
+                    // Full atlas cell, inset for filtering. The portal mask is only for transit.
+                    Bounds bounds=safe[id];
+                    bounds.Expand(-.08f);
+                    size=Min(size,Min(bounds.extents.y,bounds.extents.x/aspect));
+                    eye=Within(eye,bounds.min.x,bounds.max.x,size*aspect);
+                    level=Within(level,bounds.min.y,bounds.max.y,size);
+                }
+                else
+                {
+                    float half=size*aspect;
+                    if(r.Upstairs)eye=Within(eye,stairPlate.bounds.min.x+.035f,51.97f,half);
+                    else if(r.LeftWing)eye=Within(eye,-19.97f,-.14f,half);
+                    else eye=Max(eye,.14f+half);
+                    var stair=stairPlate.bounds;
+                    if(b==Beat.Climb)
+                    {
+                        // At either landing, constrain the vertical blend until the
+                        // complete viewport has crossed the casing.
+                        if(a>=1.78f)eye=Max(eye,stair.min.x+half+.035f);
+                        if(a<6.55f)eye=Min(eye,stair.max.x-half-.035f);
+                    }
+
+                    float bottom=eye+half>stair.max.x-.02f?Height-.82f:-.48f;
+                    float top=eye-half<stair.min.x+.02f?3.46f:
+                        eye-half<stair.max.x?stair.max.y-.025f:Height+3.81f;
+                    size=Min(size,(top-bottom)*.5f);
+                    level=Within(level,bottom,top,size);
+                }
+            }
             view.orthographicSize=size;view.transform.position=new Vector3(eye,level,-10);
         }
     }

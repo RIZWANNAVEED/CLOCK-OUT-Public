@@ -5,9 +5,9 @@ namespace ClockOut
     public sealed partial class FinaleRun
     {
         public const int LastPage=4;
-        public const float ReadDelay=20.5f, TrackLength=157.70123f;
+        public const float TrackLength=157.70123f;
         public int Page {get;private set;}
-        public bool CanContinue=>Page==LastPage && Age>=ReadDelay && State==Beat.Letter;
+        public bool CanContinue=>Page==LastPage && State==Beat.Letter;
         public bool Scored=>Read && State>=Beat.Grief && State<Beat.Credits;
         public float SongTime {get;private set;}
         public bool Accented {get;private set;}

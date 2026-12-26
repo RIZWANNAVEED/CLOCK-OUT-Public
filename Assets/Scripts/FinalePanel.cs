@@ -14,7 +14,7 @@ namespace ClockOut
         static float Scale=>Min(Screen.safeArea.width/1440,Screen.safeArea.height/800);
         readonly Rect[] keys={new(24,645,138,127),new(177,645,138,127),new(1117,645,290,127),
             new(1290,23,115,86),new(24,645,216,127),new(231,402,470,106),new(742,402,470,106),
-            new(231,533,470,106),new(742,533,470,106),new(535,240,370,330)};
+            new(231,533,470,106),new(742,533,470,106),new(535,240,370,330),new(24,34,160,91)};
         static readonly string[] choices={"MAIN MENU","REPLAY FINAL LEVEL","LEVEL SELECTION","RESTART STORY"};
         readonly Texture2D reveal=Art("Reveal"),grief=Art("Grief"),ending=Art("Silhouette"),memory=Art("Memory"),
             drawer=Art("Drawer"),props=Art("Household"),letter=Art("Paper"),photo=Art("Keepsake");
@@ -37,6 +37,7 @@ namespace ClockOut
                 cmd.up=k.upArrowKey.wasPressedThisFrame;
                 cmd.act=k.eKey.wasPressedThisFrame || k.spaceKey.wasPressedThisFrame || k.enterKey.wasPressedThisFrame;
                 cmd.held=k.spaceKey.isPressed;cmd.back=k.backspaceKey.wasPressedThisFrame;
+                cmd.skipLetter=r.State==Beat.Letter && k.sKey.wasPressedThisFrame;
                 cmd.pause=k.escapeKey.wasPressedThisFrame;
                 for(int i=0;i<4;i++)if(k[(Key)((int)UnityEngine.InputSystem.Key.Digit1+i)].wasPressedThisFrame)cmd.choice=i+1;
             }
@@ -47,6 +48,7 @@ namespace ClockOut
                 cmd.left|=keys[0].Contains(p);cmd.right|=keys[1].Contains(p);
                 cmd.held|=keys[2].Contains(p);
                 if(!edge)return;
+                cmd.skipLetter|=r.State==Beat.Letter && keys[10].Contains(p);
                 if(r.State==Beat.Letter && keys[0].Contains(p))cmd.page=-1;
                 cmd.act|=keys[2].Contains(p) || r.State==Beat.Drawer && keys[9].Contains(p);
                 cmd.pause|=keys[3].Contains(p) && r.State!=Beat.Complete;
@@ -199,32 +201,30 @@ namespace ClockOut
             if(r.State is Beat.Outside or Beat.Hall or Beat.Room)
             {
                 Fill(new Rect(28,24,492,102),Ink,8);Fill(new Rect(28,24,5,102),Gold);
-                string place=r.State==Beat.Room?FinaleRun.Rooms[(int)r.Room]:r.Upstairs?"UPPER FLOOR":"GROUND FLOOR";
+                string place=r.State==Beat.Room?FinaleRun.Rooms[(int)r.Room]:r.Upstairs?"UPPER FLOOR":r.LeftWing?"LEFT HALL":"RIGHT HALL";
                 Text(new Rect(36,32,475,34),"10    /    "+place,21,Ice);
                 Text(new Rect(36,66,475,50),r.Objective,25,Paper);
-                if(r.State==Beat.Hall)
+                if(r.State==Beat.Hall || r.State==Beat.Room)
                 {
                     Fill(new Rect(916,24,346,85),Ink,8);
                     Text(new Rect(919,24,340,85),(r.Keys?"KEYS    /    ":"")+"SEARCHED    "+r.Count+(r.Upstairs?" / 2":" / 5"),19,Gold);
                     int id=r.Upstairs && r.X>45.37f?7:r.Door;
-                    if(id>0)
+                    if(r.State==Beat.Hall && id>=0)
                     {
                         Fill(new Rect(532,31,369,67),Ink,8);
                         Text(new Rect(532,31,369,67),FinaleRun.Rooms[id]+(r.Visited(id)?"   /   CLEAR":""),22,Paper);
                     }
                 }
                 if(r.State==Beat.Hall || r.State==Beat.Room){Key(0,"<");Key(1,">");}
-                if(r.State==Beat.Hall && r.GroundDone && !r.Upstairs)Centre("Stairs to the right   >",151,24,Paper);
-                if(r.State==Beat.Room && !r.AtItem)Centre(r.Visited((int)r.Room)?"Return to the door on the left":"Look around to the right",151,24,Paper);
+                if(r.State==Beat.Hall && r.GroundDone && !r.Upstairs)Centre(r.LeftWing?"Through the lounge to the stairs   >":"Stairs to the right   >",151,24,Paper);
+                if(r.State==Beat.Room && r.Room!=Site.Living && !r.AtItem && !r.AtExit)Centre(r.Visited((int)r.Room)?"Return to the door on the left":r.Room==Site.Kitchen && r.X>r.InteriorX?"<   Check the broken cup":"Look around to the right",151,24,Paper);
             }
             bool busy=r.State==Beat.Push && !r.Ready;
+            if(r.State==Beat.Letter && !r.CanContinue)Key(10,"SKIP");
             if(r.State==Beat.Letter && r.Page>0)Key(0,"<");
             if(r.Action!=null)
             {
-                var tint=GUI.color;
-                if(r.CanContinue)GUI.color=new Color(1,1,1,S((r.Age-FinaleRun.ReadDelay)/.52f));
                 Key(2,r.Action,!busy);
-                GUI.color=tint;
             }
             if(r.State<Beat.Black)Key(3,"II");
             var line=r.Line;

@@ -1,5 +1,33 @@
 # CLOCK OUT • Phase 0F test report
 
+## Post-v24 · Untimed letter
+
+Check The Broken Promise passed in Unity Play Mode. Tested the first-page Skip input mapping with virtual touch, immediate skip in the simulated route, immediate final-page Continue, pause, 32 seconds of idle reading without automatic dismissal, score cues and credits. Visually checked first and last pages. No physical Android test.
+
+## Post-v24 · Independent downstairs wings
+
+Unity 6000.3.29f1, OvertimePrototype. **Check house coverage** passed 52,724 simulated steps at 1280×720, 1920×1080, 2160×1080, 2340×1080, 2400×1080, 2520×1080 and 2048×1536. The test drives toward the other wing for 6.88 seconds in each hall, verifies a stationary stop at the original lounge entrance and checks that the camera stays on that side. The route searches the kitchen at the broken cup, visits the drawing room and crosses the lounge before proceeding to the bathroom, guest room and stairs.
+
+**Check The Broken Promise** passed in a fresh Play session with simulated touch, the five ground-floor searches, upstairs, letter, song cues, credits and replay. Final Console reads during and after Play returned no errors or warnings. Editor only, no physical Android test or APK.
+
+[Left exit](References/HouseWings/Left.jpg) · [Left hall](References/HouseWings/LeftEnd.jpg) · [Kitchen](References/HouseWings/KitchenCup.jpg) · [Right exit](References/HouseWings/Right.jpg) · [Right hall](References/HouseWings/RightEnd.jpg) · [Right wing](References/HouseWings/RightWing.jpg) · [Stairs](References/HouseWings/Approach.jpg) · [Upstairs](References/HouseWings/Upper.jpg)
+
+## Post-v24 · Chapter 10 door navigation
+
+Unity 6000.3.29f1, OvertimePrototype, separate Play sessions via Unity MCP. **Check house coverage** passed 53,809 simulated steps over 1280×720, 1920×1080, 2160×1080, 2340×1080, 2400×1080, 2520×1080 and 2048×1536 camera targets. On each side of the TV lounge, the review held direction for 66 additional 80 ms steps after reaching the limit. It checked idle speed, distinct hall arrivals, held action without re-entry, manual re-entry and photo progress. It crossed the hall, visited both limits in each of the six keyed rooms, inspected, exited and re-entered each, then completed the upstairs and ending route. Slot 24 restored independently.
+
+**Check The Broken Promise** passed, including virtual touch on both lounge exits, key drawer, keyboard input checks, search gates, stairs, letter, score cues, credits and replay. Final Console queries during and after both runs reported zero errors or warnings. Editor refresh previously logged a Unity MCP websocket reconnect warning.
+
+[Comparison gallery](References/HouseDoors/README.md). Reviewed room and control captures and sampled crossing sequences at 80 ms intervals. The camera cuts at the open door. The motion captures under Library/HouseDoors/1280 omit the HUD. No physical Android test, APK or publication.
+
+## Post-v24 · Chapter 10 room coverage
+
+Unity 6000.3.29f1, OvertimePrototype, separate fresh Play sessions using Unity MCP. **Check house coverage** passed 41,825 simulated steps across camera render targets 1280×720, 1920×1080, 2160×1080, 2340×1080, 2400×1080, 2520×1080 and 2048×1536. The route starts at 23, checks manual entry, the living room and both halls, climbs the stairs, reaches the master bedroom through the scored sequence, completes the ending and separately restores 24. For kitchen, drawing room, bathroom, guest bedroom, children’s room and study it holds each movement limit for 3.2 seconds after walking, samples the middle, inspects, leaves and re-enters with progress intact. The master bedroom is cinematic only.
+
+**Check The Broken Promise** passed the muted route, simulated controls, checkpoint checks, letter, score cues, six accents, credits, replay and menu choices. No warnings or errors in the final Console reads during or after either run. Earlier refreshes logged MCP reconnect and Visual Studio UDP port warnings. No changes to those tools.
+
+[Before and after, room limits and staircase](References/HouseCoverage/README.md). Visually inspected captures at 16:9, 21:9 and 4:3 and sampled consecutive entrance, guest doorway and stair sequences. Check house coverage writes camera captures under Library/HouseCoverage with Motion frames at 80 ms intervals under 1280. The seven sizes exercise camera projection in the Editor. They do not establish device performance or validate Android safe areas. No APK built.
+
 ## Post-v23 gate, street and house continuity
 
 Unity 6000.3.29f1, OvertimePrototype, separate Editor Play sessions. Check The Run Home, Check The Rescue, Check The Broken Promise and Check and record opening passed. The campaign check initially advanced simulated input against the live audio clock and stopped at Grief. HouseStep now uses simulated time in the Editor unless recording the live score. The rerun passed 73 touch checks including the Chapter 09 to 10 transition and saved completion. No phone or new package test.

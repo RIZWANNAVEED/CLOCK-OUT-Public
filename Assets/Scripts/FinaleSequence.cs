@@ -132,7 +132,7 @@ namespace ClockOut
             {
                 bool At(float sec)=>age<sec && r.Age>=sec;
                 AudioClip clip=null;
-                if((r.State==Beat.Unlock || r.State==Beat.TryLatch) && At(.83f) || r.State==Beat.Return && r.Aperture<.12f && r.Aperture>0 && age<r.Age && !houseAudio.isPlaying)clip=latch;
+                if(r.State==Beat.TryLatch && At(.83f) || r.Crossing && At(r.Age-r.DoorTime+.51f))clip=latch;
                 if(r.State==Beat.Knock && (At(1.45f)||At(2.84f)||At(5.11f)) ||
                    r.State==Beat.Blocked && (At(3.27f)||At(3.99f)||At(5.72f)))clip=knock;
                 if(r.State==Beat.Push && stroke>r.Duration*.54f && r.Stroke<=r.Duration*.54f)

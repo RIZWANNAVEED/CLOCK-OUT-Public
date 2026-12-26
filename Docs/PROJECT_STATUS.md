@@ -1,8 +1,24 @@
-# CLOCK OUT — v24 project status
+# CLOCK OUT — v25 project status
 
 This public snapshot starts at v24. Commit IDs in historical notes refer to earlier development revisions.
 
-**Resume from v24 on `main`.** See the [cue sheet](THE_BROKEN_PROMISE.md#sang-banay-jahan--music-and-picture-cues). The latest local phone test build is v24. Run `git lfs pull` after checkout to retrieve the ending song, artwork and review images before opening Unity. The ten chapters and all save slots are unchanged. See [The Broken Promise](THE_BROKEN_PROMISE.md), [comparison gallery](References/HouseContinuity/README.md), [The Rescue](THE_RESCUE.md), [difficulty tuning](DIFFICULTY_SYSTEM.md) and [test evidence](TEST_REPORT.md).
+**Resume from v25 on `main`.** See the [cue sheet](THE_BROKEN_PROMISE.md#sang-banay-jahan--music-and-picture-cues). The latest local phone test build is v25 (`Builds/CLOCK-OUT-Overtime-v25-final.apk`, ARM64, 1.0.25, code 25). Unity reported zero errors and zero warnings after refresh. The signature matches v24. Physical phone testing is pending. Run `git lfs pull` after checkout to retrieve the ending song, artwork and review images before opening Unity. The ten chapters and all save slots are unchanged. See [The Broken Promise](THE_BROKEN_PROMISE.md), [comparison gallery](References/HouseContinuity/README.md), [The Rescue](THE_RESCUE.md), [difficulty tuning](DIFFICULTY_SYSTEM.md) and [test evidence](TEST_REPORT.md).
+
+### v25 · Letter controls
+
+The Chapter 10 letter now has no time limit. Skip (S) dismisses it from any earlier page and Continue is immediately available on page five. Either choice starts the unchanged ending score. This supersedes the v24 reading minimum.
+
+### v25 · Separate downstairs halls
+
+The TV lounge is the only connection between the two downstairs halls. Its left exit serves the drawing room and kitchen. Its right exit serves the bathroom, guest bedroom and stairs. Inspect the broken cup in the kitchen. The dining table and decorative wall separators have been removed from play. [Route and controls](THE_BROKEN_PROMISE.md) · [Play Mode checks](TEST_REPORT.md).
+
+### v25 · Chapter 10 door navigation
+
+Enter the TV lounge from outside and use **Exit Room** on either side. Each lounge door leads to its own ground-floor hall. The photo and key drawer remain in the lounge. All six other searchable rooms now have a physical return door on the left. [Comparison and control captures](References/HouseDoors/README.md) · [route](THE_BROKEN_PROMISE.md) · [test results](TEST_REPORT.md).
+
+### v25 · Chapter 10 camera
+
+The house camera now follows the active room bounds. Hall props and the stairs leave the render path inside enclosed rooms. The living room has finished runner ends and thresholds, and the stair camera uses the original two-storey plate. See the [comparison gallery](References/HouseCoverage/README.md) and [test report](TEST_REPORT.md).
 
 ### Changes in v24
 
@@ -23,8 +39,8 @@ The Chapter 09 vault puts Ayaan behind the gate bars and leaves the infected on 
 | --- | --- |
 | Team | DEADBOLT · Rizwan Naveed |
 | Project | Offline single-player survival horror, cinematic 2D side-scroller and first-person driving, Android landscape, ARM64 |
-| Source | [RIZWANNAVEED/CLOCK-OUT-Public](https://github.com/RIZWANNAVEED/CLOCK-OUT-Public) · v24 · branch `main` |
-| Last APK | `Builds/CLOCK-OUT-Overtime-v24.apk` · 1.0.24 (24) · `com.deadbolt.clockout` · local only |
+| Source | [RIZWANNAVEED/CLOCK-OUT-Public](https://github.com/RIZWANNAVEED/CLOCK-OUT-Public) · v25 · branch `main` |
+| Last APK | `Builds/CLOCK-OUT-Overtime-v25-final.apk` · 1.0.25 (25) · `com.deadbolt.clockout` · local only |
 | Editor | Unity `6000.3.29f1` · Universal 2D URP 17.3.0 · Input System 1.20.1 |
 | Open this scene | `Assets/Scenes/OvertimePrototype.unity` · the enabled Android scene. GraphicsPrototype is a static comparison scene. |
 
