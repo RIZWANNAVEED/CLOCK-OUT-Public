@@ -1,0 +1,529 @@
+fileFormatVersion: 2
+guid: 0b435491a59cb6041ae583e27297909b
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -8786313144395866069
+    second: Ayaan_Rig_v1_0
+  - first:
+      213: 8102960013636508433
+    second: Ayaan_Rig_v1_1
+  - first:
+      213: 4250478869852641386
+    second: Ayaan_Rig_v1_2
+  - first:
+      213: -2818474232137928427
+    second: Ayaan_Rig_v1_3
+  - first:
+      213: 4101658395529575274
+    second: Ayaan_Rig_v1_4
+  - first:
+      213: 8134217913007986766
+    second: Ayaan_Rig_v1_5
+  - first:
+      213: -8133622365919193171
+    second: Ayaan_Rig_v1_6
+  - first:
+      213: -8458212785599554613
+    second: Ayaan_Rig_v1_7
+  - first:
+      213: -3489141663708485353
+    second: Ayaan_Rig_v1_8
+  - first:
+      213: -8308238544211540313
+    second: Ayaan_Rig_v1_9
+  - first:
+      213: 2292886648636635478
+    second: Ayaan_Rig_v1_10
+  - first:
+      213: 1585583326436123830
+    second: Ayaan_Rig_v1_11
+  - first:
+      213: 2094914800988689778
+    second: Ayaan_Rig_v1_12
+  - first:
+      213: -7443099641360007623
+    second: Ayaan_Rig_v1_13
+  - first:
+      213: -3259114445591449272
+    second: Ayaan_Rig_v1_14
+  - first:
+      213: 1385944656438339692
+    second: Ayaan_Rig_v1_15
+  - first:
+      213: -402190943637245738
+    second: Ayaan_Rig_v1_16
+  - first:
+      213: -603267248214493237
+    second: Ayaan_Rig_v1_17
+  - first:
+      213: -386010727831285256
+    second: Ayaan_Rig_v1_18
+  - first:
+      213: -201835722347586612
+    second: Ayaan_Rig_v1_19
+  - first:
+      213: 1045336604754827858
+    second: Ayaan_Rig_v1_20
+  - first:
+      213: 4839199861662046115
+    second: Ayaan_Rig_v1_21
+  - first:
+      213: 4911159987443722102
+    second: Ayaan_Rig_v1_22
+  - first:
+      213: -6610485776434758458
+    second: Ayaan_Rig_v1_23
+  - first:
+      213: 6404651002967757036
+    second: Ayaan_Rig_v1_24
+  - first:
+      213: 8526635366078655903
+    second: Ayaan_Rig_v1_25
+  - first:
+      213: -2295835619125311318
+    second: Ayaan_Rig_v1_26
+  - first:
+      213: -3105134471057878681
+    second: Ayaan_Rig_v1_27
+  - first:
+      213: -1003587900707326509
+    second: Ayaan_Rig_v1_28
+  - first:
+      213: 2955276914772289806
+    second: Ayaan_Rig_v1_29
+  - first:
+      213: -227685858687719859
+    second: Ayaan_Rig_v1_30
+  - first:
+      213: -4757337632391414176
+    second: Ayaan_Rig_v1_31
+  - first:
+      213: 7063269092272719248
+    second: Ayaan_Rig_v1_32
+  - first:
+      213: 6732386479851785436
+    second: Ayaan_Rig_v1_33
+  - first:
+      213: 7359787520252078752
+    second: Ayaan_Rig_v1_34
+  - first:
+      213: -197234178004009167
+    second: Ayaan_Rig_v1_35
+  - first:
+      213: 5511416970779276813
+    second: Ayaan_Rig_v1_36
+  - first:
+      213: -9145445681899947793
+    second: Ayaan_Rig_v1_37
+  - first:
+      213: -1816943659720222334
+    second: Ayaan_Rig_v1_38
+  - first:
+      213: -3853901552647375422
+    second: Ayaan_Rig_v1_39
+  - first:
+      213: 812875693516571397
+    second: Ayaan_Rig_v1_40
+  - first:
+      213: -928257293996495805
+    second: Ayaan_Rig_v1_41
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 1
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 2
+    aniso: 1
+    mipBias: -0.65
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 1000
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Ayaan_Profile
+      rect:
+        serializedVersion: 2
+        x: 50
+        y: 468
+        width: 351
+        height: 397
+      alignment: 9
+      pivot: {x: 0.3988604, y: 0.16120906}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7e3435d419b920a4dbafd3b5f94dfaf4
+      internalID: -889153652
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ayaan_Turn
+      rect:
+        serializedVersion: 2
+        x: 455
+        y: 470
+        width: 296
+        height: 397
+      alignment: 9
+      pivot: {x: 0.3581081, y: 0.15617129}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9bf486d4311e08d4c8ec2d2b67c1bffc
+      internalID: 621007420
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ayaan_Chest
+      rect:
+        serializedVersion: 2
+        x: 834
+        y: 450
+        width: 233
+        height: 426
+      alignment: 9
+      pivot: {x: 0.472103, y: 0.09389672}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 88a376a17a2182648b2b28244642f7c0
+      internalID: -497477349
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ayaan_Sleeve
+      rect:
+        serializedVersion: 2
+        x: 1170
+        y: 458
+        width: 178
+        height: 404
+      alignment: 9
+      pivot: {x: 0.5505618, y: 0.77227724}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 598797f89b17c3547a1db86e7262daa4
+      internalID: -1667067452
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ayaan_NearArm
+      rect:
+        serializedVersion: 2
+        x: 1476
+        y: 453
+        width: 225
+        height: 422
+      alignment: 9
+      pivot: {x: 0.24444444, y: 0.8720379}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 98a744ae096ef704182227cbb8e761d1
+      internalID: -1203856469
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ayaan_Thigh
+      rect:
+        serializedVersion: 2
+        x: 84
+        y: 8
+        width: 224
+        height: 430
+      alignment: 9
+      pivot: {x: 0.4732143, y: 0.7813954}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline:
+      - - {x: -112, y: 125}
+        - {x: -108.18369, y: 144.1526}
+        - {x: -96.99484, y: 162}
+        - {x: -79.19596, y: 177.3259}
+        - {x: -55.999996, y: 189.08588}
+        - {x: -28.987736, y: 196.47852}
+        - {x: 0.0000048956754, y: 199}
+        - {x: 28.987747, y: 196.47852}
+        - {x: 56.000008, y: 189.08588}
+        - {x: 79.19596, y: 177.3259}
+        - {x: 96.99484, y: 162}
+        - {x: 108.1837, y: 144.1526}
+        - {x: 112, y: 124.99999}
+        - {x: 84, y: -145}
+        - {x: 81.96916, y: -160.35394}
+        - {x: 75.97848, y: -174.93797}
+        - {x: 66.32835, y: -188.0208}
+        - {x: 53.502674, y: -198.94638}
+        - {x: 38.144585, y: -207.16685}
+        - {x: 21.024189, y: -212.27002}
+        - {x: 2.9999964, y: -214}
+        - {x: -15.024197, y: -212.27002}
+        - {x: -32.144592, y: -207.16685}
+        - {x: -47.502674, y: -198.94638}
+        - {x: -60.32835, y: -188.0208}
+        - {x: -69.978485, y: -174.93797}
+        - {x: -75.96916, y: -160.35394}
+        - {x: -78, y: -145}
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a2e37246ee814514e9432f815a107741
+      internalID: 295504511
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ayaan_Calf
+      rect:
+        serializedVersion: 2
+        x: 446
+        y: 9
+        width: 161
+        height: 413
+      alignment: 9
+      pivot: {x: 0.5031056, y: 0.86198545}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline:
+      - - {x: -80.5, y: 132.5}
+        - {x: -77.75703, y: 151.13496}
+        - {x: -69.71504, y: 168.5}
+        - {x: -56.922096, y: 183.41168}
+        - {x: -40.249996, y: 194.85384}
+        - {x: -20.834936, y: 202.04666}
+        - {x: 0.0000035187668, y: 204.5}
+        - {x: 20.834942, y: 202.04666}
+        - {x: 40.250004, y: 194.85382}
+        - {x: 56.922096, y: 183.41168}
+        - {x: 69.71504, y: 168.5}
+        - {x: 77.757034, y: 151.13496}
+        - {x: 80.5, y: 132.5}
+        - {x: 80.5, y: -206.5}
+        - {x: -80.5, y: -206.5}
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0edbeb746f9743a49aa06ae5e4bf509a
+      internalID: -432222459
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ayaan_Shoe
+      rect:
+        serializedVersion: 2
+        x: 687
+        y: 74
+        width: 382
+        height: 199
+      alignment: 9
+      pivot: {x: 0.2486911, y: 0.56281406}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e12f2a1256d21824f8b6236cee49b1e5
+      internalID: -163778554
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ayaan_FarArm
+      rect:
+        serializedVersion: 2
+        x: 1157
+        y: 10
+        width: 199
+        height: 427
+      alignment: 9
+      pivot: {x: 0.26633167, y: 0.86416864}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 21b3bd51241f2a44f83fb5eacaeef6f7
+      internalID: 963568759
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ayaan_Action
+      rect:
+        serializedVersion: 2
+        x: 1475
+        y: 7
+        width: 243
+        height: 435
+      alignment: 9
+      pivot: {x: 0.19341564, y: 0.8551724}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c363b323cacf10342b367c0de6e92433
+      internalID: -568824828
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: acb3a4adbeb123444a150b876379829b
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Ayaan_Action: -568824828
+      Ayaan_Calf: -432222459
+      Ayaan_Chest: -497477349
+      Ayaan_FarArm: 963568759
+      Ayaan_NearArm: -1203856469
+      Ayaan_Profile: -889153652
+      Ayaan_Shoe: -163778554
+      Ayaan_Sleeve: -1667067452
+      Ayaan_Thigh: 295504511
+      Ayaan_Turn: 621007420
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

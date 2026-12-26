@@ -1,0 +1,434 @@
+fileFormatVersion: 2
+guid: 55be29393198c1a4b847a9651a74a82f
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 3967353782958559469
+    second: Office_Turn_v1_0
+  - first:
+      213: 682318472877417374
+    second: Office_Turn_v1_1
+  - first:
+      213: -1858524669672894653
+    second: Office_Turn_v1_2
+  - first:
+      213: -5036311288377499651
+    second: Office_Turn_v1_3
+  - first:
+      213: 8361612013649803041
+    second: Office_Turn_v1_4
+  - first:
+      213: -2133006545773618585
+    second: Office_Turn_v1_5
+  - first:
+      213: 9128937994165277037
+    second: Office_Turn_v1_6
+  - first:
+      213: -6899342200290777313
+    second: Office_Turn_v1_7
+  - first:
+      213: -914997384284803190
+    second: Office_Turn_v1_8
+  - first:
+      213: -522450186861944970
+    second: Office_Turn_v1_9
+  - first:
+      213: 1388891320394429155
+    second: Office_Turn_v1_10
+  - first:
+      213: 8110117415685574942
+    second: Office_Turn_v1_11
+  - first:
+      213: 5383010260740112033
+    second: Office_Turn_v1_12
+  - first:
+      213: -6618325374017927151
+    second: Office_Turn_v1_13
+  - first:
+      213: 3614469944033185024
+    second: Office_Turn_v1_14
+  - first:
+      213: 6944320678746167368
+    second: Office_Turn_v1_15
+  - first:
+      213: 2403458239916372326
+    second: Office_Turn_v1_16
+  - first:
+      213: 1782449014716095722
+    second: Office_Turn_v1_17
+  - first:
+      213: -1445614148169437376
+    second: Office_Turn_v1_18
+  - first:
+      213: -8658004624162403115
+    second: Office_Turn_v1_19
+  - first:
+      213: 4797759186068074438
+    second: Office_Turn_v1_20
+  - first:
+      213: -5034749822368521044
+    second: Office_Turn_v1_21
+  - first:
+      213: -5615313296472688218
+    second: Office_Turn_v1_22
+  - first:
+      213: -8074691048455099531
+    second: Office_Turn_v1_23
+  - first:
+      213: -7153044065522028503
+    second: Office_Turn_v1_24
+  - first:
+      213: -348405016367470876
+    second: Office_Turn_v1_25
+  - first:
+      213: 6995382107194237057
+    second: Office_Turn_v1_26
+  - first:
+      213: 3225464395095418932
+    second: Office_Turn_v1_27
+  - first:
+      213: 5019258215106974032
+    second: Office_Turn_v1_28
+  - first:
+      213: -9019075491409268635
+    second: Office_Turn_v1_29
+  - first:
+      213: 3980288342205939931
+    second: Office_Turn_v1_30
+  - first:
+      213: -7725105957329576789
+    second: Office_Turn_v1_31
+  - first:
+      213: -2059135276102333744
+    second: Office_Turn_v1_32
+  - first:
+      213: -1534729601768962169
+    second: Office_Turn_v1_33
+  - first:
+      213: 5428025568735759519
+    second: Office_Turn_v1_34
+  - first:
+      213: -3200646589501454789
+    second: Office_Turn_v1_35
+  - first:
+      213: -3567261197432459808
+    second: Office_Turn_v1_36
+  - first:
+      213: 2610322192132292389
+    second: Office_Turn_v1_37
+  - first:
+      213: 2181821455138089769
+    second: Office_Turn_v1_38
+  - first:
+      213: 2001971214514618350
+    second: Office_Turn_v1_39
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 1
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 2
+    aniso: 1
+    mipBias: -0.65
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 1000
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Ayaan_Quarter
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 447
+        width: 433
+        height: 440
+      alignment: 9
+      pivot: {x: 0.53810626, y: 0.11363637}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5d0d2ed2557a1554db04f6d947aa7d75
+      internalID: 2138492161
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ayaan_Front
+      rect:
+        serializedVersion: 2
+        x: 433
+        y: 447
+        width: 437
+        height: 440
+      alignment: 9
+      pivot: {x: 0.5423341, y: 0.106818184}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3bf41fddb90d6e747a6896e5eec3f69a
+      internalID: -1830397039
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Office_ShoeQuarter
+      rect:
+        serializedVersion: 2
+        x: 870
+        y: 486
+        width: 490
+        height: 401
+      alignment: 9
+      pivot: {x: 0.38163266, y: 0.5062344}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 11920b3bae695b640919373dde45d9db
+      internalID: -619725070
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ayaan_ShoeFront
+      rect:
+        serializedVersion: 2
+        x: 1360
+        y: 468
+        width: 414
+        height: 419
+      alignment: 9
+      pivot: {x: 0.46376812, y: 0.52983296}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 79c68258c33a02748951df17525378ce
+      internalID: -1696990926
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walker_Quarter
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 433
+        height: 447
+      alignment: 9
+      pivot: {x: 0.54503465, y: 0.21029083}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 63a3c6d8503af3949a5e07781ef9c5a7
+      internalID: -1142998849
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walker_Front
+      rect:
+        serializedVersion: 2
+        x: 433
+        y: 0
+        width: 437
+        height: 447
+      alignment: 9
+      pivot: {x: 0.54004574, y: 0.20581655}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 29a71a81a32b211419f5e9941d3ec66d
+      internalID: 1067293404
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walker_HeadFront
+      rect:
+        serializedVersion: 2
+        x: 870
+        y: 0
+        width: 490
+        height: 486
+      alignment: 9
+      pivot: {x: 0.4979592, y: 0.17283951}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e42b94e2fb93ada44bbf195d76afe141
+      internalID: 1641983338
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walker_ShoeFront
+      rect:
+        serializedVersion: 2
+        x: 1360
+        y: 0
+        width: 414
+        height: 468
+      alignment: 9
+      pivot: {x: 0.46376812, y: 0.50427353}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7becdbc24e01a2346973d4f35e360c60
+      internalID: 1409469588
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: a1ff8c4eb3a9deb498d8df9d7a7b5301
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Ayaan_Front: -1830397039
+      Ayaan_Quarter: 2138492161
+      Ayaan_ShoeFront: -1696990926
+      Office_ShoeQuarter: -619725070
+      Walker_Front: 1067293404
+      Walker_HeadFront: 1641983338
+      Walker_Quarter: -1142998849
+      Walker_ShoeFront: 1409469588
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

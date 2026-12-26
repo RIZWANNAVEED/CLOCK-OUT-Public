@@ -1,0 +1,1664 @@
+fileFormatVersion: 2
+guid: c0469e8c7bcecef43ba143f891d20e9d
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 5233029088534090717
+    second: Household_0
+  - first:
+      213: -5640105104519445207
+    second: Household_1
+  - first:
+      213: -8967865243763147015
+    second: Household_2
+  - first:
+      213: 3701682493640793020
+    second: Household_3
+  - first:
+      213: -4617721528271020743
+    second: Household_4
+  - first:
+      213: -6685572256499125675
+    second: Household_5
+  - first:
+      213: -575962914209793565
+    second: Household_6
+  - first:
+      213: -8464859041786510536
+    second: Household_7
+  - first:
+      213: -735541833760894675
+    second: Household_8
+  - first:
+      213: -3552216112618228492
+    second: Household_9
+  - first:
+      213: 662413135725863372
+    second: Household_10
+  - first:
+      213: 3951395888380679570
+    second: Household_11
+  - first:
+      213: -4966880930409568913
+    second: Household_12
+  - first:
+      213: 2070672920411579669
+    second: Household_13
+  - first:
+      213: -6765175727906541346
+    second: Household_14
+  - first:
+      213: -7518646826632601593
+    second: Household_15
+  - first:
+      213: -4665050217235144442
+    second: Household_16
+  - first:
+      213: 2655328667770460973
+    second: Household_17
+  - first:
+      213: -400212366911192351
+    second: Household_18
+  - first:
+      213: 8019798760412826526
+    second: Household_19
+  - first:
+      213: -5290488668186599790
+    second: Household_20
+  - first:
+      213: -4602485739018879870
+    second: Household_21
+  - first:
+      213: 680490019950510912
+    second: Household_22
+  - first:
+      213: 9035118907848478021
+    second: Household_23
+  - first:
+      213: -1732934432840757411
+    second: Household_24
+  - first:
+      213: 3396207462648102935
+    second: Household_25
+  - first:
+      213: 8137794444111736219
+    second: Household_26
+  - first:
+      213: 7721074228979225113
+    second: Household_27
+  - first:
+      213: -2193123210963842097
+    second: Household_28
+  - first:
+      213: -8160723793535071945
+    second: Household_29
+  - first:
+      213: -3737559969750840506
+    second: Household_30
+  - first:
+      213: 2180146633341255388
+    second: Household_31
+  - first:
+      213: -3138085401107054144
+    second: Household_32
+  - first:
+      213: -329934056758543934
+    second: Household_33
+  - first:
+      213: 261273231434974908
+    second: Household_34
+  - first:
+      213: 4316737482214360739
+    second: Household_35
+  - first:
+      213: 3759693854385659952
+    second: Household_36
+  - first:
+      213: -6536045008274749972
+    second: Household_37
+  - first:
+      213: -4290138608999762408
+    second: Household_38
+  - first:
+      213: 9134055893416717643
+    second: Household_39
+  - first:
+      213: -2359653324513865627
+    second: Household_40
+  - first:
+      213: -6894939999160506201
+    second: Household_41
+  - first:
+      213: 4640589595691046369
+    second: Household_42
+  - first:
+      213: 5741282160254139738
+    second: Household_43
+  - first:
+      213: -494343396065920879
+    second: Household_44
+  - first:
+      213: 4401917905915341970
+    second: Household_45
+  - first:
+      213: -5041246189722611189
+    second: Household_46
+  - first:
+      213: 4376129817765260116
+    second: Household_47
+  - first:
+      213: 6420620423187380487
+    second: Household_48
+  - first:
+      213: 5869530951990000503
+    second: Household_49
+  - first:
+      213: -3400599424012257194
+    second: Household_50
+  - first:
+      213: 2814906183380620135
+    second: Household_51
+  - first:
+      213: 7088143002179418290
+    second: Household_52
+  - first:
+      213: -7188969810534730696
+    second: Household_53
+  - first:
+      213: 8814097311359230679
+    second: Household_54
+  - first:
+      213: 3294312567616859428
+    second: Household_55
+  - first:
+      213: -5672320491605451965
+    second: Household_56
+  - first:
+      213: 3764398489990606772
+    second: Household_57
+  - first:
+      213: -4379487579260657814
+    second: Household_58
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 0
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 47
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Household_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 603
+        width: 485
+        height: 651
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd35c51fa347f9840800000000000000
+      internalID: 5233029088534090717
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Household_1
+      rect:
+        serializedVersion: 2
+        x: 492
+        y: 1215
+        width: 34
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 925404d3a425ab1b0800000000000000
+      internalID: -5640105104519445207
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Household_2
+      rect:
+        serializedVersion: 2
+        x: 739
+        y: 1197
+        width: 30
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9fefce7131ebb8380800000000000000
+      internalID: -8967865243763147015
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Household_3
+      rect:
+        serializedVersion: 2
+        x: 1019
+        y: 1160
+        width: 85
+        height: 72
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cbbddb89d940f5330800000000000000
+      internalID: 3701682493640793020
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Household_4
+      rect:
+        serializedVersion: 2
+        x: 1155
+        y: 1191
+        width: 20
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 93d5bbb5cbe8aefb0800000000000000
+      internalID: -4617721528271020743
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Household_5
+      rect:
+        serializedVersion: 2
+        x: 520
+        y: 618
+        width: 719
+        height: 592
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 552b92354731833a0800000000000000
+      internalID: -6685572256499125675
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Household_6
+      rect:
+        serializedVersion: 2
+        x: 1131
+        y: 1195
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e9f9b6f7c4c108f0800000000000000
+      internalID: -575962914209793565
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Household_7
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 1146
+        width: 19
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 833cf8cdc87c68a80800000000000000
+      internalID: -8464859041786510536
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Household_8
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1173
+        width: 12
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d211e396994dac5f0800000000000000
+      internalID: -735541833760894675
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Household_9
+      rect:
+        serializedVersion: 2
+        x: 523
+        y: 1068
+        width: 59
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f4b8f9144ef3bec0800000000000000
+      internalID: -3552216112618228492
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Household_10
+      rect:
+        serializedVersion: 2
+        x: 1184
+        y: 1162
+        width: 27
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc12e71cc3d513900800000000000000
+      internalID: 662413135725863372
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Household_11
+      rect:
+        serializedVersion: 2
+        x: 520
+        y: 1122
+        width: 10
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2959ed500ad26d630800000000000000
+      internalID: 3951395888380679570
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Household_12
+      rect:
+        serializedVersion: 2
+        x: 1163
+        y: 1155
+        width: 12
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f65a6450c18121bb0800000000000000
+      internalID: -4966880930409568913
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Household_13
+      rect:
+        serializedVersion: 2
+        x: 1174
+        y: 1160
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 515272bdc028cbc10800000000000000
+      internalID: 2070672920411579669
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Household_14
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 1084
+        width: 7
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed03907d4844d12a0800000000000000
+      internalID: -6765175727906541346
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Household_15
+      rect:
+        serializedVersion: 2
+        x: 38
+        y: 1097
+        width: 13
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70022f2fb8668a790800000000000000
+      internalID: -7518646826632601593
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Household_16
+      rect:
+        serializedVersion: 2
+        x: 506
+        y: 1020
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 601275e3b89624fb0800000000000000
+      internalID: -4665050217235144442
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Household_17
+      rect:
+        serializedVersion: 2
+        x: 482
+        y: 922
+        width: 44
+        height: 94
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d2b9e54da5f99d420800000000000000
+      internalID: 2655328667770460973
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Household_18
+      rect:
+        serializedVersion: 2
+        x: 482
+        y: 1000
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e24a8309f8227af0800000000000000
+      internalID: -400212366911192351
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Household_19
+      rect:
+        serializedVersion: 2
+        x: 498
+        y: 1004
+        width: 14
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e9b468c5b7c0c4f60800000000000000
+      internalID: 8019798760412826526
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Household_20
+      rect:
+        serializedVersion: 2
+        x: 822
+        y: 706
+        width: 13
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29e128426986496b0800000000000000
+      internalID: -5290488668186599790
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Household_21
+      rect:
+        serializedVersion: 2
+        x: 908
+        y: 674
+        width: 18
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28c7af9fa9fa020c0800000000000000
+      internalID: -4602485739018879870
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Household_22
+      rect:
+        serializedVersion: 2
+        x: 1013
+        y: 678
+        width: 23
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 04349585116917900800000000000000
+      internalID: 680490019950510912
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Household_23
+      rect:
+        serializedVersion: 2
+        x: 1035
+        y: 682
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 54d49bdc6c0336d70800000000000000
+      internalID: 9035118907848478021
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Household_24
+      rect:
+        serializedVersion: 2
+        x: 1057
+        y: 684
+        width: 13
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d5fcb77905163f7e0800000000000000
+      internalID: -1732934432840757411
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Household_25
+      rect:
+        serializedVersion: 2
+        x: 20
+        y: 642
+        width: 31
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 710cba281b0c12f20800000000000000
+      internalID: 3396207462648102935
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Household_26
+      rect:
+        serializedVersion: 2
+        x: 50
+        y: 662
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9d6d685ee04fe070800000000000000
+      internalID: 8137794444111736219
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Household_27
+      rect:
+        serializedVersion: 2
+        x: 1027
+        y: 650
+        width: 17
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 912dabe6a14c62b60800000000000000
+      internalID: 7721074228979225113
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Household_28
+      rect:
+        serializedVersion: 2
+        x: 1057
+        y: 640
+        width: 23
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fcb06dd2f067091e0800000000000000
+      internalID: -2193123210963842097
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Household_29
+      rect:
+        serializedVersion: 2
+        x: 745
+        y: 628
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 739834872f84fbe80800000000000000
+      internalID: -8160723793535071945
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Household_30
+      rect:
+        serializedVersion: 2
+        x: 762
+        y: 632
+        width: 19
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 64b084c8205812cc0800000000000000
+      internalID: -3737559969750840506
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Household_31
+      rect:
+        serializedVersion: 2
+        x: 1121
+        y: 602
+        width: 31
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cdeb196efcf614e10800000000000000
+      internalID: 2180146633341255388
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Household_32
+      rect:
+        serializedVersion: 2
+        x: 1155
+        y: 632
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c1cc2834f74374d0800000000000000
+      internalID: -3138085401107054144
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Household_33
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 654
+        height: 619
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c97a9339b6db6bf0800000000000000
+      internalID: -329934056758543934
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Household_34
+      rect:
+        serializedVersion: 2
+        x: 454
+        y: 499
+        width: 108
+        height: 129
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb60005ae9a30a300800000000000000
+      internalID: 261273231434974908
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Household_35
+      rect:
+        serializedVersion: 2
+        x: 653
+        y: 0
+        width: 601
+        height: 629
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a640087ed128eb30800000000000000
+      internalID: 4316737482214360739
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Household_36
+      rect:
+        serializedVersion: 2
+        x: 577
+        y: 339
+        width: 52
+        height: 73
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03060ee04ad1d2430800000000000000
+      internalID: 3759693854385659952
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Household_37
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 357
+        width: 20
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce581d5c1bd4b45a0800000000000000
+      internalID: -6536045008274749972
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Household_38
+      rect:
+        serializedVersion: 2
+        x: 653
+        y: 371
+        width: 11
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 816716d4aad5674c0800000000000000
+      internalID: -4290138608999762408
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Household_39
+      rect:
+        serializedVersion: 2
+        x: 1138
+        y: 331
+        width: 83
+        height: 73
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4daaa5d07fa2ce70800000000000000
+      internalID: 9134055893416717643
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Household_40
+      rect:
+        serializedVersion: 2
+        x: 1220
+        y: 357
+        width: 8
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5601847adc3d04fd0800000000000000
+      internalID: -2359653324513865627
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Household_41
+      rect:
+        serializedVersion: 2
+        x: 22
+        y: 216
+        width: 57
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a8e76a0a904050a0800000000000000
+      internalID: -6894939999160506201
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Household_42
+      rect:
+        serializedVersion: 2
+        x: 609
+        y: 316
+        width: 37
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e5d98f76afa66040800000000000000
+      internalID: 4640589595691046369
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Household_43
+      rect:
+        serializedVersion: 2
+        x: 635
+        y: 308
+        width: 7
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a5d3c35c4b12daf40800000000000000
+      internalID: 5741282160254139738
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Household_44
+      rect:
+        serializedVersion: 2
+        x: 1190
+        y: 307
+        width: 25
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1983e68ec4db329f0800000000000000
+      internalID: -494343396065920879
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Household_45
+      rect:
+        serializedVersion: 2
+        x: 601
+        y: 294
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29ce3885301c61d30800000000000000
+      internalID: 4401917905915341970
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Household_46
+      rect:
+        serializedVersion: 2
+        x: 611
+        y: 288
+        width: 19
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b02da44dc45e90ab0800000000000000
+      internalID: -5041246189722611189
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Household_47
+      rect:
+        serializedVersion: 2
+        x: 625
+        y: 288
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 45ba4ee22e22bbc30800000000000000
+      internalID: 4376129817765260116
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Household_48
+      rect:
+        serializedVersion: 2
+        x: 633
+        y: 288
+        width: 9
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 709b3b9c140aa1950800000000000000
+      internalID: 6420620423187380487
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Household_49
+      rect:
+        serializedVersion: 2
+        x: 645
+        y: 272
+        width: 9
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77b368f7d43c47150800000000000000
+      internalID: 5869530951990000503
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Household_50
+      rect:
+        serializedVersion: 2
+        x: 648
+        y: 286
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 658f95c47d4aec0d0800000000000000
+      internalID: -3400599424012257194
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Household_51
+      rect:
+        serializedVersion: 2
+        x: 1204
+        y: 270
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 763d370824e801720800000000000000
+      internalID: 2814906183380620135
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Household_52
+      rect:
+        serializedVersion: 2
+        x: 1204
+        y: 232
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b8331281842e5260800000000000000
+      internalID: 7088143002179418290
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Household_53
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 192
+        width: 7
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 834f11ecb06ab3c90800000000000000
+      internalID: -7188969810534730696
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Household_54
+      rect:
+        serializedVersion: 2
+        x: 1246
+        y: 112
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d2ea4b3ec6f15a70800000000000000
+      internalID: 8814097311359230679
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Household_55
+      rect:
+        serializedVersion: 2
+        x: 637
+        y: 75
+        width: 20
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 42d68e383dfb7bd20800000000000000
+      internalID: 3294312567616859428
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Household_56
+      rect:
+        serializedVersion: 2
+        x: 1220
+        y: 80
+        width: 7
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 34b10bde09ed741b0800000000000000
+      internalID: -5672320491605451965
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Household_57
+      rect:
+        serializedVersion: 2
+        x: 619
+        y: 25
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4bf28e46b74dd3430800000000000000
+      internalID: 3764398489990606772
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Household_58
+      rect:
+        serializedVersion: 2
+        x: 625
+        y: 24
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a6fdeeb004fe833c0800000000000000
+      internalID: -4379487579260657814
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Household_0: 5233029088534090717
+      Household_1: -5640105104519445207
+      Household_10: 662413135725863372
+      Household_11: 3951395888380679570
+      Household_12: -4966880930409568913
+      Household_13: 2070672920411579669
+      Household_14: -6765175727906541346
+      Household_15: -7518646826632601593
+      Household_16: -4665050217235144442
+      Household_17: 2655328667770460973
+      Household_18: -400212366911192351
+      Household_19: 8019798760412826526
+      Household_2: -8967865243763147015
+      Household_20: -5290488668186599790
+      Household_21: -4602485739018879870
+      Household_22: 680490019950510912
+      Household_23: 9035118907848478021
+      Household_24: -1732934432840757411
+      Household_25: 3396207462648102935
+      Household_26: 8137794444111736219
+      Household_27: 7721074228979225113
+      Household_28: -2193123210963842097
+      Household_29: -8160723793535071945
+      Household_3: 3701682493640793020
+      Household_30: -3737559969750840506
+      Household_31: 2180146633341255388
+      Household_32: -3138085401107054144
+      Household_33: -329934056758543934
+      Household_34: 261273231434974908
+      Household_35: 4316737482214360739
+      Household_36: 3759693854385659952
+      Household_37: -6536045008274749972
+      Household_38: -4290138608999762408
+      Household_39: 9134055893416717643
+      Household_4: -4617721528271020743
+      Household_40: -2359653324513865627
+      Household_41: -6894939999160506201
+      Household_42: 4640589595691046369
+      Household_43: 5741282160254139738
+      Household_44: -494343396065920879
+      Household_45: 4401917905915341970
+      Household_46: -5041246189722611189
+      Household_47: 4376129817765260116
+      Household_48: 6420620423187380487
+      Household_49: 5869530951990000503
+      Household_5: -6685572256499125675
+      Household_50: -3400599424012257194
+      Household_51: 2814906183380620135
+      Household_52: 7088143002179418290
+      Household_53: -7188969810534730696
+      Household_54: 8814097311359230679
+      Household_55: 3294312567616859428
+      Household_56: -5672320491605451965
+      Household_57: 3764398489990606772
+      Household_58: -4379487579260657814
+      Household_6: -575962914209793565
+      Household_7: -8464859041786510536
+      Household_8: -735541833760894675
+      Household_9: -3552216112618228492
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,0 +1,1092 @@
+fileFormatVersion: 2
+guid: 286ecaba11e238248af7f416213bd190
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 1541768236209622592
+    second: Pursuit_0
+  - first:
+      213: -7873324833166617311
+    second: Pursuit_1
+  - first:
+      213: -4034812355596944967
+    second: Pursuit_2
+  - first:
+      213: 9185675996606674728
+    second: Pursuit_3
+  - first:
+      213: -159926612459932431
+    second: Pursuit_4
+  - first:
+      213: -342663668629091310
+    second: Pursuit_5
+  - first:
+      213: -2002089962127091072
+    second: Pursuit_6
+  - first:
+      213: -426717822032232093
+    second: Pursuit_7
+  - first:
+      213: 7594670135278184635
+    second: Pursuit_8
+  - first:
+      213: -983252468204461962
+    second: Pursuit_9
+  - first:
+      213: 5964949567961780355
+    second: Pursuit_10
+  - first:
+      213: 3747249493126757086
+    second: Pursuit_11
+  - first:
+      213: -1053302062205417592
+    second: Pursuit_12
+  - first:
+      213: -5799672383786699113
+    second: Pursuit_13
+  - first:
+      213: -8651307873326465076
+    second: Pursuit_14
+  - first:
+      213: 2182047641320760728
+    second: Pursuit_15
+  - first:
+      213: -5202319616884185914
+    second: Pursuit_16
+  - first:
+      213: 7940066718696594639
+    second: Pursuit_17
+  - first:
+      213: 1856010008373834759
+    second: Pursuit_18
+  - first:
+      213: -4720150417442195539
+    second: Pursuit_19
+  - first:
+      213: -5063509825119553951
+    second: Pursuit_20
+  - first:
+      213: 4434358947043805109
+    second: Pursuit_21
+  - first:
+      213: -4145642154565294707
+    second: Pursuit_22
+  - first:
+      213: 2671064305617145877
+    second: Pursuit_23
+  - first:
+      213: -5758402974844852911
+    second: Pursuit_24
+  - first:
+      213: 1555049257707281823
+    second: Pursuit_25
+  - first:
+      213: -8167595705307121181
+    second: Pursuit_26
+  - first:
+      213: -5694943710056681813
+    second: Pursuit_27
+  - first:
+      213: -3782776944407389390
+    second: Pursuit_28
+  - first:
+      213: -2241922348726416693
+    second: Pursuit_29
+  - first:
+      213: 7799130108366493276
+    second: Pursuit_30
+  - first:
+      213: 3709532747892621546
+    second: Pursuit_31
+  - first:
+      213: 1366154118588784990
+    second: Pursuit_32
+  - first:
+      213: 7137035534497218908
+    second: Pursuit_33
+  - first:
+      213: -5770922613071760671
+    second: Pursuit_34
+  - first:
+      213: 4635407946502694219
+    second: Pursuit_35
+  - first:
+      213: 2828658709372465401
+    second: Pursuit_36
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 1
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 2
+    aniso: 2
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 0
+  spriteTessellationDetail: -1
+  textureType: 0
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 47
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Pursuit_0
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 17
+        width: 779
+        height: 870
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 04e414dca06756510800000000000000
+      internalID: 1541768236209622592
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pursuit_1
+      rect:
+        serializedVersion: 2
+        x: 710
+        y: 882
+        width: 7
+        height: 5
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 12597d567c45cb290800000000000000
+      internalID: -7873324833166617311
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pursuit_2
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 503
+        height: 877
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b979493a877108c0800000000000000
+      internalID: -4034812355596944967
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pursuit_3
+      rect:
+        serializedVersion: 2
+        x: 701
+        y: 872
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 827b29fa6a31a7f70800000000000000
+      internalID: 9185675996606674728
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pursuit_4
+      rect:
+        serializedVersion: 2
+        x: 542
+        y: 825
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f4b132e793d7cdf0800000000000000
+      internalID: -159926612459932431
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pursuit_5
+      rect:
+        serializedVersion: 2
+        x: 554
+        y: 824
+        width: 10
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 21c4ee9753d9e3bf0800000000000000
+      internalID: -342663668629091310
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pursuit_6
+      rect:
+        serializedVersion: 2
+        x: 556
+        y: 838
+        width: 8
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 08a1a0779c52734e0800000000000000
+      internalID: -2002089962127091072
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pursuit_7
+      rect:
+        serializedVersion: 2
+        x: 562
+        y: 823
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 361c076d66ef31af0800000000000000
+      internalID: -426717822032232093
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pursuit_8
+      rect:
+        serializedVersion: 2
+        x: 685
+        y: 821
+        width: 18
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb8268fef30b56960800000000000000
+      internalID: 7594670135278184635
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pursuit_9
+      rect:
+        serializedVersion: 2
+        x: 701
+        y: 823
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 670a524f619ca52f0800000000000000
+      internalID: -983252468204461962
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pursuit_10
+      rect:
+        serializedVersion: 2
+        x: 1072
+        y: 840
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3805b754702c7c250800000000000000
+      internalID: 5964949567961780355
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pursuit_11
+      rect:
+        serializedVersion: 2
+        x: 1097
+        y: 819
+        width: 9
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eda359a6f87e00430800000000000000
+      internalID: 3747249493126757086
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pursuit_12
+      rect:
+        serializedVersion: 2
+        x: 1250
+        y: 797
+        width: 79
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8874f05ea5be161f0800000000000000
+      internalID: -1053302062205417592
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pursuit_13
+      rect:
+        serializedVersion: 2
+        x: 1322
+        y: 811
+        width: 14
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79630c6e1bc638fa0800000000000000
+      internalID: -5799672383786699113
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pursuit_14
+      rect:
+        serializedVersion: 2
+        x: 1328
+        y: 813
+        width: 30
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ccff5d7635160f780800000000000000
+      internalID: -8651307873326465076
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pursuit_15
+      rect:
+        serializedVersion: 2
+        x: 1363
+        y: 773
+        width: 59
+        height: 98
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 89527efc4c0384e10800000000000000
+      internalID: 2182047641320760728
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pursuit_16
+      rect:
+        serializedVersion: 2
+        x: 1421
+        y: 811
+        width: 23
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c4629b1fd5adc7b0800000000000000
+      internalID: -5202319616884185914
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pursuit_17
+      rect:
+        serializedVersion: 2
+        x: 1455
+        y: 795
+        width: 46
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fccdfc4cc98c03e60800000000000000
+      internalID: 7940066718696594639
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pursuit_18
+      rect:
+        serializedVersion: 2
+        x: 1540
+        y: 753
+        width: 177
+        height: 116
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70431b0e44fd1c910800000000000000
+      internalID: 1856010008373834759
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pursuit_19
+      rect:
+        serializedVersion: 2
+        x: 1322
+        y: 794
+        width: 20
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da732f92438ae7eb0800000000000000
+      internalID: -4720150417442195539
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pursuit_20
+      rect:
+        serializedVersion: 2
+        x: 1326
+        y: 771
+        width: 20
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1667c0544accab9b0800000000000000
+      internalID: -5063509825119553951
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pursuit_21
+      rect:
+        serializedVersion: 2
+        x: 1343
+        y: 761
+        width: 31
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b70f15d7f10a8d30800000000000000
+      internalID: 4434358947043805109
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pursuit_22
+      rect:
+        serializedVersion: 2
+        x: 1112
+        y: 755
+        width: 16
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d85204bcc68b776c0800000000000000
+      internalID: -4145642154565294707
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pursuit_23
+      rect:
+        serializedVersion: 2
+        x: 1201
+        y: 754
+        width: 58
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 510198485d6811520800000000000000
+      internalID: 2671064305617145877
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pursuit_24
+      rect:
+        serializedVersion: 2
+        x: 1266
+        y: 743
+        width: 25
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 155e1d2f00b0610b0800000000000000
+      internalID: -5758402974844852911
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pursuit_25
+      rect:
+        serializedVersion: 2
+        x: 1288
+        y: 733
+        width: 40
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9d90e59f05a49510800000000000000
+      internalID: 1555049257707281823
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pursuit_26
+      rect:
+        serializedVersion: 2
+        x: 1403
+        y: 773
+        width: 37
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e9b924dafed6ae80800000000000000
+      internalID: -8167595705307121181
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pursuit_27
+      rect:
+        serializedVersion: 2
+        x: 1480
+        y: 755
+        width: 17
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: baee93a6ede77f0b0800000000000000
+      internalID: -5694943710056681813
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pursuit_28
+      rect:
+        serializedVersion: 2
+        x: 1711
+        y: 759
+        width: 18
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 23b5f0c3960e08bc0800000000000000
+      internalID: -3782776944407389390
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pursuit_29
+      rect:
+        serializedVersion: 2
+        x: 1724
+        y: 763
+        width: 7
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bca0726808713e0e0800000000000000
+      internalID: -2241922348726416693
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pursuit_30
+      rect:
+        serializedVersion: 2
+        x: 1730
+        y: 763
+        width: 11
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c561d3213831c3c60800000000000000
+      internalID: 7799130108366493276
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pursuit_31
+      rect:
+        serializedVersion: 2
+        x: 1129
+        y: 25
+        width: 645
+        height: 732
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae081d85168ea7330800000000000000
+      internalID: 3709532747892621546
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pursuit_32
+      rect:
+        serializedVersion: 2
+        x: 1204
+        y: 747
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e51ebe2ceed85f210800000000000000
+      internalID: 1366154118588784990
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pursuit_33
+      rect:
+        serializedVersion: 2
+        x: 1724
+        y: 740
+        width: 21
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c510c074108db0360800000000000000
+      internalID: 7137035534497218908
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pursuit_34
+      rect:
+        serializedVersion: 2
+        x: 1264
+        y: 735
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e2b695857099efa0800000000000000
+      internalID: -5770922613071760671
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pursuit_35
+      rect:
+        serializedVersion: 2
+        x: 498
+        y: 31
+        width: 19
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b45e058c7f6445040800000000000000
+      internalID: 4635407946502694219
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pursuit_36
+      rect:
+        serializedVersion: 2
+        x: 532
+        y: 39
+        width: 19
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f0f5fafb1a614720800000000000000
+      internalID: 2828658709372465401
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Pursuit_0: 1541768236209622592
+      Pursuit_1: -7873324833166617311
+      Pursuit_10: 5964949567961780355
+      Pursuit_11: 3747249493126757086
+      Pursuit_12: -1053302062205417592
+      Pursuit_13: -5799672383786699113
+      Pursuit_14: -8651307873326465076
+      Pursuit_15: 2182047641320760728
+      Pursuit_16: -5202319616884185914
+      Pursuit_17: 7940066718696594639
+      Pursuit_18: 1856010008373834759
+      Pursuit_19: -4720150417442195539
+      Pursuit_2: -4034812355596944967
+      Pursuit_20: -5063509825119553951
+      Pursuit_21: 4434358947043805109
+      Pursuit_22: -4145642154565294707
+      Pursuit_23: 2671064305617145877
+      Pursuit_24: -5758402974844852911
+      Pursuit_25: 1555049257707281823
+      Pursuit_26: -8167595705307121181
+      Pursuit_27: -5694943710056681813
+      Pursuit_28: -3782776944407389390
+      Pursuit_29: -2241922348726416693
+      Pursuit_3: 9185675996606674728
+      Pursuit_30: 7799130108366493276
+      Pursuit_31: 3709532747892621546
+      Pursuit_32: 1366154118588784990
+      Pursuit_33: 7137035534497218908
+      Pursuit_34: -5770922613071760671
+      Pursuit_35: 4635407946502694219
+      Pursuit_36: 2828658709372465401
+      Pursuit_4: -159926612459932431
+      Pursuit_5: -342663668629091310
+      Pursuit_6: -2002089962127091072
+      Pursuit_7: -426717822032232093
+      Pursuit_8: 7594670135278184635
+      Pursuit_9: -983252468204461962
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

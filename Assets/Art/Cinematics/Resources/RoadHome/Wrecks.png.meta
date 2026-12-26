@@ -1,0 +1,2548 @@
+fileFormatVersion: 2
+guid: 08cf24740f01eaf459069c08783a706b
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -330640622349620971
+    second: Wrecks_0
+  - first:
+      213: -2947848661812655629
+    second: Wrecks_1
+  - first:
+      213: -8854247275390446234
+    second: Wrecks_2
+  - first:
+      213: -76387062492349641
+    second: Wrecks_3
+  - first:
+      213: -603969371328857501
+    second: Wrecks_4
+  - first:
+      213: -5404982197377036540
+    second: Wrecks_5
+  - first:
+      213: 1488728237711732008
+    second: Wrecks_6
+  - first:
+      213: 7183726576254309591
+    second: Wrecks_7
+  - first:
+      213: -5891334451194340721
+    second: Wrecks_8
+  - first:
+      213: -197063025224068127
+    second: Wrecks_9
+  - first:
+      213: 2594090067846049245
+    second: Wrecks_10
+  - first:
+      213: 8440914620130982315
+    second: Wrecks_11
+  - first:
+      213: 4102934491200522527
+    second: Wrecks_12
+  - first:
+      213: 4853047786952239866
+    second: Wrecks_13
+  - first:
+      213: -4245898881090252363
+    second: Wrecks_14
+  - first:
+      213: -4631965420211878868
+    second: Wrecks_15
+  - first:
+      213: -2798238976361791492
+    second: Wrecks_16
+  - first:
+      213: 4036330269761629546
+    second: Wrecks_17
+  - first:
+      213: 491439177206112261
+    second: Wrecks_18
+  - first:
+      213: 6513454490209269075
+    second: Wrecks_19
+  - first:
+      213: -5656763989694913899
+    second: Wrecks_20
+  - first:
+      213: -8167433390976620193
+    second: Wrecks_21
+  - first:
+      213: 5440026332334359196
+    second: Wrecks_22
+  - first:
+      213: -6712837381591768411
+    second: Wrecks_23
+  - first:
+      213: -5184886218225135647
+    second: Wrecks_24
+  - first:
+      213: 2868172654439034499
+    second: Wrecks_25
+  - first:
+      213: 6520185795912704844
+    second: Wrecks_26
+  - first:
+      213: -6130701660569405768
+    second: Wrecks_27
+  - first:
+      213: -7315816759161152696
+    second: Wrecks_28
+  - first:
+      213: 4668363926816898797
+    second: Wrecks_29
+  - first:
+      213: -8860394071036222622
+    second: Wrecks_30
+  - first:
+      213: -91051956203169256
+    second: Wrecks_31
+  - first:
+      213: 114705193162069696
+    second: Wrecks_32
+  - first:
+      213: -5211663385001950145
+    second: Wrecks_33
+  - first:
+      213: 4377570976524514698
+    second: Wrecks_34
+  - first:
+      213: -3092234622984243933
+    second: Wrecks_35
+  - first:
+      213: 550427992928164518
+    second: Wrecks_36
+  - first:
+      213: -3111532913930343772
+    second: Wrecks_37
+  - first:
+      213: 6935224379004024933
+    second: Wrecks_38
+  - first:
+      213: 2617275989993280117
+    second: Wrecks_39
+  - first:
+      213: 4608099428611272190
+    second: Wrecks_40
+  - first:
+      213: -1813966950519310674
+    second: Wrecks_41
+  - first:
+      213: 7768283657013971641
+    second: Wrecks_42
+  - first:
+      213: -499260836581848705
+    second: Wrecks_43
+  - first:
+      213: 1654395503274993952
+    second: Wrecks_44
+  - first:
+      213: 4442348033465347270
+    second: Wrecks_45
+  - first:
+      213: -8090152183050427655
+    second: Wrecks_46
+  - first:
+      213: -8632870085856781231
+    second: Wrecks_47
+  - first:
+      213: 4186466498205754313
+    second: Wrecks_48
+  - first:
+      213: -3977189295470825083
+    second: Wrecks_49
+  - first:
+      213: 5198474174787273330
+    second: Wrecks_50
+  - first:
+      213: -4995527808528154674
+    second: Wrecks_51
+  - first:
+      213: 7962666467829474750
+    second: Wrecks_52
+  - first:
+      213: -9124282710912660682
+    second: Wrecks_53
+  - first:
+      213: -4854718496614598610
+    second: Wrecks_54
+  - first:
+      213: 2513331293488806798
+    second: Wrecks_55
+  - first:
+      213: -852605861051915954
+    second: Wrecks_56
+  - first:
+      213: -1291355751910611824
+    second: Wrecks_57
+  - first:
+      213: -9196940422248649890
+    second: Wrecks_58
+  - first:
+      213: -6197227936423072995
+    second: Wrecks_59
+  - first:
+      213: 7668212564443905004
+    second: Wrecks_60
+  - first:
+      213: -2939896567260846272
+    second: Wrecks_61
+  - first:
+      213: -1171831673829202369
+    second: Wrecks_62
+  - first:
+      213: 6068182361783052438
+    second: Wrecks_63
+  - first:
+      213: -3959241510103619136
+    second: Wrecks_64
+  - first:
+      213: 5530185273868736149
+    second: Wrecks_65
+  - first:
+      213: 8639337426292562357
+    second: Wrecks_66
+  - first:
+      213: 894617755096835808
+    second: Wrecks_67
+  - first:
+      213: -7467284372989777760
+    second: Wrecks_68
+  - first:
+      213: 3861762667823009009
+    second: Wrecks_69
+  - first:
+      213: 9053918513367321120
+    second: Wrecks_70
+  - first:
+      213: -4787253909042713664
+    second: Wrecks_71
+  - first:
+      213: -2087118551445807727
+    second: Wrecks_72
+  - first:
+      213: 141107018165580034
+    second: Wrecks_73
+  - first:
+      213: -1018660501972214559
+    second: Wrecks_74
+  - first:
+      213: 9145091161997168075
+    second: Wrecks_75
+  - first:
+      213: -7275712648690767428
+    second: Wrecks_76
+  - first:
+      213: 2682096913804143020
+    second: Wrecks_77
+  - first:
+      213: -1898188231874485145
+    second: Wrecks_78
+  - first:
+      213: -967398177557512770
+    second: Wrecks_79
+  - first:
+      213: 1390598092565687278
+    second: Wrecks_80
+  - first:
+      213: 7326843319603454339
+    second: Wrecks_81
+  - first:
+      213: 488726744032759798
+    second: Wrecks_82
+  - first:
+      213: -4408968105567907984
+    second: Wrecks_83
+  - first:
+      213: 6248580092280966794
+    second: Wrecks_84
+  - first:
+      213: -6894243858971916449
+    second: Wrecks_85
+  - first:
+      213: -9208505335586607666
+    second: Wrecks_86
+  - first:
+      213: -8792073484021199416
+    second: Wrecks_87
+  - first:
+      213: 6795637857816492334
+    second: Wrecks_88
+  - first:
+      213: -8454635784492493563
+    second: Wrecks_89
+  - first:
+      213: -6221059985978038579
+    second: Wrecks_90
+  - first:
+      213: 3059256837093194585
+    second: Wrecks_91
+  - first:
+      213: 2978314890827958879
+    second: Wrecks_92
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 1
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 2
+    aniso: 2
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 0
+  spriteTessellationDetail: -1
+  textureType: 0
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 47
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Wrecks_0
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 827
+        width: 26
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 51969841b14596bf0800000000000000
+      internalID: -330640622349620971
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wrecks_1
+      rect:
+        serializedVersion: 2
+        x: 70
+        y: 838
+        width: 26
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f9cb0da2432717d0800000000000000
+      internalID: -2947848661812655629
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wrecks_2
+      rect:
+        serializedVersion: 2
+        x: 119
+        y: 821
+        width: 33
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 665d1ecc3056f1580800000000000000
+      internalID: -8854247275390446234
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wrecks_3
+      rect:
+        serializedVersion: 2
+        x: 254
+        y: 791
+        width: 134
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73b35b21f5e90fef0800000000000000
+      internalID: -76387062492349641
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wrecks_4
+      rect:
+        serializedVersion: 2
+        x: 443
+        y: 837
+        width: 42
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 36a3ab68e054e97f0800000000000000
+      internalID: -603969371328857501
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wrecks_5
+      rect:
+        serializedVersion: 2
+        x: 488
+        y: 805
+        width: 110
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40f080c0455adf4b0800000000000000
+      internalID: -5404982197377036540
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wrecks_6
+      rect:
+        serializedVersion: 2
+        x: 697
+        y: 804
+        width: 96
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82da6efc17609a410800000000000000
+      internalID: 1488728237711732008
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wrecks_7
+      rect:
+        serializedVersion: 2
+        x: 837
+        y: 787
+        width: 79
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d4db259249b1b360800000000000000
+      internalID: 7183726576254309591
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wrecks_8
+      rect:
+        serializedVersion: 2
+        x: 919
+        y: 374
+        width: 435
+        height: 499
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f8a5a8fb786cd3ea0800000000000000
+      internalID: -5891334451194340721
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wrecks_9
+      rect:
+        serializedVersion: 2
+        x: 1357
+        y: 404
+        width: 400
+        height: 465
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e3d72ff834e34df0800000000000000
+      internalID: -197063025224068127
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wrecks_10
+      rect:
+        serializedVersion: 2
+        x: 46
+        y: 783
+        width: 50
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ddd25513c2f000420800000000000000
+      internalID: 2594090067846049245
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wrecks_11
+      rect:
+        serializedVersion: 2
+        x: 95
+        y: 805
+        width: 19
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba9fe480027242570800000000000000
+      internalID: 8440914620130982315
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wrecks_12
+      rect:
+        serializedVersion: 2
+        x: 151
+        y: 815
+        width: 56
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1984b47e2d80f830800000000000000
+      internalID: 4102934491200522527
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wrecks_13
+      rect:
+        serializedVersion: 2
+        x: 441
+        y: 804
+        width: 12
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: afaa84bef3d795340800000000000000
+      internalID: 4853047786952239866
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wrecks_14
+      rect:
+        serializedVersion: 2
+        x: 458
+        y: 781
+        width: 31
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b11360a6798315c0800000000000000
+      internalID: -4245898881090252363
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wrecks_15
+      rect:
+        serializedVersion: 2
+        x: 1290
+        y: 797
+        width: 19
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c24c064ddf3f7bfb0800000000000000
+      internalID: -4631965420211878868
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wrecks_16
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 799
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cff7d490a78aa29d0800000000000000
+      internalID: -2798238976361791492
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wrecks_17
+      rect:
+        serializedVersion: 2
+        x: 409
+        y: 773
+        width: 11
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a6d6c45befce30830800000000000000
+      internalID: 4036330269761629546
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wrecks_18
+      rect:
+        serializedVersion: 2
+        x: 439
+        y: 368
+        width: 483
+        height: 438
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 500a412f351f1d600800000000000000
+      internalID: 491439177206112261
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wrecks_19
+      rect:
+        serializedVersion: 2
+        x: 441
+        y: 787
+        width: 13
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 355b89d5950746a50800000000000000
+      internalID: 6513454490209269075
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wrecks_20
+      rect:
+        serializedVersion: 2
+        x: 853
+        y: 789
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59263084f132f71b0800000000000000
+      internalID: -5656763989694913899
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wrecks_21
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 390
+        width: 416
+        height: 395
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f59ac249a9277ae80800000000000000
+      internalID: -8167433390976620193
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wrecks_22
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 725
+        width: 68
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c928f83702bde7b40800000000000000
+      internalID: 5440026332334359196
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wrecks_23
+      rect:
+        serializedVersion: 2
+        x: 28
+        y: 773
+        width: 19
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a26243b7f537d2a0800000000000000
+      internalID: -6712837381591768411
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wrecks_24
+      rect:
+        serializedVersion: 2
+        x: 419
+        y: 725
+        width: 34
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ef4fd984759b08b0800000000000000
+      internalID: -5184886218225135647
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wrecks_25
+      rect:
+        serializedVersion: 2
+        x: 1320
+        y: 741
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38ee35e35dbcdc720800000000000000
+      internalID: 2868172654439034499
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wrecks_26
+      rect:
+        serializedVersion: 2
+        x: 1330
+        y: 745
+        width: 20
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c43acea9f6a5c7a50800000000000000
+      internalID: 6520185795912704844
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wrecks_27
+      rect:
+        serializedVersion: 2
+        x: 1347
+        y: 743
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b6fcd1525f5beaa0800000000000000
+      internalID: -6130701660569405768
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wrecks_28
+      rect:
+        serializedVersion: 2
+        x: 1306
+        y: 666
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 84b995c1b6ff87a90800000000000000
+      internalID: -7315816759161152696
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wrecks_29
+      rect:
+        serializedVersion: 2
+        x: 1312
+        y: 666
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dee3b24e14c59c040800000000000000
+      internalID: 4668363926816898797
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wrecks_30
+      rect:
+        serializedVersion: 2
+        x: 1275
+        y: 518
+        width: 6
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 263a8e9698e890580800000000000000
+      internalID: -8860394071036222622
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wrecks_31
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 517
+        width: 17
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 81ad76e6ab48cbef0800000000000000
+      internalID: -91051956203169256
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wrecks_32
+      rect:
+        serializedVersion: 2
+        x: 1298
+        y: 499
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c65154f3c3879100800000000000000
+      internalID: 114705193162069696
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wrecks_33
+      rect:
+        serializedVersion: 2
+        x: 264
+        y: 479
+        width: 13
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f348c0093c37ca7b0800000000000000
+      internalID: -5211663385001950145
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wrecks_34
+      rect:
+        serializedVersion: 2
+        x: 286
+        y: 467
+        width: 19
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a85bdca1c9140cc30800000000000000
+      internalID: 4377570976524514698
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wrecks_35
+      rect:
+        serializedVersion: 2
+        x: 312
+        y: 473
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3253cd66efc2615d0800000000000000
+      internalID: -3092234622984243933
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wrecks_36
+      rect:
+        serializedVersion: 2
+        x: 693
+        y: 466
+        width: 19
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6aa1ae0e75383a700800000000000000
+      internalID: 550427992928164518
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wrecks_37
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 464
+        width: 17
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4aaee36ec4d91d4d0800000000000000
+      internalID: -3111532913930343772
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wrecks_38
+      rect:
+        serializedVersion: 2
+        x: 1353
+        y: 473
+        width: 9
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 568f92c04ddde3060800000000000000
+      internalID: 6935224379004024933
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wrecks_39
+      rect:
+        serializedVersion: 2
+        x: 278
+        y: 450
+        width: 11
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57255be55ae625420800000000000000
+      internalID: 2617275989993280117
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wrecks_40
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 465
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: efd2e0cf30243ff30800000000000000
+      internalID: 4608099428611272190
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wrecks_41
+      rect:
+        serializedVersion: 2
+        x: 307
+        y: 467
+        width: 11
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea67ff75bae73d6e0800000000000000
+      internalID: -1813966950519310674
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wrecks_42
+      rect:
+        serializedVersion: 2
+        x: 749
+        y: 457
+        width: 10
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ba4ac2f3dc7ecb60800000000000000
+      internalID: 7768283657013971641
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wrecks_43
+      rect:
+        serializedVersion: 2
+        x: 871
+        y: 459
+        width: 17
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7946411ae44219f0800000000000000
+      internalID: -499260836581848705
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wrecks_44
+      rect:
+        serializedVersion: 2
+        x: 1308
+        y: 450
+        width: 16
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 029a5b2e1f795f610800000000000000
+      internalID: 1654395503274993952
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wrecks_45
+      rect:
+        serializedVersion: 2
+        x: 1320
+        y: 466
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6cc6b57fff366ad30800000000000000
+      internalID: 4442348033465347270
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wrecks_46
+      rect:
+        serializedVersion: 2
+        x: 54
+        y: 416
+        width: 28
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f2ad66f3710abf80800000000000000
+      internalID: -8090152183050427655
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wrecks_47
+      rect:
+        serializedVersion: 2
+        x: 218
+        y: 450
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 15c19645562e13880800000000000000
+      internalID: -8632870085856781231
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wrecks_48
+      rect:
+        serializedVersion: 2
+        x: 443
+        y: 450
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c3a0a96911591a30800000000000000
+      internalID: 4186466498205754313
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wrecks_49
+      rect:
+        serializedVersion: 2
+        x: 599
+        y: 433
+        width: 13
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 581b9f6686f2ec8c0800000000000000
+      internalID: -3977189295470825083
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wrecks_50
+      rect:
+        serializedVersion: 2
+        x: 611
+        y: 430
+        width: 39
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 272cc3228b0b42840800000000000000
+      internalID: 5198474174787273330
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wrecks_51
+      rect:
+        serializedVersion: 2
+        x: 808
+        y: 434
+        width: 24
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ecff713fce15caab0800000000000000
+      internalID: -4995527808528154674
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wrecks_52
+      rect:
+        serializedVersion: 2
+        x: 1312
+        y: 403
+        width: 26
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb5e3e7e6f2118e60800000000000000
+      internalID: 7962666467829474750
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wrecks_53
+      rect:
+        serializedVersion: 2
+        x: 1318
+        y: 445
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63b00d98739006180800000000000000
+      internalID: -9124282710912660682
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wrecks_54
+      rect:
+        serializedVersion: 2
+        x: 1713
+        y: 452
+        width: 14
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e28b4ccaf3390acb0800000000000000
+      internalID: -4854718496614598610
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wrecks_55
+      rect:
+        serializedVersion: 2
+        x: 359
+        y: 416
+        width: 13
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8bf547ce7521e220800000000000000
+      internalID: 2513331293488806798
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wrecks_56
+      rect:
+        serializedVersion: 2
+        x: 427
+        y: 420
+        width: 27
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e41a5969c7fea24f0800000000000000
+      internalID: -852605861051915954
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wrecks_57
+      rect:
+        serializedVersion: 2
+        x: 520
+        y: 421
+        width: 11
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 094e5b819ce241ee0800000000000000
+      internalID: -1291355751910611824
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wrecks_58
+      rect:
+        serializedVersion: 2
+        x: 529
+        y: 409
+        width: 34
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e5b2077d967ed5080800000000000000
+      internalID: -9196940422248649890
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wrecks_59
+      rect:
+        serializedVersion: 2
+        x: 627
+        y: 372
+        width: 53
+        height: 71
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d1b2061b6060ff9a0800000000000000
+      internalID: -6197227936423072995
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wrecks_60
+      rect:
+        serializedVersion: 2
+        x: 685
+        y: 426
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cebbddd03b6fa6a60800000000000000
+      internalID: 7668212564443905004
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wrecks_61
+      rect:
+        serializedVersion: 2
+        x: 1072
+        y: 436
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 047e608f5a36337d0800000000000000
+      internalID: -2939896567260846272
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wrecks_62
+      rect:
+        serializedVersion: 2
+        x: 1078
+        y: 435
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f36ebd02d41dcbfe0800000000000000
+      internalID: -1171831673829202369
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wrecks_63
+      rect:
+        serializedVersion: 2
+        x: 1258
+        y: 422
+        width: 17
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 698ae5a15b3863450800000000000000
+      internalID: 6068182361783052438
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wrecks_64
+      rect:
+        serializedVersion: 2
+        x: 153
+        y: 398
+        width: 44
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c9ea42d2d2fd09c0800000000000000
+      internalID: -3959241510103619136
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wrecks_65
+      rect:
+        serializedVersion: 2
+        x: 347
+        y: 418
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 596da07d43a2fbc40800000000000000
+      internalID: 5530185273868736149
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wrecks_66
+      rect:
+        serializedVersion: 2
+        x: 357
+        y: 398
+        width: 13
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b9d7e4bd9715e770800000000000000
+      internalID: 8639337426292562357
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wrecks_67
+      rect:
+        serializedVersion: 2
+        x: 518
+        y: 410
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e6ed4ebb125a6c00800000000000000
+      internalID: 894617755096835808
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wrecks_68
+      rect:
+        serializedVersion: 2
+        x: 685
+        y: 346
+        width: 44
+        height: 75
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a86e171d60ee5890800000000000000
+      internalID: -7467284372989777760
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wrecks_69
+      rect:
+        serializedVersion: 2
+        x: 728
+        y: 388
+        width: 25
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1fc84769facb79530800000000000000
+      internalID: 3861762667823009009
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wrecks_70
+      rect:
+        serializedVersion: 2
+        x: 766
+        y: 363
+        width: 35
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 02a879e0beaf5ad70800000000000000
+      internalID: 9053918513367321120
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wrecks_71
+      rect:
+        serializedVersion: 2
+        x: 1072
+        y: 420
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0cba8e50fe1409db0800000000000000
+      internalID: -4787253909042713664
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wrecks_72
+      rect:
+        serializedVersion: 2
+        x: 1199
+        y: 420
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 19dd1f84cb01903e0800000000000000
+      internalID: -2087118551445807727
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wrecks_73
+      rect:
+        serializedVersion: 2
+        x: 62
+        y: 394
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 201f21dd51055f100800000000000000
+      internalID: 141107018165580034
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wrecks_74
+      rect:
+        serializedVersion: 2
+        x: 446
+        y: 21
+        width: 422
+        height: 390
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ec9939abadfcd1f0800000000000000
+      internalID: -1018660501972214559
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wrecks_75
+      rect:
+        serializedVersion: 2
+        x: 476
+        y: 398
+        width: 11
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bcdc76585f3e9ee70800000000000000
+      internalID: 9145091161997168075
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wrecks_76
+      rect:
+        serializedVersion: 2
+        x: 1324
+        y: 29
+        width: 450
+        height: 382
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb968f6f4e9770b90800000000000000
+      internalID: -7275712648690767428
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wrecks_77
+      rect:
+        serializedVersion: 2
+        x: 1738
+        y: 388
+        width: 19
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca9a778cee8b83520800000000000000
+      internalID: 2682096913804143020
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wrecks_78
+      rect:
+        serializedVersion: 2
+        x: 1766
+        y: 389
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7646b423cd748a5e0800000000000000
+      internalID: -1898188231874485145
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wrecks_79
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 447
+        height: 392
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ebdf256ab7c1392f0800000000000000
+      internalID: -967398177557512770
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wrecks_80
+      rect:
+        serializedVersion: 2
+        x: 312
+        y: 386
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eeba6b4f8956c4310800000000000000
+      internalID: 1390598092565687278
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wrecks_81
+      rect:
+        serializedVersion: 2
+        x: 1177
+        y: 377
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38168ed0e2d2ea560800000000000000
+      internalID: 7326843319603454339
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wrecks_82
+      rect:
+        serializedVersion: 2
+        x: 439
+        y: 338
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ff4e42626e48c600800000000000000
+      internalID: 488726744032759798
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wrecks_83
+      rect:
+        serializedVersion: 2
+        x: 869
+        y: 0
+        width: 457
+        height: 375
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07f09912ed230d2c0800000000000000
+      internalID: -4408968105567907984
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wrecks_84
+      rect:
+        serializedVersion: 2
+        x: 1320
+        y: 338
+        width: 11
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a8e0cfecc7a67b650800000000000000
+      internalID: 6248580092280966794
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wrecks_85
+      rect:
+        serializedVersion: 2
+        x: 1328
+        y: 342
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f578f0fccb9b250a0800000000000000
+      internalID: -6894243858971916449
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wrecks_86
+      rect:
+        serializedVersion: 2
+        x: 431
+        y: 289
+        width: 18
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ecd2210af21d43080800000000000000
+      internalID: -9208505335586607666
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wrecks_87
+      rect:
+        serializedVersion: 2
+        x: 1322
+        y: 296
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8cd09c9afb74cf580800000000000000
+      internalID: -8792073484021199416
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wrecks_88
+      rect:
+        serializedVersion: 2
+        x: 1322
+        y: 257
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e29395970a4fe4e50800000000000000
+      internalID: 6795637857816492334
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wrecks_89
+      rect:
+        serializedVersion: 2
+        x: 1328
+        y: 259
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 505d4007c891baa80800000000000000
+      internalID: -8454635784492493563
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wrecks_90
+      rect:
+        serializedVersion: 2
+        x: 1328
+        y: 241
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc6e16147ea5aa9a0800000000000000
+      internalID: -6221059985978038579
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wrecks_91
+      rect:
+        serializedVersion: 2
+        x: 441
+        y: 63
+        width: 8
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95bff9b72e9a47a20800000000000000
+      internalID: 3059256837093194585
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wrecks_92
+      rect:
+        serializedVersion: 2
+        x: 558
+        y: 33
+        width: 8
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f5a8e090d99155920800000000000000
+      internalID: 2978314890827958879
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Wrecks_0: -330640622349620971
+      Wrecks_1: -2947848661812655629
+      Wrecks_10: 2594090067846049245
+      Wrecks_11: 8440914620130982315
+      Wrecks_12: 4102934491200522527
+      Wrecks_13: 4853047786952239866
+      Wrecks_14: -4245898881090252363
+      Wrecks_15: -4631965420211878868
+      Wrecks_16: -2798238976361791492
+      Wrecks_17: 4036330269761629546
+      Wrecks_18: 491439177206112261
+      Wrecks_19: 6513454490209269075
+      Wrecks_2: -8854247275390446234
+      Wrecks_20: -5656763989694913899
+      Wrecks_21: -8167433390976620193
+      Wrecks_22: 5440026332334359196
+      Wrecks_23: -6712837381591768411
+      Wrecks_24: -5184886218225135647
+      Wrecks_25: 2868172654439034499
+      Wrecks_26: 6520185795912704844
+      Wrecks_27: -6130701660569405768
+      Wrecks_28: -7315816759161152696
+      Wrecks_29: 4668363926816898797
+      Wrecks_3: -76387062492349641
+      Wrecks_30: -8860394071036222622
+      Wrecks_31: -91051956203169256
+      Wrecks_32: 114705193162069696
+      Wrecks_33: -5211663385001950145
+      Wrecks_34: 4377570976524514698
+      Wrecks_35: -3092234622984243933
+      Wrecks_36: 550427992928164518
+      Wrecks_37: -3111532913930343772
+      Wrecks_38: 6935224379004024933
+      Wrecks_39: 2617275989993280117
+      Wrecks_4: -603969371328857501
+      Wrecks_40: 4608099428611272190
+      Wrecks_41: -1813966950519310674
+      Wrecks_42: 7768283657013971641
+      Wrecks_43: -499260836581848705
+      Wrecks_44: 1654395503274993952
+      Wrecks_45: 4442348033465347270
+      Wrecks_46: -8090152183050427655
+      Wrecks_47: -8632870085856781231
+      Wrecks_48: 4186466498205754313
+      Wrecks_49: -3977189295470825083
+      Wrecks_5: -5404982197377036540
+      Wrecks_50: 5198474174787273330
+      Wrecks_51: -4995527808528154674
+      Wrecks_52: 7962666467829474750
+      Wrecks_53: -9124282710912660682
+      Wrecks_54: -4854718496614598610
+      Wrecks_55: 2513331293488806798
+      Wrecks_56: -852605861051915954
+      Wrecks_57: -1291355751910611824
+      Wrecks_58: -9196940422248649890
+      Wrecks_59: -6197227936423072995
+      Wrecks_6: 1488728237711732008
+      Wrecks_60: 7668212564443905004
+      Wrecks_61: -2939896567260846272
+      Wrecks_62: -1171831673829202369
+      Wrecks_63: 6068182361783052438
+      Wrecks_64: -3959241510103619136
+      Wrecks_65: 5530185273868736149
+      Wrecks_66: 8639337426292562357
+      Wrecks_67: 894617755096835808
+      Wrecks_68: -7467284372989777760
+      Wrecks_69: 3861762667823009009
+      Wrecks_7: 7183726576254309591
+      Wrecks_70: 9053918513367321120
+      Wrecks_71: -4787253909042713664
+      Wrecks_72: -2087118551445807727
+      Wrecks_73: 141107018165580034
+      Wrecks_74: -1018660501972214559
+      Wrecks_75: 9145091161997168075
+      Wrecks_76: -7275712648690767428
+      Wrecks_77: 2682096913804143020
+      Wrecks_78: -1898188231874485145
+      Wrecks_79: -967398177557512770
+      Wrecks_8: -5891334451194340721
+      Wrecks_80: 1390598092565687278
+      Wrecks_81: 7326843319603454339
+      Wrecks_82: 488726744032759798
+      Wrecks_83: -4408968105567907984
+      Wrecks_84: 6248580092280966794
+      Wrecks_85: -6894243858971916449
+      Wrecks_86: -9208505335586607666
+      Wrecks_87: -8792073484021199416
+      Wrecks_88: 6795637857816492334
+      Wrecks_89: -8454635784492493563
+      Wrecks_9: -197063025224068127
+      Wrecks_90: -6221059985978038579
+      Wrecks_91: 3059256837093194585
+      Wrecks_92: 2978314890827958879
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

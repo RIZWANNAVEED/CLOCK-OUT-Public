@@ -1,0 +1,1092 @@
+fileFormatVersion: 2
+guid: bd5cd2e87b7a6234e87d5fc234b0df39
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 1933911414332252785
+    second: Sana_0
+  - first:
+      213: 1456882356872817225
+    second: Sana_1
+  - first:
+      213: 1700941872110315920
+    second: Sana_2
+  - first:
+      213: 8611066705814112795
+    second: Sana_3
+  - first:
+      213: -5297416925642085271
+    second: Sana_4
+  - first:
+      213: -1123475494689161508
+    second: Sana_5
+  - first:
+      213: 8538705239191123591
+    second: Sana_6
+  - first:
+      213: -6475830672787871368
+    second: Sana_7
+  - first:
+      213: 3075293456949200076
+    second: Sana_8
+  - first:
+      213: -950455046777130490
+    second: Sana_9
+  - first:
+      213: 3515394692889567772
+    second: Sana_10
+  - first:
+      213: -3785948564291791322
+    second: Sana_11
+  - first:
+      213: -1105623101571517032
+    second: Sana_12
+  - first:
+      213: 6720650189508557821
+    second: Sana_13
+  - first:
+      213: 9180055042366734008
+    second: Sana_14
+  - first:
+      213: 7844273652176062503
+    second: Sana_15
+  - first:
+      213: -1360642568023651259
+    second: Sana_16
+  - first:
+      213: -6957955993853814637
+    second: Sana_17
+  - first:
+      213: 9106273592886683916
+    second: Sana_18
+  - first:
+      213: -1795393129846384485
+    second: Sana_19
+  - first:
+      213: 1945934357648988595
+    second: Sana_20
+  - first:
+      213: -4435129601982979683
+    second: Sana_21
+  - first:
+      213: 8113174595174880946
+    second: Sana_22
+  - first:
+      213: 5919068083783043461
+    second: Sana_23
+  - first:
+      213: 6394575203176681248
+    second: Sana_24
+  - first:
+      213: 2270694288762266937
+    second: Sana_25
+  - first:
+      213: 6127790114481411669
+    second: Sana_26
+  - first:
+      213: -8955393701238522659
+    second: Sana_27
+  - first:
+      213: -2268652214552727388
+    second: Sana_28
+  - first:
+      213: 910502715694684500
+    second: Sana_29
+  - first:
+      213: -6964579806488901477
+    second: Sana_30
+  - first:
+      213: 7952572485415680723
+    second: Sana_31
+  - first:
+      213: -8401508663797639859
+    second: Sana_32
+  - first:
+      213: -2664763837828065983
+    second: Sana_33
+  - first:
+      213: -5899473798425957602
+    second: Sana_34
+  - first:
+      213: -973919681084490677
+    second: Sana_35
+  - first:
+      213: -796435716973692525
+    second: Sana_36
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 0
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 47
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Sana_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 975
+        width: 33
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 172e85e5f22a6da10800000000000000
+      internalID: 1933911414332252785
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sana_1
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 597
+        height: 997
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94a20f0e8c2e73410800000000000000
+      internalID: 1456882356872817225
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sana_2
+      rect:
+        serializedVersion: 2
+        x: 600
+        y: 0
+        width: 441
+        height: 1009
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09929b6ee95fa9710800000000000000
+      internalID: 1700941872110315920
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sana_3
+      rect:
+        serializedVersion: 2
+        x: 1000
+        y: 347
+        width: 405
+        height: 648
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b1a4e39ab87a08770800000000000000
+      internalID: 8611066705814112795
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sana_4
+      rect:
+        serializedVersion: 2
+        x: 1006
+        y: 989
+        width: 21
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96c26ff7f5bcb76b0800000000000000
+      internalID: -5297416925642085271
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sana_5
+      rect:
+        serializedVersion: 2
+        x: 1396
+        y: 455
+        width: 140
+        height: 561
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cde32317dfc9860f0800000000000000
+      internalID: -1123475494689161508
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sana_6
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 889
+        width: 29
+        height: 92
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 786f0cfcc239f7670800000000000000
+      internalID: 8538705239191123591
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sana_7
+      rect:
+        serializedVersion: 2
+        x: 908
+        y: 879
+        width: 13
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87966e2405a3126a0800000000000000
+      internalID: -6475830672787871368
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sana_8
+      rect:
+        serializedVersion: 2
+        x: 910
+        y: 909
+        width: 9
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc44a810b13adaa20800000000000000
+      internalID: 3075293456949200076
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sana_9
+      rect:
+        serializedVersion: 2
+        x: 918
+        y: 901
+        width: 45
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6023fd1bb2e4fc2f0800000000000000
+      internalID: -950455046777130490
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sana_10
+      rect:
+        serializedVersion: 2
+        x: 926
+        y: 867
+        width: 21
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c12e9fa09d039c030800000000000000
+      internalID: 3515394692889567772
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sana_11
+      rect:
+        serializedVersion: 2
+        x: 964
+        y: 863
+        width: 65
+        height: 83
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 626dc7fe6db957bc0800000000000000
+      internalID: -3785948564291791322
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sana_12
+      rect:
+        serializedVersion: 2
+        x: 976
+        y: 959
+        width: 19
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8953d5f95a908a0f0800000000000000
+      internalID: -1105623101571517032
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sana_13
+      rect:
+        serializedVersion: 2
+        x: 1008
+        y: 945
+        width: 23
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dfbb1556dbb844d50800000000000000
+      internalID: 6720650189508557821
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sana_14
+      rect:
+        serializedVersion: 2
+        x: 1058
+        y: 851
+        width: 15
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8be7dca4c6b166f70800000000000000
+      internalID: 9180055042366734008
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sana_15
+      rect:
+        serializedVersion: 2
+        x: 936
+        y: 787
+        width: 41
+        height: 101
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 72809ee63557cdc60800000000000000
+      internalID: 7844273652176062503
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sana_16
+      rect:
+        serializedVersion: 2
+        x: 1018
+        y: 675
+        width: 55
+        height: 149
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 54cccaa1bc60e1de0800000000000000
+      internalID: -1360642568023651259
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sana_17
+      rect:
+        serializedVersion: 2
+        x: 1028
+        y: 783
+        width: 27
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3981b8f63ef507f90800000000000000
+      internalID: -6957955993853814637
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sana_18
+      rect:
+        serializedVersion: 2
+        x: 1336
+        y: 519
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c09e78be59bff5e70800000000000000
+      internalID: 9106273592886683916
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sana_19
+      rect:
+        serializedVersion: 2
+        x: 191
+        y: 13
+        width: 138
+        height: 481
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b985457f57b7517e0800000000000000
+      internalID: -1795393129846384485
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sana_20
+      rect:
+        serializedVersion: 2
+        x: 1016
+        y: 463
+        width: 41
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b955effcf8510b10800000000000000
+      internalID: 1945934357648988595
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sana_21
+      rect:
+        serializedVersion: 2
+        x: 1164
+        y: 14
+        width: 345
+        height: 478
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d912cf410214372c0800000000000000
+      internalID: -4435129601982979683
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sana_22
+      rect:
+        serializedVersion: 2
+        x: 94
+        y: 407
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b65f121f49c79070800000000000000
+      internalID: 8113174595174880946
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sana_23
+      rect:
+        serializedVersion: 2
+        x: 494
+        y: 330
+        width: 9
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5898d37cf01c42250800000000000000
+      internalID: 5919068083783043461
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sana_24
+      rect:
+        serializedVersion: 2
+        x: 506
+        y: 327
+        width: 9
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 02f0ed274481eb850800000000000000
+      internalID: 6394575203176681248
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sana_25
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 329
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 935ee2bcc60238f10800000000000000
+      internalID: 2270694288762266937
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sana_26
+      rect:
+        serializedVersion: 2
+        x: 1012
+        y: 263
+        width: 63
+        height: 73
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 55690d784a84a0550800000000000000
+      internalID: 6127790114481411669
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sana_27
+      rect:
+        serializedVersion: 2
+        x: 430
+        y: 287
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ddc38ed50ec08b380800000000000000
+      internalID: -8955393701238522659
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sana_28
+      rect:
+        serializedVersion: 2
+        x: 472
+        y: 295
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a07ea8a4d02480e0800000000000000
+      internalID: -2268652214552727388
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sana_29
+      rect:
+        serializedVersion: 2
+        x: 472
+        y: 247
+        width: 33
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 45992085561c2ac00800000000000000
+      internalID: 910502715694684500
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sana_30
+      rect:
+        serializedVersion: 2
+        x: 504
+        y: 247
+        width: 17
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b98ce50e097d85f90800000000000000
+      internalID: -6964579806488901477
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sana_31
+      rect:
+        serializedVersion: 2
+        x: 510
+        y: 207
+        width: 14
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3da3fbb7a863d5e60800000000000000
+      internalID: 7952572485415680723
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sana_32
+      rect:
+        serializedVersion: 2
+        x: 1000
+        y: 207
+        width: 41
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d4599f42268d76b80800000000000000
+      internalID: -8401508663797639859
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sana_33
+      rect:
+        serializedVersion: 2
+        x: 1032
+        y: 159
+        width: 67
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 14593f3786bd40bd0800000000000000
+      internalID: -2664763837828065983
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sana_34
+      rect:
+        serializedVersion: 2
+        x: 86
+        y: 185
+        width: 17
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e1ba81b46dbd02ea0800000000000000
+      internalID: -5899473798425957602
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sana_35
+      rect:
+        serializedVersion: 2
+        x: 992
+        y: 24
+        width: 23
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4c7239c531fb72f0800000000000000
+      internalID: -973919681084490677
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sana_36
+      rect:
+        serializedVersion: 2
+        x: 1022
+        y: 31
+        width: 75
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39979536fed72f4f0800000000000000
+      internalID: -796435716973692525
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Sana_0: 1933911414332252785
+      Sana_1: 1456882356872817225
+      Sana_10: 3515394692889567772
+      Sana_11: -3785948564291791322
+      Sana_12: -1105623101571517032
+      Sana_13: 6720650189508557821
+      Sana_14: 9180055042366734008
+      Sana_15: 7844273652176062503
+      Sana_16: -1360642568023651259
+      Sana_17: -6957955993853814637
+      Sana_18: 9106273592886683916
+      Sana_19: -1795393129846384485
+      Sana_2: 1700941872110315920
+      Sana_20: 1945934357648988595
+      Sana_21: -4435129601982979683
+      Sana_22: 8113174595174880946
+      Sana_23: 5919068083783043461
+      Sana_24: 6394575203176681248
+      Sana_25: 2270694288762266937
+      Sana_26: 6127790114481411669
+      Sana_27: -8955393701238522659
+      Sana_28: -2268652214552727388
+      Sana_29: 910502715694684500
+      Sana_3: 8611066705814112795
+      Sana_30: -6964579806488901477
+      Sana_31: 7952572485415680723
+      Sana_32: -8401508663797639859
+      Sana_33: -2664763837828065983
+      Sana_34: -5899473798425957602
+      Sana_35: -973919681084490677
+      Sana_36: -796435716973692525
+      Sana_4: -5297416925642085271
+      Sana_5: -1123475494689161508
+      Sana_6: 8538705239191123591
+      Sana_7: -6475830672787871368
+      Sana_8: 3075293456949200076
+      Sana_9: -950455046777130490
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

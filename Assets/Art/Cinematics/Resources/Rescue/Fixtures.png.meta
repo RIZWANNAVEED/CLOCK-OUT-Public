@@ -1,0 +1,650 @@
+fileFormatVersion: 2
+guid: 9cdc9e4eb7bfd124eb83ec36522edb46
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 8973244284428652460
+    second: Fixtures_0
+  - first:
+      213: -5422669683824654864
+    second: Fixtures_1
+  - first:
+      213: -3734334697318243692
+    second: Fixtures_2
+  - first:
+      213: 8112383306926931057
+    second: Fixtures_3
+  - first:
+      213: -4212973232613821919
+    second: Fixtures_4
+  - first:
+      213: -2789103120649713889
+    second: Fixtures_5
+  - first:
+      213: -5795093921537878512
+    second: Fixtures_6
+  - first:
+      213: 4978167110653810809
+    second: Fixtures_7
+  - first:
+      213: 7420835236692459894
+    second: Fixtures_8
+  - first:
+      213: 6661099115086774781
+    second: Fixtures_9
+  - first:
+      213: 3107482915791680256
+    second: Fixtures_10
+  - first:
+      213: -5390322801838512873
+    second: Fixtures_11
+  - first:
+      213: -7127601747096205175
+    second: Fixtures_12
+  - first:
+      213: -4327049783612646913
+    second: Fixtures_13
+  - first:
+      213: 7061921222143993060
+    second: Fixtures_14
+  - first:
+      213: 5145420156981047729
+    second: Fixtures_15
+  - first:
+      213: 8035797377328080210
+    second: Fixtures_16
+  - first:
+      213: -4283933810795478815
+    second: Fixtures_17
+  - first:
+      213: -1227634648486663868
+    second: Fixtures_18
+  - first:
+      213: -8677425514048975342
+    second: Fixtures_19
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 0
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 47
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Fixtures_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 451
+        width: 483
+        height: 554
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: caf8c28622e578c70800000000000000
+      internalID: 8973244284428652460
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fixtures_1
+      rect:
+        serializedVersion: 2
+        x: 186
+        y: 465
+        width: 93
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f50a5137aeceb4b0800000000000000
+      internalID: -5422669683824654864
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fixtures_2
+      rect:
+        serializedVersion: 2
+        x: 488
+        y: 459
+        width: 524
+        height: 546
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4922eedc06afc2cc0800000000000000
+      internalID: -3734334697318243692
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fixtures_3
+      rect:
+        serializedVersion: 2
+        x: 880
+        y: 460
+        width: 35
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 17c303be2a9f49070800000000000000
+      internalID: 8112383306926931057
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fixtures_4
+      rect:
+        serializedVersion: 2
+        x: 894
+        y: 449
+        width: 15
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 122f2dd8a238885c0800000000000000
+      internalID: -4212973232613821919
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fixtures_5
+      rect:
+        serializedVersion: 2
+        x: 906
+        y: 451
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f178db33d7d1b49d0800000000000000
+      internalID: -2789103120649713889
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fixtures_6
+      rect:
+        serializedVersion: 2
+        x: 912
+        y: 481
+        width: 13
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 01695b638c0b39fa0800000000000000
+      internalID: -5795093921537878512
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fixtures_7
+      rect:
+        serializedVersion: 2
+        x: 930
+        y: 463
+        width: 21
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9789d079c90061540800000000000000
+      internalID: 4978167110653810809
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fixtures_8
+      rect:
+        serializedVersion: 2
+        x: 966
+        y: 471
+        width: 27
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67181cb945a1cf660800000000000000
+      internalID: 7420835236692459894
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fixtures_9
+      rect:
+        serializedVersion: 2
+        x: 1018
+        y: 495
+        width: 33
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df18a686a5af07c50800000000000000
+      internalID: 6661099115086774781
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fixtures_10
+      rect:
+        serializedVersion: 2
+        x: 1022
+        y: 471
+        width: 15
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 003bb5d6f3fff1b20800000000000000
+      internalID: 3107482915791680256
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fixtures_11
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 483
+        width: 502
+        height: 511
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7152abb88f9b135b0800000000000000
+      internalID: -5390322801838512873
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fixtures_12
+      rect:
+        serializedVersion: 2
+        x: 1136
+        y: 23
+        width: 385
+        height: 475
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98880e389fba51d90800000000000000
+      internalID: -7127601747096205175
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fixtures_13
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1117
+        height: 450
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff95652c52b33f3c0800000000000000
+      internalID: -4327049783612646913
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fixtures_14
+      rect:
+        serializedVersion: 2
+        x: 246
+        y: 437
+        width: 9
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e46fa59febf00260800000000000000
+      internalID: 7061921222143993060
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fixtures_15
+      rect:
+        serializedVersion: 2
+        x: 1496
+        y: 387
+        width: 11
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b17df40f54386740800000000000000
+      internalID: 5145420156981047729
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fixtures_16
+      rect:
+        serializedVersion: 2
+        x: 1503
+        y: 383
+        width: 18
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 255e7a2a323e48f60800000000000000
+      internalID: 8035797377328080210
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fixtures_17
+      rect:
+        serializedVersion: 2
+        x: 1072
+        y: 305
+        width: 15
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e0004675e86c84c0800000000000000
+      internalID: -4283933810795478815
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fixtures_18
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 27
+        width: 19
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 449adfe9ac096fee0800000000000000
+      internalID: -1227634648486663868
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fixtures_19
+      rect:
+        serializedVersion: 2
+        x: 142
+        y: 23
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 21e033e4877939780800000000000000
+      internalID: -8677425514048975342
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Fixtures_0: 8973244284428652460
+      Fixtures_1: -5422669683824654864
+      Fixtures_10: 3107482915791680256
+      Fixtures_11: -5390322801838512873
+      Fixtures_12: -7127601747096205175
+      Fixtures_13: -4327049783612646913
+      Fixtures_14: 7061921222143993060
+      Fixtures_15: 5145420156981047729
+      Fixtures_16: 8035797377328080210
+      Fixtures_17: -4283933810795478815
+      Fixtures_18: -1227634648486663868
+      Fixtures_19: -8677425514048975342
+      Fixtures_2: -3734334697318243692
+      Fixtures_3: 8112383306926931057
+      Fixtures_4: -4212973232613821919
+      Fixtures_5: -2789103120649713889
+      Fixtures_6: -5795093921537878512
+      Fixtures_7: 4978167110653810809
+      Fixtures_8: 7420835236692459894
+      Fixtures_9: 6661099115086774781
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

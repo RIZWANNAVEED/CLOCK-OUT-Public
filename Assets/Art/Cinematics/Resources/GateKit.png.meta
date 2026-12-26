@@ -1,0 +1,780 @@
+fileFormatVersion: 2
+guid: 39d7aff2207550c4b8ea5bd0b19fb843
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 8834691115577384582
+    second: GateKit_0
+  - first:
+      213: 8208081757811695940
+    second: GateKit_1
+  - first:
+      213: 8297368165225062272
+    second: GateKit_2
+  - first:
+      213: 1715390328725565715
+    second: GateKit_3
+  - first:
+      213: -7933413540720359208
+    second: GateKit_4
+  - first:
+      213: -3250105510714549219
+    second: GateKit_5
+  - first:
+      213: 6298983565362356654
+    second: GateKit_6
+  - first:
+      213: 9209387680949383036
+    second: GateKit_7
+  - first:
+      213: 7485761940860859165
+    second: GateKit_8
+  - first:
+      213: -8665837689983134318
+    second: GateKit_9
+  - first:
+      213: -3527017365054043373
+    second: GateKit_10
+  - first:
+      213: -3411599607120334617
+    second: GateKit_11
+  - first:
+      213: -8817724283985301597
+    second: GateKit_12
+  - first:
+      213: -9216554673472785592
+    second: GateKit_13
+  - first:
+      213: -7630740291307817525
+    second: GateKit_14
+  - first:
+      213: -2590759525662967328
+    second: GateKit_15
+  - first:
+      213: 7437477662861086025
+    second: GateKit_16
+  - first:
+      213: 425143314872462609
+    second: GateKit_17
+  - first:
+      213: -2972782526204209925
+    second: GateKit_18
+  - first:
+      213: -5845983627289865574
+    second: GateKit_19
+  - first:
+      213: -1299073025044227929
+    second: GateKit_20
+  - first:
+      213: -921298218277109962
+    second: GateKit_21
+  - first:
+      213: -8692137786249195270
+    second: GateKit_22
+  - first:
+      213: 315142886771148861
+    second: GateKit_23
+  - first:
+      213: -8297428199058685869
+    second: GateKit_24
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: GateKit_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 789
+        width: 355
+        height: 465
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 68e1a4ce2c02b9a70800000000000000
+      internalID: 8834691115577384582
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GateKit_1
+      rect:
+        serializedVersion: 2
+        x: 344
+        y: 1147
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 441eab5ded6f8e170800000000000000
+      internalID: 8208081757811695940
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GateKit_2
+      rect:
+        serializedVersion: 2
+        x: 378
+        y: 810
+        width: 507
+        height: 419
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 08fdfda826c262370800000000000000
+      internalID: 8297368165225062272
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GateKit_3
+      rect:
+        serializedVersion: 2
+        x: 884
+        y: 777
+        width: 359
+        height: 461
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 311f3da5a6a4ec710800000000000000
+      internalID: 1715390328725565715
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GateKit_4
+      rect:
+        serializedVersion: 2
+        x: 943
+        y: 1052
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d8c611fa6ad6e190800000000000000
+      internalID: -7933413540720359208
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GateKit_5
+      rect:
+        serializedVersion: 2
+        x: 1155
+        y: 1035
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d1cd15ff14e45e2d0800000000000000
+      internalID: -3250105510714549219
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GateKit_6
+      rect:
+        serializedVersion: 2
+        x: 834
+        y: 1014
+        width: 11
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea16273ed2c7a6750800000000000000
+      internalID: 6298983565362356654
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GateKit_7
+      rect:
+        serializedVersion: 2
+        x: 1194
+        y: 1010
+        width: 11
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c7fa8d96d415ecf70800000000000000
+      internalID: 9209387680949383036
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GateKit_8
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 933
+        width: 11
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d13762ee2d4c2e760800000000000000
+      internalID: 7485761940860859165
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GateKit_9
+      rect:
+        serializedVersion: 2
+        x: 876
+        y: 853
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2951d57d882ccb780800000000000000
+      internalID: -8665837689983134318
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GateKit_10
+      rect:
+        serializedVersion: 2
+        x: 482
+        y: 345
+        width: 371
+        height: 479
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31bc157b4648d0fc0800000000000000
+      internalID: -3527017365054043373
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GateKit_11
+      rect:
+        serializedVersion: 2
+        x: 780
+        y: 807
+        width: 13
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e0fab59b3097a0d0800000000000000
+      internalID: -3411599607120334617
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GateKit_12
+      rect:
+        serializedVersion: 2
+        x: 1145
+        y: 793
+        width: 32
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3af68b56b7621a580800000000000000
+      internalID: -8817724283985301597
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GateKit_13
+      rect:
+        serializedVersion: 2
+        x: 329
+        y: 773
+        width: 22
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 84330ba1b58381080800000000000000
+      internalID: -9216554673472785592
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GateKit_14
+      rect:
+        serializedVersion: 2
+        x: 1107
+        y: 790
+        width: 13
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc5365b622a2a1690800000000000000
+      internalID: -7630740291307817525
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GateKit_15
+      rect:
+        serializedVersion: 2
+        x: 834
+        y: 447
+        width: 411
+        height: 329
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e9366610f5cb0cd0800000000000000
+      internalID: -2590759525662967328
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GateKit_16
+      rect:
+        serializedVersion: 2
+        x: 1123
+        y: 769
+        width: 18
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94dccb7678a373760800000000000000
+      internalID: 7437477662861086025
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GateKit_17
+      rect:
+        serializedVersion: 2
+        x: 1161
+        y: 775
+        width: 10
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11dea95a79966e500800000000000000
+      internalID: 425143314872462609
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GateKit_18
+      rect:
+        serializedVersion: 2
+        x: 12
+        y: 377
+        width: 435
+        height: 382
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf41c1bfa0e8eb6d0800000000000000
+      internalID: -2972782526204209925
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GateKit_19
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 16
+        width: 204
+        height: 396
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9253a44dd4eedea0800000000000000
+      internalID: -5845983627289865574
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GateKit_20
+      rect:
+        serializedVersion: 2
+        x: 247
+        y: 13
+        width: 154
+        height: 405
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a852fc67f3c8fde0800000000000000
+      internalID: -1299073025044227929
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GateKit_21
+      rect:
+        serializedVersion: 2
+        x: 445
+        y: 12
+        width: 349
+        height: 406
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63f7467d624e633f0800000000000000
+      internalID: -921298218277109962
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GateKit_22
+      rect:
+        serializedVersion: 2
+        x: 802
+        y: 417
+        width: 19
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af0dddf7cb25f5780800000000000000
+      internalID: -8692137786249195270
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GateKit_23
+      rect:
+        serializedVersion: 2
+        x: 852
+        y: 0
+        width: 329
+        height: 420
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d384c7b29cc9f5400800000000000000
+      internalID: 315142886771148861
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GateKit_24
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 200
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3504ccdb30d99dc80800000000000000
+      internalID: -8297428199058685869
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    customData:
+    physicsShape: []
+    bones: []
+    spriteID:
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      GateKit_0: 8834691115577384582
+      GateKit_1: 8208081757811695940
+      GateKit_10: -3527017365054043373
+      GateKit_11: -3411599607120334617
+      GateKit_12: -8817724283985301597
+      GateKit_13: -9216554673472785592
+      GateKit_14: -7630740291307817525
+      GateKit_15: -2590759525662967328
+      GateKit_16: 7437477662861086025
+      GateKit_17: 425143314872462609
+      GateKit_18: -2972782526204209925
+      GateKit_19: -5845983627289865574
+      GateKit_2: 8297368165225062272
+      GateKit_20: -1299073025044227929
+      GateKit_21: -921298218277109962
+      GateKit_22: -8692137786249195270
+      GateKit_23: 315142886771148861
+      GateKit_24: -8297428199058685869
+      GateKit_3: 1715390328725565715
+      GateKit_4: -7933413540720359208
+      GateKit_5: -3250105510714549219
+      GateKit_6: 6298983565362356654
+      GateKit_7: 9209387680949383036
+      GateKit_8: 7485761940860859165
+      GateKit_9: -8665837689983134318
+  mipmapLimitGroupName:
+  pSDRemoveMatte: 0
+  userData:
+  assetBundleName:
+  assetBundleVariant:

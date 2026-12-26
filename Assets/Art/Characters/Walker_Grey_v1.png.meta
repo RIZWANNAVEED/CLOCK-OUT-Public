@@ -1,0 +1,364 @@
+fileFormatVersion: 2
+guid: 61e13e7bf77d1394c8505da190061878
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -7361205263206294482
+    second: Walker_Grey_v1_0
+  - first:
+      213: 4756158332954363201
+    second: Walker_Grey_v1_1
+  - first:
+      213: 5526699579771730328
+    second: Walker_Grey_v1_2
+  - first:
+      213: 3231064238338736481
+    second: Walker_Grey_v1_3
+  - first:
+      213: -9123519228905571930
+    second: Walker_Grey_v1_4
+  - first:
+      213: 6303026394847318765
+    second: Walker_Grey_v1_5
+  - first:
+      213: -4706946448353178759
+    second: Walker_Grey_v1_6
+  - first:
+      213: -3814243785203162514
+    second: Walker_Grey_v1_7
+  - first:
+      213: 4505639327696636805
+    second: Walker_Grey_v1_8
+  - first:
+      213: -1754479023958256610
+    second: Walker_Grey_v1_9
+  - first:
+      213: 3101587503896491512
+    second: Walker_Grey_v1_10
+  - first:
+      213: 5760452303547732742
+    second: Walker_Grey_v1_11
+  - first:
+      213: -1599949954744936648
+    second: Walker_Grey_v1_12
+  - first:
+      213: -999413702724337573
+    second: Walker_Grey_v1_13
+  - first:
+      213: 1687564540223681763
+    second: Walker_Grey_v1_14
+  - first:
+      213: 2834961795771542167
+    second: Walker_Grey_v1_15
+  - first:
+      213: 6425576013973008376
+    second: Walker_Grey_v1_16
+  - first:
+      213: -7977054116366944438
+    second: Walker_Grey_v1_17
+  - first:
+      213: -8406629698289139764
+    second: Walker_Grey_v1_18
+  - first:
+      213: 9110858304073858968
+    second: Walker_Grey_v1_19
+  - first:
+      213: 8995781783329998939
+    second: Walker_Grey_v1_20
+  - first:
+      213: -7620841492944900539
+    second: Walker_Grey_v1_21
+  - first:
+      213: 3867894700748500898
+    second: Walker_Grey_v1_22
+  - first:
+      213: 2279765049148282771
+    second: Walker_Grey_v1_23
+  - first:
+      213: -3608055747179811213
+    second: Walker_Grey_v1_24
+  - first:
+      213: 1062795230065024035
+    second: Walker_Grey_v1_25
+  - first:
+      213: -241294196897404084
+    second: Walker_Grey_v1_26
+  - first:
+      213: -4032270003996167292
+    second: Walker_Grey_v1_27
+  - first:
+      213: -7785979452384396416
+    second: Walker_Grey_v1_28
+  - first:
+      213: 3205059879079679802
+    second: Walker_Grey_v1_29
+  - first:
+      213: 6041227072670731487
+    second: Walker_Grey_v1_30
+  - first:
+      213: -7871621076032932584
+    second: Walker_Grey_v1_31
+  - first:
+      213: 376615099694182836
+    second: Walker_Grey_v1_32
+  - first:
+      213: -8456978702730528618
+    second: Walker_Grey_v1_33
+  - first:
+      213: 5492832498141642730
+    second: Walker_Grey_v1_34
+  - first:
+      213: -215015759791208501
+    second: Walker_Grey_v1_35
+  - first:
+      213: -3675346245963509837
+    second: Walker_Grey_v1_36
+  - first:
+      213: 6687269270743384559
+    second: Walker_Grey_v1_37
+  - first:
+      213: -3758046436545867756
+    second: Walker_Grey_v1_38
+  - first:
+      213: 4844243250011253326
+    second: Walker_Grey_v1_39
+  - first:
+      213: 8269118366599230327
+    second: Walker_Grey_v1_40
+  - first:
+      213: 8312870526273576485
+    second: Walker_Grey_v1_41
+  - first:
+      213: -8852285280369961741
+    second: Walker_Grey_v1_42
+  - first:
+      213: -6836700326689851491
+    second: Walker_Grey_v1_43
+  - first:
+      213: 771025106504602745
+    second: Walker_Grey_v1_44
+  - first:
+      213: 6537120975402975246
+    second: Walker_Grey_v1_45
+  - first:
+      213: 8820496677055205276
+    second: Walker_Grey_v1_46
+  - first:
+      213: -4555477076984644324
+    second: Walker_Grey_v1_47
+  - first:
+      213: 9129423397979861878
+    second: Walker_Grey_v1_48
+  - first:
+      213: 7452471395373866600
+    second: Walker_Grey_v1_49
+  - first:
+      213: 3701084201125108833
+    second: Walker_Grey_v1_50
+  - first:
+      213: -5696705260519581751
+    second: Walker_Grey_v1_51
+  - first:
+      213: -4048051129802591309
+    second: Walker_Grey_v1_52
+  - first:
+      213: -6904295362052531221
+    second: Walker_Grey_v1_53
+  - first:
+      213: -4856071660605405718
+    second: Walker_Grey_v1_54
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 1
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 2
+    aniso: 1
+    mipBias: -0.66
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 1750
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 48
+    textureCompression: 1
+    compressionQuality: 72
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Grey_Profile
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 724
+        height: 724
+      alignment: 9
+      pivot: {x: 0.3743094, y: 0.15883978}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: acb830799bd223a4281523029736c26c
+      internalID: 1222595424
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Grey_Turn
+      rect:
+        serializedVersion: 2
+        x: 724
+        y: 0
+        width: 724
+        height: 724
+      alignment: 9
+      pivot: {x: 0.44198895, y: 0.15883978}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cfd09a9ea6532704fbdbfe6e33f9dfb9
+      internalID: -1838267090
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Grey_Front
+      rect:
+        serializedVersion: 2
+        x: 1448
+        y: 0
+        width: 724
+        height: 724
+      alignment: 9
+      pivot: {x: 0.50276244, y: 0.15883978}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 680503a6dd81b1048a787fb049b66104
+      internalID: -2120390841
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 7b0b68d2ccbebfc478a02a0c0b887779
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Grey_Front: -2120390841
+      Grey_Profile: 1222595424
+      Grey_Turn: -1838267090
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

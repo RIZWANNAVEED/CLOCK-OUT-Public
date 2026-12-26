@@ -1,0 +1,2392 @@
+fileFormatVersion: 2
+guid: d69e8395de94ff048a9edd0c39dbac6c
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -3527407432183010783
+    second: Turning_0
+  - first:
+      213: 6775120372671542357
+    second: Turning_1
+  - first:
+      213: -6580397326316011427
+    second: Turning_2
+  - first:
+      213: -1524100522831025289
+    second: Turning_3
+  - first:
+      213: 9136851871224683687
+    second: Turning_4
+  - first:
+      213: 8475576944413367916
+    second: Turning_5
+  - first:
+      213: -1654372699614604197
+    second: Turning_6
+  - first:
+      213: -3777985489809090497
+    second: Turning_7
+  - first:
+      213: 1457507183464600712
+    second: Turning_8
+  - first:
+      213: -6398270798413332573
+    second: Turning_9
+  - first:
+      213: 3801771671842665253
+    second: Turning_10
+  - first:
+      213: 6708725475210596199
+    second: Turning_11
+  - first:
+      213: 2799456230173651683
+    second: Turning_12
+  - first:
+      213: -3435169341761825917
+    second: Turning_13
+  - first:
+      213: -2396327615322763872
+    second: Turning_14
+  - first:
+      213: -5651742104452927292
+    second: Turning_15
+  - first:
+      213: 3209373712363184846
+    second: Turning_16
+  - first:
+      213: 3903141287036396596
+    second: Turning_17
+  - first:
+      213: 4475467556925764670
+    second: Turning_18
+  - first:
+      213: -4667145887728396169
+    second: Turning_19
+  - first:
+      213: 5200029800237770611
+    second: Turning_20
+  - first:
+      213: 878924715639011007
+    second: Turning_21
+  - first:
+      213: 88286080977081670
+    second: Turning_22
+  - first:
+      213: -8170364462000089323
+    second: Turning_23
+  - first:
+      213: 6041875272661766735
+    second: Turning_24
+  - first:
+      213: 1770525275314321607
+    second: Turning_25
+  - first:
+      213: -3528419096501723877
+    second: Turning_26
+  - first:
+      213: 8961903580286841721
+    second: Turning_27
+  - first:
+      213: 330393080609446352
+    second: Turning_28
+  - first:
+      213: -3169504050784070447
+    second: Turning_29
+  - first:
+      213: -6495684127210731880
+    second: Turning_30
+  - first:
+      213: -8399781280499531020
+    second: Turning_31
+  - first:
+      213: 8075747287096278465
+    second: Turning_32
+  - first:
+      213: 154977486145522047
+    second: Turning_33
+  - first:
+      213: 3168619389901529027
+    second: Turning_34
+  - first:
+      213: 9132742120735509563
+    second: Turning_35
+  - first:
+      213: -1329623594129552156
+    second: Turning_36
+  - first:
+      213: 35586170412802088
+    second: Turning_37
+  - first:
+      213: -7069771607038402344
+    second: Turning_38
+  - first:
+      213: 1594029557729913919
+    second: Turning_39
+  - first:
+      213: 5946445466936962645
+    second: Turning_40
+  - first:
+      213: 7481983827163633226
+    second: Turning_41
+  - first:
+      213: 8269993679980511358
+    second: Turning_42
+  - first:
+      213: -3969063911507578242
+    second: Turning_43
+  - first:
+      213: 7847533129190001654
+    second: Turning_44
+  - first:
+      213: 8094392583283250637
+    second: Turning_45
+  - first:
+      213: -5871697186199917849
+    second: Turning_46
+  - first:
+      213: -4926188922860694763
+    second: Turning_47
+  - first:
+      213: 178607371481979046
+    second: Turning_48
+  - first:
+      213: 5241463340875608930
+    second: Turning_49
+  - first:
+      213: 6754149740478896905
+    second: Turning_50
+  - first:
+      213: -4843742338008177835
+    second: Turning_51
+  - first:
+      213: 8151528588048640512
+    second: Turning_52
+  - first:
+      213: 5771171149338529224
+    second: Turning_53
+  - first:
+      213: -4392630797571451751
+    second: Turning_54
+  - first:
+      213: -753684131444878727
+    second: Turning_55
+  - first:
+      213: 8416520820218418947
+    second: Turning_56
+  - first:
+      213: 5112265482005088681
+    second: Turning_57
+  - first:
+      213: 1357598928670184954
+    second: Turning_58
+  - first:
+      213: 4768189799166158099
+    second: Turning_59
+  - first:
+      213: 2489541281236013457
+    second: Turning_60
+  - first:
+      213: -1376127275989957880
+    second: Turning_61
+  - first:
+      213: -7775933796868896353
+    second: Turning_62
+  - first:
+      213: 2640531477527212464
+    second: Turning_63
+  - first:
+      213: -3469052929701756151
+    second: Turning_64
+  - first:
+      213: 3840045568315670414
+    second: Turning_65
+  - first:
+      213: 4961421111843971526
+    second: Turning_66
+  - first:
+      213: 179194004047444263
+    second: Turning_67
+  - first:
+      213: 3564285172883951280
+    second: Turning_68
+  - first:
+      213: 3862725849731133821
+    second: Turning_69
+  - first:
+      213: 2702102253306499078
+    second: Turning_70
+  - first:
+      213: 2112365373029294666
+    second: Turning_71
+  - first:
+      213: -946736301418637059
+    second: Turning_72
+  - first:
+      213: 4296519734244024955
+    second: Turning_73
+  - first:
+      213: -4417268547643392971
+    second: Turning_74
+  - first:
+      213: -5596996328732167398
+    second: Turning_75
+  - first:
+      213: -207095508093804661
+    second: Turning_76
+  - first:
+      213: 7445761375400850485
+    second: Turning_77
+  - first:
+      213: -1037302467775514329
+    second: Turning_78
+  - first:
+      213: 2173937229176523998
+    second: Turning_79
+  - first:
+      213: -3653029056974068674
+    second: Turning_80
+  - first:
+      213: -6107729866953940000
+    second: Turning_81
+  - first:
+      213: 1037341620301677134
+    second: Turning_82
+  - first:
+      213: 21536868487902530
+    second: Turning_83
+  - first:
+      213: 5703658196696593164
+    second: Turning_84
+  - first:
+      213: -3356208486139531650
+    second: Turning_85
+  - first:
+      213: 5229694045173346185
+    second: Turning_86
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 0
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 47
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Turning_0
+      rect:
+        serializedVersion: 2
+        x: 22
+        y: 0
+        width: 834
+        height: 881
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 12aa8a221a12c0fc0800000000000000
+      internalID: -3527407432183010783
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Turning_1
+      rect:
+        serializedVersion: 2
+        x: 175
+        y: 877
+        width: 12
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 55479933510160e50800000000000000
+      internalID: 6775120372671542357
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Turning_2
+      rect:
+        serializedVersion: 2
+        x: 607
+        y: 864
+        width: 15
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d5001040f7bbda4a0800000000000000
+      internalID: -6580397326316011427
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Turning_3
+      rect:
+        serializedVersion: 2
+        x: 677
+        y: 874
+        width: 11
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77b6ba646ae49dae0800000000000000
+      internalID: -1524100522831025289
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Turning_4
+      rect:
+        serializedVersion: 2
+        x: 879
+        y: 11
+        width: 844
+        height: 870
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7acd5b52e5e9cce70800000000000000
+      internalID: 9136851871224683687
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Turning_5
+      rect:
+        serializedVersion: 2
+        x: 1484
+        y: 872
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6edf3e435c4f9570800000000000000
+      internalID: 8475576944413367916
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Turning_6
+      rect:
+        serializedVersion: 2
+        x: 1532
+        y: 871
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b541e518bcc7a09e0800000000000000
+      internalID: -1654372699614604197
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Turning_7
+      rect:
+        serializedVersion: 2
+        x: 70
+        y: 779
+        width: 48
+        height: 86
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f385951b636e19bc0800000000000000
+      internalID: -3777985489809090497
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Turning_8
+      rect:
+        serializedVersion: 2
+        x: 119
+        y: 846
+        width: 25
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 884dcf7af0b1a3410800000000000000
+      internalID: 1457507183464600712
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Turning_9
+      rect:
+        serializedVersion: 2
+        x: 143
+        y: 858
+        width: 15
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3af71dbbb96c437a0800000000000000
+      internalID: -6398270798413332573
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Turning_10
+      rect:
+        serializedVersion: 2
+        x: 914
+        y: 827
+        width: 51
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5233351613b92c430800000000000000
+      internalID: 3801771671842665253
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Turning_11
+      rect:
+        serializedVersion: 2
+        x: 951
+        y: 853
+        width: 12
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76f8a8d764e2a1d50800000000000000
+      internalID: 6708725475210596199
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Turning_12
+      rect:
+        serializedVersion: 2
+        x: 962
+        y: 852
+        width: 15
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e231c3fb9aa9d620800000000000000
+      internalID: 2799456230173651683
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Turning_13
+      rect:
+        serializedVersion: 2
+        x: 117
+        y: 760
+        width: 108
+        height: 87
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38359f81fa3d350d0800000000000000
+      internalID: -3435169341761825917
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Turning_14
+      rect:
+        serializedVersion: 2
+        x: 943
+        y: 846
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ad4a3beab88ebed0800000000000000
+      internalID: -2396327615322763872
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Turning_15
+      rect:
+        serializedVersion: 2
+        x: 1594
+        y: 795
+        width: 109
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c0f6fd008af091b0800000000000000
+      internalID: -5651742104452927292
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Turning_16
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 791
+        width: 30
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec262ec236cf98c20800000000000000
+      internalID: 3209373712363184846
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Turning_17
+      rect:
+        serializedVersion: 2
+        x: 839
+        y: 741
+        width: 81
+        height: 84
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 43427f1225eba2630800000000000000
+      internalID: 3903141287036396596
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Turning_18
+      rect:
+        serializedVersion: 2
+        x: 917
+        y: 748
+        width: 32
+        height: 76
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e34785ee70e0c1e30800000000000000
+      internalID: 4475467556925764670
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Turning_19
+      rect:
+        serializedVersion: 2
+        x: 947
+        y: 736
+        width: 102
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 778160fea87fa3fb0800000000000000
+      internalID: -4667145887728396169
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Turning_20
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 676
+        width: 60
+        height: 100
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3772e986d873a2840800000000000000
+      internalID: 5200029800237770611
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Turning_21
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 776
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb679f34f51923c00800000000000000
+      internalID: 878924715639011007
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Turning_22
+      rect:
+        serializedVersion: 2
+        x: 70
+        y: 771
+        width: 18
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 645104f09b7a93100800000000000000
+      internalID: 88286080977081670
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Turning_23
+      rect:
+        serializedVersion: 2
+        x: 127
+        y: 753
+        width: 19
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 517520d6fc80d9e80800000000000000
+      internalID: -8170364462000089323
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Turning_24
+      rect:
+        serializedVersion: 2
+        x: 103
+        y: 735
+        width: 11
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f42983c9c8d09d350800000000000000
+      internalID: 6041875272661766735
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Turning_25
+      rect:
+        serializedVersion: 2
+        x: 137
+        y: 727
+        width: 23
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c8f5f47b5b229810800000000000000
+      internalID: 1770525275314321607
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Turning_26
+      rect:
+        serializedVersion: 2
+        x: 741
+        y: 686
+        width: 85
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b1d5f4ea689880fc0800000000000000
+      internalID: -3528419096501723877
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Turning_27
+      rect:
+        serializedVersion: 2
+        x: 773
+        y: 743
+        width: 8
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9737c46f2d31f5c70800000000000000
+      internalID: 8961903580286841721
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Turning_28
+      rect:
+        serializedVersion: 2
+        x: 845
+        y: 662
+        width: 43
+        height: 86
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d919fd91cac59400800000000000000
+      internalID: 330393080609446352
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Turning_29
+      rect:
+        serializedVersion: 2
+        x: 869
+        y: 745
+        width: 23
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d49adacbd8a304d0800000000000000
+      internalID: -3169504050784070447
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Turning_30
+      rect:
+        serializedVersion: 2
+        x: 891
+        y: 743
+        width: 29
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8960670b3b1bad5a0800000000000000
+      internalID: -6495684127210731880
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Turning_31
+      rect:
+        serializedVersion: 2
+        x: 911
+        y: 667
+        width: 27
+        height: 84
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f289d8ed6bfd6b80800000000000000
+      internalID: -8399781280499531020
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Turning_32
+      rect:
+        serializedVersion: 2
+        x: 1629
+        y: 729
+        width: 6
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1cdb237de51d21070800000000000000
+      internalID: 8075747287096278465
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Turning_33
+      rect:
+        serializedVersion: 2
+        x: 1638
+        y: 652
+        width: 69
+        height: 83
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7903e9d337962200800000000000000
+      internalID: 154977486145522047
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Turning_34
+      rect:
+        serializedVersion: 2
+        x: 1669
+        y: 709
+        width: 64
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3cfde7b0c8239fb20800000000000000
+      internalID: 3168619389901529027
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Turning_35
+      rect:
+        serializedVersion: 2
+        x: 937
+        y: 713
+        width: 16
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b3c00bb42940ebe70800000000000000
+      internalID: 9132742120735509563
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Turning_36
+      rect:
+        serializedVersion: 2
+        x: 153
+        y: 697
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ec0ee2c26a3c8de0800000000000000
+      internalID: -1329623594129552156
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Turning_37
+      rect:
+        serializedVersion: 2
+        x: 157
+        y: 692
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8202f56fe6d6e7000800000000000000
+      internalID: 35586170412802088
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Turning_38
+      rect:
+        serializedVersion: 2
+        x: 941
+        y: 682
+        width: 24
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d0655f3e2023ed90800000000000000
+      internalID: -7069771607038402344
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Turning_39
+      rect:
+        serializedVersion: 2
+        x: 125
+        y: 676
+        width: 21
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3ce6fdef612f1610800000000000000
+      internalID: 1594029557729913919
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Turning_40
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 626
+        width: 41
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 55e620585a4068250800000000000000
+      internalID: 5946445466936962645
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Turning_41
+      rect:
+        serializedVersion: 2
+        x: 808
+        y: 579
+        width: 44
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a465e4946a855d760800000000000000
+      internalID: 7481983827163633226
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Turning_42
+      rect:
+        serializedVersion: 2
+        x: 853
+        y: 644
+        width: 17
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e70c6f58f6be4c270800000000000000
+      internalID: 8269993679980511358
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Turning_43
+      rect:
+        serializedVersion: 2
+        x: 895
+        y: 553
+        width: 54
+        height: 94
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e72b4c7c66d0be8c0800000000000000
+      internalID: -3969063911507578242
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Turning_44
+      rect:
+        serializedVersion: 2
+        x: 758
+        y: 597
+        width: 9
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6fbca709dc908ec60800000000000000
+      internalID: 7847533129190001654
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Turning_45
+      rect:
+        serializedVersion: 2
+        x: 774
+        y: 608
+        width: 7
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc597272b2f055070800000000000000
+      internalID: 8094392583283250637
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Turning_46
+      rect:
+        serializedVersion: 2
+        x: 781
+        y: 596
+        width: 8
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7eaa4ebc48a838ea0800000000000000
+      internalID: -5871697186199917849
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Turning_47
+      rect:
+        serializedVersion: 2
+        x: 1627
+        y: 594
+        width: 21
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5139c645649a2abb0800000000000000
+      internalID: -4926188922860694763
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Turning_48
+      rect:
+        serializedVersion: 2
+        x: 1647
+        y: 587
+        width: 39
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a81373457a8a7200800000000000000
+      internalID: 178607371481979046
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Turning_49
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 470
+        width: 112
+        height: 111
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2637f18532b6db840800000000000000
+      internalID: 5241463340875608930
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Turning_50
+      rect:
+        serializedVersion: 2
+        x: 753
+        y: 579
+        width: 14
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 90b9a09676f8bbd50800000000000000
+      internalID: 6754149740478896905
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Turning_51
+      rect:
+        serializedVersion: 2
+        x: 1637
+        y: 567
+        width: 23
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 553a08fb10297ccb0800000000000000
+      internalID: -4843742338008177835
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Turning_52
+      rect:
+        serializedVersion: 2
+        x: 1649
+        y: 499
+        width: 62
+        height: 90
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 00aa41bef0c002170800000000000000
+      internalID: 8151528588048640512
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Turning_53
+      rect:
+        serializedVersion: 2
+        x: 1683
+        y: 571
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8cd4e465591571050800000000000000
+      internalID: 5771171149338529224
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Turning_54
+      rect:
+        serializedVersion: 2
+        x: 1721
+        y: 563
+        width: 24
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9941051109d3a03c0800000000000000
+      internalID: -4392630797571451751
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Turning_55
+      rect:
+        serializedVersion: 2
+        x: 837
+        y: 368
+        width: 65
+        height: 198
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 972116096406a85f0800000000000000
+      internalID: -753684131444878727
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Turning_56
+      rect:
+        serializedVersion: 2
+        x: 1722
+        y: 559
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3075cc5e71d7dc470800000000000000
+      internalID: 8416520820218418947
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Turning_57
+      rect:
+        serializedVersion: 2
+        x: 1651
+        y: 533
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a98764be5a62f640800000000000000
+      internalID: 5112265482005088681
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Turning_58
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 374
+        width: 17
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af556d2680927d210800000000000000
+      internalID: 1357598928670184954
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Turning_59
+      rect:
+        serializedVersion: 2
+        x: 38
+        y: 406
+        width: 26
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 315a0f00c530c2240800000000000000
+      internalID: 4768189799166158099
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Turning_60
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 247
+        width: 51
+        height: 80
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1915eb9ea90ac8220800000000000000
+      internalID: 2489541281236013457
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Turning_61
+      rect:
+        serializedVersion: 2
+        x: 89
+        y: 298
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 80384e4988307ece0800000000000000
+      internalID: -1376127275989957880
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Turning_62
+      rect:
+        serializedVersion: 2
+        x: 895
+        y: 279
+        width: 33
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f99cca01965561490800000000000000
+      internalID: -7775933796868896353
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Turning_63
+      rect:
+        serializedVersion: 2
+        x: 127
+        y: 249
+        width: 23
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b13f30836d05a420800000000000000
+      internalID: 2640531477527212464
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Turning_64
+      rect:
+        serializedVersion: 2
+        x: 52
+        y: 211
+        width: 22
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 90349128db27bdfc0800000000000000
+      internalID: -3469052929701756151
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Turning_65
+      rect:
+        serializedVersion: 2
+        x: 79
+        y: 225
+        width: 13
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8fb4c459159a4530800000000000000
+      internalID: 3840045568315670414
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Turning_66
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 172
+        width: 42
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c16598e6328ad440800000000000000
+      internalID: 4961421111843971526
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Turning_67
+      rect:
+        serializedVersion: 2
+        x: 119
+        y: 159
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 729b02d4fff9c7200800000000000000
+      internalID: 179194004047444263
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Turning_68
+      rect:
+        serializedVersion: 2
+        x: 42
+        y: 107
+        width: 40
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0be80f7fa72e67130800000000000000
+      internalID: 3564285172883951280
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Turning_69
+      rect:
+        serializedVersion: 2
+        x: 81
+        y: 127
+        width: 23
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7171f9d1b82b9530800000000000000
+      internalID: 3862725849731133821
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Turning_70
+      rect:
+        serializedVersion: 2
+        x: 1677
+        y: 115
+        width: 7
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 600dd1bdeabcf7520800000000000000
+      internalID: 2702102253306499078
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Turning_71
+      rect:
+        serializedVersion: 2
+        x: 814
+        y: 120
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a422f3f6d11a05d10800000000000000
+      internalID: 2112365373029294666
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Turning_72
+      rect:
+        serializedVersion: 2
+        x: 1681
+        y: 116
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df899f199548cd2f0800000000000000
+      internalID: -946736301418637059
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Turning_73
+      rect:
+        serializedVersion: 2
+        x: 14
+        y: 53
+        width: 25
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b7222123fed40ab30800000000000000
+      internalID: 4296519734244024955
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Turning_74
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 90
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 53cb53cd8a5b2b2c0800000000000000
+      internalID: -4417268547643392971
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Turning_75
+      rect:
+        serializedVersion: 2
+        x: 121
+        y: 88
+        width: 9
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a13f0c04e797352b0800000000000000
+      internalID: -5596996328732167398
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Turning_76
+      rect:
+        serializedVersion: 2
+        x: 153
+        y: 97
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b8f5d7d8bbf302df0800000000000000
+      internalID: -207095508093804661
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Turning_77
+      rect:
+        serializedVersion: 2
+        x: 54
+        y: 64
+        width: 14
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 53477178588a45760800000000000000
+      internalID: 7445761375400850485
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Turning_78
+      rect:
+        serializedVersion: 2
+        x: 103
+        y: 73
+        width: 9
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 729ba93c6e2ca91f0800000000000000
+      internalID: -1037302467775514329
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Turning_79
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 11
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: edc401554606b2e10800000000000000
+      internalID: 2173937229176523998
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Turning_80
+      rect:
+        serializedVersion: 2
+        x: 894
+        y: 43
+        width: 8
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e3461e06d65dd4dc0800000000000000
+      internalID: -3653029056974068674
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Turning_81
+      rect:
+        serializedVersion: 2
+        x: 901
+        y: 40
+        width: 9
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e3aa20db0cfc3ba0800000000000000
+      internalID: -6107729866953940000
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Turning_82
+      rect:
+        serializedVersion: 2
+        x: 909
+        y: 39
+        width: 7
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e424fc425b0656e00800000000000000
+      internalID: 1037341620301677134
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Turning_83
+      rect:
+        serializedVersion: 2
+        x: 917
+        y: 45
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 245bbc3faa38c4000800000000000000
+      internalID: 21536868487902530
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Turning_84
+      rect:
+        serializedVersion: 2
+        x: 941
+        y: 53
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c03785e19e6772f40800000000000000
+      internalID: 5703658196696593164
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Turning_85
+      rect:
+        serializedVersion: 2
+        x: 14
+        y: 33
+        width: 13
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7e608fe92a5c61d0800000000000000
+      internalID: -3356208486139531650
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Turning_86
+      rect:
+        serializedVersion: 2
+        x: 14
+        y: 26
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98f6886a60b939840800000000000000
+      internalID: 5229694045173346185
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Turning_0: -3527407432183010783
+      Turning_1: 6775120372671542357
+      Turning_10: 3801771671842665253
+      Turning_11: 6708725475210596199
+      Turning_12: 2799456230173651683
+      Turning_13: -3435169341761825917
+      Turning_14: -2396327615322763872
+      Turning_15: -5651742104452927292
+      Turning_16: 3209373712363184846
+      Turning_17: 3903141287036396596
+      Turning_18: 4475467556925764670
+      Turning_19: -4667145887728396169
+      Turning_2: -6580397326316011427
+      Turning_20: 5200029800237770611
+      Turning_21: 878924715639011007
+      Turning_22: 88286080977081670
+      Turning_23: -8170364462000089323
+      Turning_24: 6041875272661766735
+      Turning_25: 1770525275314321607
+      Turning_26: -3528419096501723877
+      Turning_27: 8961903580286841721
+      Turning_28: 330393080609446352
+      Turning_29: -3169504050784070447
+      Turning_3: -1524100522831025289
+      Turning_30: -6495684127210731880
+      Turning_31: -8399781280499531020
+      Turning_32: 8075747287096278465
+      Turning_33: 154977486145522047
+      Turning_34: 3168619389901529027
+      Turning_35: 9132742120735509563
+      Turning_36: -1329623594129552156
+      Turning_37: 35586170412802088
+      Turning_38: -7069771607038402344
+      Turning_39: 1594029557729913919
+      Turning_4: 9136851871224683687
+      Turning_40: 5946445466936962645
+      Turning_41: 7481983827163633226
+      Turning_42: 8269993679980511358
+      Turning_43: -3969063911507578242
+      Turning_44: 7847533129190001654
+      Turning_45: 8094392583283250637
+      Turning_46: -5871697186199917849
+      Turning_47: -4926188922860694763
+      Turning_48: 178607371481979046
+      Turning_49: 5241463340875608930
+      Turning_5: 8475576944413367916
+      Turning_50: 6754149740478896905
+      Turning_51: -4843742338008177835
+      Turning_52: 8151528588048640512
+      Turning_53: 5771171149338529224
+      Turning_54: -4392630797571451751
+      Turning_55: -753684131444878727
+      Turning_56: 8416520820218418947
+      Turning_57: 5112265482005088681
+      Turning_58: 1357598928670184954
+      Turning_59: 4768189799166158099
+      Turning_6: -1654372699614604197
+      Turning_60: 2489541281236013457
+      Turning_61: -1376127275989957880
+      Turning_62: -7775933796868896353
+      Turning_63: 2640531477527212464
+      Turning_64: -3469052929701756151
+      Turning_65: 3840045568315670414
+      Turning_66: 4961421111843971526
+      Turning_67: 179194004047444263
+      Turning_68: 3564285172883951280
+      Turning_69: 3862725849731133821
+      Turning_7: -3777985489809090497
+      Turning_70: 2702102253306499078
+      Turning_71: 2112365373029294666
+      Turning_72: -946736301418637059
+      Turning_73: 4296519734244024955
+      Turning_74: -4417268547643392971
+      Turning_75: -5596996328732167398
+      Turning_76: -207095508093804661
+      Turning_77: 7445761375400850485
+      Turning_78: -1037302467775514329
+      Turning_79: 2173937229176523998
+      Turning_8: 1457507183464600712
+      Turning_80: -3653029056974068674
+      Turning_81: -6107729866953940000
+      Turning_82: 1037341620301677134
+      Turning_83: 21536868487902530
+      Turning_84: 5703658196696593164
+      Turning_85: -3356208486139531650
+      Turning_86: 5229694045173346185
+      Turning_9: -6398270798413332573
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

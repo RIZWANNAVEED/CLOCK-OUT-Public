@@ -1,0 +1,2782 @@
+fileFormatVersion: 2
+guid: 9ff7539ca82534a4181baee97b5e8284
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -7193002149942039087
+    second: DeskHands_0
+  - first:
+      213: 8273718700710852741
+    second: DeskHands_1
+  - first:
+      213: 8612073333654172140
+    second: DeskHands_2
+  - first:
+      213: -4890444531262590242
+    second: DeskHands_3
+  - first:
+      213: 2697823386631771738
+    second: DeskHands_4
+  - first:
+      213: -7477803165666927973
+    second: DeskHands_5
+  - first:
+      213: -5594646577162793843
+    second: DeskHands_6
+  - first:
+      213: -8548821733053467943
+    second: DeskHands_7
+  - first:
+      213: -6410953800564132394
+    second: DeskHands_8
+  - first:
+      213: -2593480974854271777
+    second: DeskHands_9
+  - first:
+      213: -2630792152492752528
+    second: DeskHands_10
+  - first:
+      213: -3474772106688913301
+    second: DeskHands_11
+  - first:
+      213: 7239333928882338847
+    second: DeskHands_12
+  - first:
+      213: 7588464224362754041
+    second: DeskHands_13
+  - first:
+      213: 4231103348786311396
+    second: DeskHands_14
+  - first:
+      213: -1222458211977671930
+    second: DeskHands_15
+  - first:
+      213: 2045645149714906283
+    second: DeskHands_16
+  - first:
+      213: -669245730277377145
+    second: DeskHands_17
+  - first:
+      213: 7109550928236313903
+    second: DeskHands_18
+  - first:
+      213: 3669287747489508956
+    second: DeskHands_19
+  - first:
+      213: -2073691327807176413
+    second: DeskHands_20
+  - first:
+      213: 2291509796760903381
+    second: DeskHands_21
+  - first:
+      213: 1528516515156337332
+    second: DeskHands_22
+  - first:
+      213: -7549347560038660899
+    second: DeskHands_23
+  - first:
+      213: 4667014039486164956
+    second: DeskHands_24
+  - first:
+      213: -1321270457669386412
+    second: DeskHands_25
+  - first:
+      213: -3617619196118440344
+    second: DeskHands_26
+  - first:
+      213: -3669316656188724226
+    second: DeskHands_27
+  - first:
+      213: -103715690324485942
+    second: DeskHands_28
+  - first:
+      213: -2601121582260210832
+    second: DeskHands_29
+  - first:
+      213: 8961286128373374093
+    second: DeskHands_30
+  - first:
+      213: -4096593956038622983
+    second: DeskHands_31
+  - first:
+      213: 479126778541028890
+    second: DeskHands_32
+  - first:
+      213: -1321939127219836494
+    second: DeskHands_33
+  - first:
+      213: 1290087536637156889
+    second: DeskHands_34
+  - first:
+      213: 613324604930972445
+    second: DeskHands_35
+  - first:
+      213: 8990978971526371681
+    second: DeskHands_36
+  - first:
+      213: 7430800500434230092
+    second: DeskHands_37
+  - first:
+      213: -6801118337973166198
+    second: DeskHands_38
+  - first:
+      213: -7848930826233148363
+    second: DeskHands_39
+  - first:
+      213: 1654571534159100154
+    second: DeskHands_40
+  - first:
+      213: 1404847640749702619
+    second: DeskHands_41
+  - first:
+      213: 4100247003204790329
+    second: DeskHands_42
+  - first:
+      213: 3087592086155190362
+    second: DeskHands_43
+  - first:
+      213: 4468364007582248632
+    second: DeskHands_44
+  - first:
+      213: 2539754611645757655
+    second: DeskHands_45
+  - first:
+      213: 4758697799830449033
+    second: DeskHands_46
+  - first:
+      213: 5086895348163509593
+    second: DeskHands_47
+  - first:
+      213: 6919983908271017119
+    second: DeskHands_48
+  - first:
+      213: -7181569994212489564
+    second: DeskHands_49
+  - first:
+      213: 561581353494049558
+    second: DeskHands_50
+  - first:
+      213: 534530202770983384
+    second: DeskHands_51
+  - first:
+      213: 7318858608222248568
+    second: DeskHands_52
+  - first:
+      213: 997445192639148274
+    second: DeskHands_53
+  - first:
+      213: -3543276742879794918
+    second: DeskHands_54
+  - first:
+      213: 4149794257026041883
+    second: DeskHands_55
+  - first:
+      213: 4547476233177280527
+    second: DeskHands_56
+  - first:
+      213: -1987852911221531865
+    second: DeskHands_57
+  - first:
+      213: 5120305758287578756
+    second: DeskHands_58
+  - first:
+      213: 5857684640133604912
+    second: DeskHands_59
+  - first:
+      213: -9161001292044220639
+    second: DeskHands_60
+  - first:
+      213: -8948837693349214923
+    second: DeskHands_61
+  - first:
+      213: 3146976574091574938
+    second: DeskHands_62
+  - first:
+      213: -2879839373031935040
+    second: DeskHands_63
+  - first:
+      213: -5520713635683834126
+    second: DeskHands_64
+  - first:
+      213: -7309874119980880913
+    second: DeskHands_65
+  - first:
+      213: 3558527413573252500
+    second: DeskHands_66
+  - first:
+      213: -5887670206524823850
+    second: DeskHands_67
+  - first:
+      213: 199248336189399474
+    second: DeskHands_68
+  - first:
+      213: 4500351176163322120
+    second: DeskHands_69
+  - first:
+      213: -5553508135952612466
+    second: DeskHands_70
+  - first:
+      213: -5925505921669748388
+    second: DeskHands_71
+  - first:
+      213: -2380484417982317274
+    second: DeskHands_72
+  - first:
+      213: -1390117889568804660
+    second: DeskHands_73
+  - first:
+      213: -6953019623129995669
+    second: DeskHands_74
+  - first:
+      213: -5370023845532745359
+    second: DeskHands_75
+  - first:
+      213: -3919609730561467390
+    second: DeskHands_76
+  - first:
+      213: 8355859746148210089
+    second: DeskHands_77
+  - first:
+      213: -4300494517698013263
+    second: DeskHands_78
+  - first:
+      213: -668607228058737002
+    second: DeskHands_79
+  - first:
+      213: 2782274333778489982
+    second: DeskHands_80
+  - first:
+      213: -3250880887821688996
+    second: DeskHands_81
+  - first:
+      213: 6072809068742998164
+    second: DeskHands_82
+  - first:
+      213: 7948928848395895189
+    second: DeskHands_83
+  - first:
+      213: -9144700515555428239
+    second: DeskHands_84
+  - first:
+      213: 6588205083749188990
+    second: DeskHands_85
+  - first:
+      213: 766480332116859245
+    second: DeskHands_86
+  - first:
+      213: -5775532288301073345
+    second: DeskHands_87
+  - first:
+      213: -5518567592601512497
+    second: DeskHands_88
+  - first:
+      213: -7288068263114928272
+    second: DeskHands_89
+  - first:
+      213: 6027104013049299255
+    second: DeskHands_90
+  - first:
+      213: 1494589830306733519
+    second: DeskHands_91
+  - first:
+      213: -4280774179580208950
+    second: DeskHands_92
+  - first:
+      213: -8777782035736661845
+    second: DeskHands_93
+  - first:
+      213: 175797979663906613
+    second: DeskHands_94
+  - first:
+      213: -1281082760943811549
+    second: DeskHands_95
+  - first:
+      213: -1748992985921750693
+    second: DeskHands_96
+  - first:
+      213: 3043296841785574250
+    second: DeskHands_97
+  - first:
+      213: 8896772169373518706
+    second: DeskHands_98
+  - first:
+      213: -8324964795864221567
+    second: DeskHands_99
+  - first:
+      213: -4640122686757386480
+    second: DeskHands_100
+  - first:
+      213: -3285470987837982136
+    second: DeskHands_101
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: DeskHands_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 411
+        width: 1536
+        height: 595
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1dd6510a7a25d2c90800000000000000
+      internalID: -7193002149942039087
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DeskHands_1
+      rect:
+        serializedVersion: 2
+        x: 468
+        y: 989
+        width: 43
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 588706f725722d270800000000000000
+      internalID: 8273718700710852741
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DeskHands_2
+      rect:
+        serializedVersion: 2
+        x: 586
+        y: 941
+        width: 99
+        height: 75
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce13218711b348770800000000000000
+      internalID: 8612073333654172140
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DeskHands_3
+      rect:
+        serializedVersion: 2
+        x: 1082
+        y: 987
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed277580c96a12cb0800000000000000
+      internalID: -4890444531262590242
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DeskHands_4
+      rect:
+        serializedVersion: 2
+        x: 1086
+        y: 964
+        width: 61
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a569de29318907520800000000000000
+      internalID: 2697823386631771738
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DeskHands_5
+      rect:
+        serializedVersion: 2
+        x: 1292
+        y: 993
+        width: 17
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9a9122d3a1893890800000000000000
+      internalID: -7477803165666927973
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DeskHands_6
+      rect:
+        serializedVersion: 2
+        x: 1310
+        y: 990
+        width: 35
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8c4b5c6492db52b0800000000000000
+      internalID: -5594646577162793843
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DeskHands_7
+      rect:
+        serializedVersion: 2
+        x: 1368
+        y: 957
+        width: 31
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d275396deb7c5980800000000000000
+      internalID: -8548821733053467943
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DeskHands_8
+      rect:
+        serializedVersion: 2
+        x: 1418
+        y: 886
+        width: 115
+        height: 118
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d53fed2c77b707a0800000000000000
+      internalID: -6410953800564132394
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DeskHands_9
+      rect:
+        serializedVersion: 2
+        x: 980
+        y: 973
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fdcc3125bca120cd0800000000000000
+      internalID: -2593480974854271777
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DeskHands_10
+      rect:
+        serializedVersion: 2
+        x: 1310
+        y: 967
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 071c8c0d97c8d7bd0800000000000000
+      internalID: -2630792152492752528
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DeskHands_11
+      rect:
+        serializedVersion: 2
+        x: 1398
+        y: 974
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b602f59dd2127cfc0800000000000000
+      internalID: -3474772106688913301
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DeskHands_12
+      rect:
+        serializedVersion: 2
+        x: 1216
+        y: 959
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1cf6794ad7477460800000000000000
+      internalID: 7239333928882338847
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DeskHands_13
+      rect:
+        serializedVersion: 2
+        x: 1370
+        y: 951
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ffe6e3b104af4960800000000000000
+      internalID: 7588464224362754041
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DeskHands_14
+      rect:
+        serializedVersion: 2
+        x: 1398
+        y: 949
+        width: 9
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e0bf501416e7ba30800000000000000
+      internalID: 4231103348786311396
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DeskHands_15
+      rect:
+        serializedVersion: 2
+        x: 592
+        y: 945
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60bcf4aabb4f80fe0800000000000000
+      internalID: -1222458211977671930
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DeskHands_16
+      rect:
+        serializedVersion: 2
+        x: 1392
+        y: 946
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bacf145ec67936c10800000000000000
+      internalID: 2045645149714906283
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DeskHands_17
+      rect:
+        serializedVersion: 2
+        x: 1414
+        y: 931
+        width: 13
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 78bbe5bdd8c56b6f0800000000000000
+      internalID: -669245730277377145
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DeskHands_18
+      rect:
+        serializedVersion: 2
+        x: 613
+        y: 925
+        width: 10
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f2df216b6e23aa260800000000000000
+      internalID: 7109550928236313903
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DeskHands_19
+      rect:
+        serializedVersion: 2
+        x: 622
+        y: 922
+        width: 11
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5e2ecff3cdebe230800000000000000
+      internalID: 3669287747489508956
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DeskHands_20
+      rect:
+        serializedVersion: 2
+        x: 822
+        y: 583
+        width: 13
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 321ce3869b4c833e0800000000000000
+      internalID: -2073691327807176413
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DeskHands_21
+      rect:
+        serializedVersion: 2
+        x: 830
+        y: 591
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ded24be4041dcf10800000000000000
+      internalID: 2291509796760903381
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DeskHands_22
+      rect:
+        serializedVersion: 2
+        x: 848
+        y: 587
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b2263f0ca1663510800000000000000
+      internalID: 1528516515156337332
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DeskHands_23
+      rect:
+        serializedVersion: 2
+        x: 1118
+        y: 585
+        width: 9
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd40fed64645b3790800000000000000
+      internalID: -7549347560038660899
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DeskHands_24
+      rect:
+        serializedVersion: 2
+        x: 1174
+        y: 599
+        width: 7
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cdf6551ca8094c040800000000000000
+      internalID: 4667014039486164956
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DeskHands_25
+      rect:
+        serializedVersion: 2
+        x: 1298
+        y: 591
+        width: 17
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 45ff566e487e9ade0800000000000000
+      internalID: -1321270457669386412
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DeskHands_26
+      rect:
+        serializedVersion: 2
+        x: 1368
+        y: 591
+        width: 25
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 866e9b21282abcdc0800000000000000
+      internalID: -3617619196118440344
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DeskHands_27
+      rect:
+        serializedVersion: 2
+        x: 816
+        y: 585
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: efb627b21f7f31dc0800000000000000
+      internalID: -3669316656188724226
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DeskHands_28
+      rect:
+        serializedVersion: 2
+        x: 1080
+        y: 577
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac8139011278f8ef0800000000000000
+      internalID: -103715690324485942
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DeskHands_29
+      rect:
+        serializedVersion: 2
+        x: 1086
+        y: 572
+        width: 11
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07337c7c3b5f6ebd0800000000000000
+      internalID: -2601121582260210832
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DeskHands_30
+      rect:
+        serializedVersion: 2
+        x: 654
+        y: 545
+        width: 9
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8c945c3142ec5c70800000000000000
+      internalID: 8961286128373374093
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DeskHands_31
+      rect:
+        serializedVersion: 2
+        x: 750
+        y: 535
+        width: 11
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f04e4d6089f527c0800000000000000
+      internalID: -4096593956038622983
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DeskHands_32
+      rect:
+        serializedVersion: 2
+        x: 848
+        y: 551
+        width: 21
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a16b05d344336a600800000000000000
+      internalID: 479126778541028890
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DeskHands_33
+      rect:
+        serializedVersion: 2
+        x: 886
+        y: 559
+        width: 9
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b92f532e5787ade0800000000000000
+      internalID: -1321939127219836494
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DeskHands_34
+      rect:
+        serializedVersion: 2
+        x: 1032
+        y: 545
+        width: 23
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 91e9a6687cf47e110800000000000000
+      internalID: 1290087536637156889
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DeskHands_35
+      rect:
+        serializedVersion: 2
+        x: 1252
+        y: 559
+        width: 35
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d1bdae88a77f28800800000000000000
+      internalID: 613324604930972445
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DeskHands_36
+      rect:
+        serializedVersion: 2
+        x: 434
+        y: 545
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 16916d40dbf56cc70800000000000000
+      internalID: 8990978971526371681
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DeskHands_37
+      rect:
+        serializedVersion: 2
+        x: 626
+        y: 532
+        width: 13
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c4b5d216fa18f1760800000000000000
+      internalID: 7430800500434230092
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DeskHands_38
+      rect:
+        serializedVersion: 2
+        x: 842
+        y: 529
+        width: 29
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a8fd6bdc7e29d91a0800000000000000
+      internalID: -6801118337973166198
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DeskHands_39
+      rect:
+        serializedVersion: 2
+        x: 902
+        y: 523
+        width: 25
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 53c82cbbffef21390800000000000000
+      internalID: -7848930826233148363
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DeskHands_40
+      rect:
+        serializedVersion: 2
+        x: 1262
+        y: 535
+        width: 9
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af8b6054b0836f610800000000000000
+      internalID: 1654571534159100154
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DeskHands_41
+      rect:
+        serializedVersion: 2
+        x: 238
+        y: 530
+        width: 9
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bdd7e6e6c750f7310800000000000000
+      internalID: 1404847640749702619
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DeskHands_42
+      rect:
+        serializedVersion: 2
+        x: 806
+        y: 494
+        width: 45
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 938a165ece007e830800000000000000
+      internalID: 4100247003204790329
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DeskHands_43
+      rect:
+        serializedVersion: 2
+        x: 944
+        y: 527
+        width: 13
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a506692c4a459da20800000000000000
+      internalID: 3087592086155190362
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DeskHands_44
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 527
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8bea417f361d20e30800000000000000
+      internalID: 4468364007582248632
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DeskHands_45
+      rect:
+        serializedVersion: 2
+        x: 168
+        y: 503
+        width: 7
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d83ec3fc550f3320800000000000000
+      internalID: 2539754611645757655
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DeskHands_46
+      rect:
+        serializedVersion: 2
+        x: 178
+        y: 490
+        width: 13
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98ba350bf6a4a0240800000000000000
+      internalID: 4758697799830449033
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DeskHands_47
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 503
+        width: 15
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95d7fdc1e58489640800000000000000
+      internalID: 5086895348163509593
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DeskHands_48
+      rect:
+        serializedVersion: 2
+        x: 694
+        y: 501
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9cc9ef63b8b80060800000000000000
+      internalID: 6919983908271017119
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DeskHands_49
+      rect:
+        serializedVersion: 2
+        x: 758
+        y: 492
+        width: 23
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a64c5dc320f55c90800000000000000
+      internalID: -7181569994212489564
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DeskHands_50
+      rect:
+        serializedVersion: 2
+        x: 888
+        y: 514
+        width: 9
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 613fe7ff3432bc700800000000000000
+      internalID: 561581353494049558
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DeskHands_51
+      rect:
+        serializedVersion: 2
+        x: 360
+        y: 475
+        width: 6
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d9c1e923680b6700800000000000000
+      internalID: 534530202770983384
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DeskHands_52
+      rect:
+        serializedVersion: 2
+        x: 364
+        y: 477
+        width: 23
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87e9560902fc19560800000000000000
+      internalID: 7318858608222248568
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DeskHands_53
+      rect:
+        serializedVersion: 2
+        x: 414
+        y: 477
+        width: 25
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f07d263e13a7dd00800000000000000
+      internalID: 997445192639148274
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DeskHands_54
+      rect:
+        serializedVersion: 2
+        x: 534
+        y: 449
+        width: 37
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a192fbf4390c3dec0800000000000000
+      internalID: -3543276742879794918
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DeskHands_55
+      rect:
+        serializedVersion: 2
+        x: 574
+        y: 485
+        width: 11
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b184ef4e3e7079930800000000000000
+      internalID: 4149794257026041883
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DeskHands_56
+      rect:
+        serializedVersion: 2
+        x: 670
+        y: 479
+        width: 21
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f00301f5a81eb1f30800000000000000
+      internalID: 4547476233177280527
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DeskHands_57
+      rect:
+        serializedVersion: 2
+        x: 200
+        y: 463
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 72b1ae03f4ab964e0800000000000000
+      internalID: -1987852911221531865
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DeskHands_58
+      rect:
+        serializedVersion: 2
+        x: 206
+        y: 462
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4864e1865fafe0740800000000000000
+      internalID: 5120305758287578756
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DeskHands_59
+      rect:
+        serializedVersion: 2
+        x: 636
+        y: 429
+        width: 51
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 036ec65152daa4150800000000000000
+      internalID: 5857684640133604912
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DeskHands_60
+      rect:
+        serializedVersion: 2
+        x: 750
+        y: 451
+        width: 19
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1274fc8acd59dd080800000000000000
+      internalID: -9161001292044220639
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DeskHands_61
+      rect:
+        serializedVersion: 2
+        x: 1374
+        y: 469
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5354b47e7875fc380800000000000000
+      internalID: -8948837693349214923
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DeskHands_62
+      rect:
+        serializedVersion: 2
+        x: 1392
+        y: 447
+        width: 27
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9e343f458e4cab20800000000000000
+      internalID: 3146976574091574938
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DeskHands_63
+      rect:
+        serializedVersion: 2
+        x: 1470
+        y: 461
+        width: 9
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c37f382951c808d0800000000000000
+      internalID: -2879839373031935040
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DeskHands_64
+      rect:
+        serializedVersion: 2
+        x: 586
+        y: 433
+        width: 13
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f6e866c23c7263b0800000000000000
+      internalID: -5520713635683834126
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DeskHands_65
+      rect:
+        serializedVersion: 2
+        x: 776
+        y: 443
+        width: 23
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: febe7bd973c1e8a90800000000000000
+      internalID: -7309874119980880913
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DeskHands_66
+      rect:
+        serializedVersion: 2
+        x: 798
+        y: 449
+        width: 14
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 495f58924dd626130800000000000000
+      internalID: 3558527413573252500
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DeskHands_67
+      rect:
+        serializedVersion: 2
+        x: 1334
+        y: 433
+        width: 27
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d6ef61342bca4ea0800000000000000
+      internalID: -5887670206524823850
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DeskHands_68
+      rect:
+        serializedVersion: 2
+        x: 1358
+        y: 446
+        width: 13
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b128ac5e4fd3c200800000000000000
+      internalID: 199248336189399474
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DeskHands_69
+      rect:
+        serializedVersion: 2
+        x: 1392
+        y: 445
+        width: 13
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 809e9b30d85747e30800000000000000
+      internalID: 4500351176163322120
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DeskHands_70
+      rect:
+        serializedVersion: 2
+        x: 1430
+        y: 449
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e838d4b26c9fde2b0800000000000000
+      internalID: -5553508135952612466
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DeskHands_71
+      rect:
+        serializedVersion: 2
+        x: 590
+        y: 415
+        width: 35
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c59a66842cf54cda0800000000000000
+      internalID: -5925505921669748388
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DeskHands_72
+      rect:
+        serializedVersion: 2
+        x: 976
+        y: 439
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 62dbfc0c802d6fed0800000000000000
+      internalID: -2380484417982317274
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DeskHands_73
+      rect:
+        serializedVersion: 2
+        x: 390
+        y: 423
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc0f554052f45bce0800000000000000
+      internalID: -1390117889568804660
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DeskHands_74
+      rect:
+        serializedVersion: 2
+        x: 1354
+        y: 423
+        width: 11
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b66240fcd79e18f90800000000000000
+      internalID: -6953019623129995669
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DeskHands_75
+      rect:
+        serializedVersion: 2
+        x: 1406
+        y: 425
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 171c4ab93c7d975b0800000000000000
+      internalID: -5370023845532745359
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DeskHands_76
+      rect:
+        serializedVersion: 2
+        x: 1438
+        y: 407
+        width: 19
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 20c18bf87bfba99c0800000000000000
+      internalID: -3919609730561467390
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DeskHands_77
+      rect:
+        serializedVersion: 2
+        x: 1470
+        y: 421
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a5562afa2af5f370800000000000000
+      internalID: 8355859746148210089
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DeskHands_78
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 0
+        width: 1495
+        height: 418
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b7581a65039154c0800000000000000
+      internalID: -4300494517698013263
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DeskHands_79
+      rect:
+        serializedVersion: 2
+        x: 632
+        y: 404
+        width: 23
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 696ec4db441a8b6f0800000000000000
+      internalID: -668607228058737002
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DeskHands_80
+      rect:
+        serializedVersion: 2
+        x: 664
+        y: 387
+        width: 25
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e72bd84f3cf9c9620800000000000000
+      internalID: 2782274333778489982
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DeskHands_81
+      rect:
+        serializedVersion: 2
+        x: 1476
+        y: 335
+        width: 43
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5f18427e0d82e2d0800000000000000
+      internalID: -3250880887821688996
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DeskHands_82
+      rect:
+        serializedVersion: 2
+        x: 1480
+        y: 389
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 49872334ca3f64450800000000000000
+      internalID: 6072809068742998164
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DeskHands_83
+      rect:
+        serializedVersion: 2
+        x: 1486
+        y: 385
+        width: 17
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5910e712ca4405e60800000000000000
+      internalID: 7948928848395895189
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DeskHands_84
+      rect:
+        serializedVersion: 2
+        x: 236
+        y: 87
+        width: 63
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 178bcf0f45f771180800000000000000
+      internalID: -9144700515555428239
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DeskHands_85
+      rect:
+        serializedVersion: 2
+        x: 1240
+        y: 81
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e750b4c2e910e6b50800000000000000
+      internalID: 6588205083749188990
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DeskHands_86
+      rect:
+        serializedVersion: 2
+        x: 1246
+        y: 79
+        width: 27
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d6916231dc513aa00800000000000000
+      internalID: 766480332116859245
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DeskHands_87
+      rect:
+        serializedVersion: 2
+        x: 1214
+        y: 58
+        width: 9
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3cf30fdbff29dfa0800000000000000
+      internalID: -5775532288301073345
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DeskHands_88
+      rect:
+        serializedVersion: 2
+        x: 1272
+        y: 54
+        width: 7
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc5110e530c1a63b0800000000000000
+      internalID: -5518567592601512497
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DeskHands_89
+      rect:
+        serializedVersion: 2
+        x: 1278
+        y: 50
+        width: 9
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07f8c3e47849bda90800000000000000
+      internalID: -7288068263114928272
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DeskHands_90
+      rect:
+        serializedVersion: 2
+        x: 1310
+        y: 69
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 731822aba2394a350800000000000000
+      internalID: 6027104013049299255
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DeskHands_91
+      rect:
+        serializedVersion: 2
+        x: 1414
+        y: 49
+        width: 25
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fcd18503889ddb410800000000000000
+      internalID: 1494589830306733519
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DeskHands_92
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 9
+        width: 81
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac8157e6092a794c0800000000000000
+      internalID: -4280774179580208950
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DeskHands_93
+      rect:
+        serializedVersion: 2
+        x: 1358
+        y: 13
+        width: 31
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba07c14cebd0f2680800000000000000
+      internalID: -8777782035736661845
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DeskHands_94
+      rect:
+        serializedVersion: 2
+        x: 1374
+        y: 45
+        width: 25
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5373912c45f807200800000000000000
+      internalID: 175797979663906613
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DeskHands_95
+      rect:
+        serializedVersion: 2
+        x: 1456
+        y: 47
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3244112340ea83ee0800000000000000
+      internalID: -1281082760943811549
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DeskHands_96
+      rect:
+        serializedVersion: 2
+        x: 262
+        y: 21
+        width: 13
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b59fb7755245ab7e0800000000000000
+      internalID: -1748992985921750693
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DeskHands_97
+      rect:
+        serializedVersion: 2
+        x: 418
+        y: 8
+        width: 27
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a6382b08a56fb3a20800000000000000
+      internalID: 3043296841785574250
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DeskHands_98
+      rect:
+        serializedVersion: 2
+        x: 552
+        y: 15
+        width: 15
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27b0713a62fa77b70800000000000000
+      internalID: 8896772169373518706
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DeskHands_99
+      rect:
+        serializedVersion: 2
+        x: 566
+        y: 15
+        width: 9
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 18871ee20a8c77c80800000000000000
+      internalID: -8324964795864221567
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DeskHands_100
+      rect:
+        serializedVersion: 2
+        x: 750
+        y: 19
+        width: 9
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 01748953009fa9fb0800000000000000
+      internalID: -4640122686757386480
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DeskHands_101
+      rect:
+        serializedVersion: 2
+        x: 1064
+        y: 17
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 84ab0123b89a762d0800000000000000
+      internalID: -3285470987837982136
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    customData:
+    physicsShape: []
+    bones: []
+    spriteID:
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      DeskHands_0: -7193002149942039087
+      DeskHands_1: 8273718700710852741
+      DeskHands_10: -2630792152492752528
+      DeskHands_100: -4640122686757386480
+      DeskHands_101: -3285470987837982136
+      DeskHands_11: -3474772106688913301
+      DeskHands_12: 7239333928882338847
+      DeskHands_13: 7588464224362754041
+      DeskHands_14: 4231103348786311396
+      DeskHands_15: -1222458211977671930
+      DeskHands_16: 2045645149714906283
+      DeskHands_17: -669245730277377145
+      DeskHands_18: 7109550928236313903
+      DeskHands_19: 3669287747489508956
+      DeskHands_2: 8612073333654172140
+      DeskHands_20: -2073691327807176413
+      DeskHands_21: 2291509796760903381
+      DeskHands_22: 1528516515156337332
+      DeskHands_23: -7549347560038660899
+      DeskHands_24: 4667014039486164956
+      DeskHands_25: -1321270457669386412
+      DeskHands_26: -3617619196118440344
+      DeskHands_27: -3669316656188724226
+      DeskHands_28: -103715690324485942
+      DeskHands_29: -2601121582260210832
+      DeskHands_3: -4890444531262590242
+      DeskHands_30: 8961286128373374093
+      DeskHands_31: -4096593956038622983
+      DeskHands_32: 479126778541028890
+      DeskHands_33: -1321939127219836494
+      DeskHands_34: 1290087536637156889
+      DeskHands_35: 613324604930972445
+      DeskHands_36: 8990978971526371681
+      DeskHands_37: 7430800500434230092
+      DeskHands_38: -6801118337973166198
+      DeskHands_39: -7848930826233148363
+      DeskHands_4: 2697823386631771738
+      DeskHands_40: 1654571534159100154
+      DeskHands_41: 1404847640749702619
+      DeskHands_42: 4100247003204790329
+      DeskHands_43: 3087592086155190362
+      DeskHands_44: 4468364007582248632
+      DeskHands_45: 2539754611645757655
+      DeskHands_46: 4758697799830449033
+      DeskHands_47: 5086895348163509593
+      DeskHands_48: 6919983908271017119
+      DeskHands_49: -7181569994212489564
+      DeskHands_5: -7477803165666927973
+      DeskHands_50: 561581353494049558
+      DeskHands_51: 534530202770983384
+      DeskHands_52: 7318858608222248568
+      DeskHands_53: 997445192639148274
+      DeskHands_54: -3543276742879794918
+      DeskHands_55: 4149794257026041883
+      DeskHands_56: 4547476233177280527
+      DeskHands_57: -1987852911221531865
+      DeskHands_58: 5120305758287578756
+      DeskHands_59: 5857684640133604912
+      DeskHands_6: -5594646577162793843
+      DeskHands_60: -9161001292044220639
+      DeskHands_61: -8948837693349214923
+      DeskHands_62: 3146976574091574938
+      DeskHands_63: -2879839373031935040
+      DeskHands_64: -5520713635683834126
+      DeskHands_65: -7309874119980880913
+      DeskHands_66: 3558527413573252500
+      DeskHands_67: -5887670206524823850
+      DeskHands_68: 199248336189399474
+      DeskHands_69: 4500351176163322120
+      DeskHands_7: -8548821733053467943
+      DeskHands_70: -5553508135952612466
+      DeskHands_71: -5925505921669748388
+      DeskHands_72: -2380484417982317274
+      DeskHands_73: -1390117889568804660
+      DeskHands_74: -6953019623129995669
+      DeskHands_75: -5370023845532745359
+      DeskHands_76: -3919609730561467390
+      DeskHands_77: 8355859746148210089
+      DeskHands_78: -4300494517698013263
+      DeskHands_79: -668607228058737002
+      DeskHands_8: -6410953800564132394
+      DeskHands_80: 2782274333778489982
+      DeskHands_81: -3250880887821688996
+      DeskHands_82: 6072809068742998164
+      DeskHands_83: 7948928848395895189
+      DeskHands_84: -9144700515555428239
+      DeskHands_85: 6588205083749188990
+      DeskHands_86: 766480332116859245
+      DeskHands_87: -5775532288301073345
+      DeskHands_88: -5518567592601512497
+      DeskHands_89: -7288068263114928272
+      DeskHands_9: -2593480974854271777
+      DeskHands_90: 6027104013049299255
+      DeskHands_91: 1494589830306733519
+      DeskHands_92: -4280774179580208950
+      DeskHands_93: -8777782035736661845
+      DeskHands_94: 175797979663906613
+      DeskHands_95: -1281082760943811549
+      DeskHands_96: -1748992985921750693
+      DeskHands_97: 3043296841785574250
+      DeskHands_98: 8896772169373518706
+      DeskHands_99: -8324964795864221567
+  mipmapLimitGroupName:
+  pSDRemoveMatte: 0
+  userData:
+  assetBundleName:
+  assetBundleVariant:

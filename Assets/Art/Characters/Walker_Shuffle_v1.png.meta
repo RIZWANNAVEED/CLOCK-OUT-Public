@@ -1,0 +1,503 @@
+fileFormatVersion: 2
+guid: e09ddc88255af274daab0e4a007dc866
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 3843960190927319073
+    second: Walker_Shuffle_v1_0
+  - first:
+      213: 2861498829464543048
+    second: Walker_Shuffle_v1_1
+  - first:
+      213: 6213719141328029460
+    second: Walker_Shuffle_v1_2
+  - first:
+      213: -5857470625247974762
+    second: Walker_Shuffle_v1_3
+  - first:
+      213: 756038834375395455
+    second: Walker_Shuffle_v1_4
+  - first:
+      213: 8094719460452882882
+    second: Walker_Shuffle_v1_5
+  - first:
+      213: 6741895503114368652
+    second: Walker_Shuffle_v1_6
+  - first:
+      213: 7424264655570640800
+    second: Walker_Shuffle_v1_7
+  - first:
+      213: -7137054160692779855
+    second: Walker_Shuffle_v1_8
+  - first:
+      213: 768402377740725185
+    second: Walker_Shuffle_v1_9
+  - first:
+      213: -8416748811146353222
+    second: Walker_Shuffle_v1_10
+  - first:
+      213: -3338288779978129760
+    second: Walker_Shuffle_v1_11
+  - first:
+      213: -455817135729465894
+    second: Walker_Shuffle_v1_12
+  - first:
+      213: 251057639419019477
+    second: Walker_Shuffle_v1_13
+  - first:
+      213: -4028423568903356569
+    second: Walker_Shuffle_v1_14
+  - first:
+      213: 7070204076581492759
+    second: Walker_Shuffle_v1_15
+  - first:
+      213: -3116242032268183872
+    second: Walker_Shuffle_v1_16
+  - first:
+      213: -263100136589793164
+    second: Walker_Shuffle_v1_17
+  - first:
+      213: -3624735200767002331
+    second: Walker_Shuffle_v1_18
+  - first:
+      213: 9106601519992041018
+    second: Walker_Shuffle_v1_19
+  - first:
+      213: -5587984285150455299
+    second: Walker_Shuffle_v1_20
+  - first:
+      213: -343456043434296082
+    second: Walker_Shuffle_v1_21
+  - first:
+      213: -6885422373219582510
+    second: Walker_Shuffle_v1_22
+  - first:
+      213: -8974050440964354671
+    second: Walker_Shuffle_v1_23
+  - first:
+      213: -7026915853870250618
+    second: Walker_Shuffle_v1_24
+  - first:
+      213: -950590649755689199
+    second: Walker_Shuffle_v1_25
+  - first:
+      213: 1277845831520163697
+    second: Walker_Shuffle_v1_26
+  - first:
+      213: -5614042008481205356
+    second: Walker_Shuffle_v1_27
+  - first:
+      213: 7326243129627124178
+    second: Walker_Shuffle_v1_28
+  - first:
+      213: -8291364946289473160
+    second: Walker_Shuffle_v1_29
+  - first:
+      213: 6422476734214295399
+    second: Walker_Shuffle_v1_30
+  - first:
+      213: 316874844600953244
+    second: Walker_Shuffle_v1_31
+  - first:
+      213: -9025223394433403353
+    second: Walker_Shuffle_v1_32
+  - first:
+      213: -3015366918809340558
+    second: Walker_Shuffle_v1_33
+  - first:
+      213: -886158146560038843
+    second: Walker_Shuffle_v1_34
+  - first:
+      213: 6167245078217509823
+    second: Walker_Shuffle_v1_35
+  - first:
+      213: -4224291626884727605
+    second: Walker_Shuffle_v1_36
+  - first:
+      213: 86734712847772752
+    second: Walker_Shuffle_v1_37
+  - first:
+      213: 5786275107159192799
+    second: Walker_Shuffle_v1_38
+  - first:
+      213: -7789560581530011970
+    second: Walker_Shuffle_v1_39
+  - first:
+      213: -6099649822686162436
+    second: Walker_Shuffle_v1_40
+  - first:
+      213: -33371496813295932
+    second: Walker_Shuffle_v1_41
+  - first:
+      213: 8863788895763439122
+    second: Walker_Shuffle_v1_42
+  - first:
+      213: 6882379784421727595
+    second: Walker_Shuffle_v1_43
+  - first:
+      213: 7432061944167428333
+    second: Walker_Shuffle_v1_44
+  - first:
+      213: -6752393274221116120
+    second: Walker_Shuffle_v1_45
+  - first:
+      213: -8697495416538559320
+    second: Walker_Shuffle_v1_46
+  - first:
+      213: 6759864294895628177
+    second: Walker_Shuffle_v1_47
+  - first:
+      213: -574242852323892229
+    second: Walker_Shuffle_v1_48
+  - first:
+      213: -1910562903207269612
+    second: Walker_Shuffle_v1_49
+  - first:
+      213: -1732655289737704529
+    second: Walker_Shuffle_v1_50
+  - first:
+      213: 3393226465141300959
+    second: Walker_Shuffle_v1_51
+  - first:
+      213: -5859753804820637190
+    second: Walker_Shuffle_v1_52
+  - first:
+      213: -3099524888360854331
+    second: Walker_Shuffle_v1_53
+  - first:
+      213: 5036076928232656450
+    second: Walker_Shuffle_v1_54
+  - first:
+      213: 9160552053650997946
+    second: Walker_Shuffle_v1_55
+  - first:
+      213: -3283519175531191104
+    second: Walker_Shuffle_v1_56
+  - first:
+      213: -352425452751775031
+    second: Walker_Shuffle_v1_57
+  - first:
+      213: 4804559297076680569
+    second: Walker_Shuffle_v1_58
+  - first:
+      213: 4175477716470739181
+    second: Walker_Shuffle_v1_59
+  - first:
+      213: 9185428216294498741
+    second: Walker_Shuffle_v1_60
+  - first:
+      213: -8767822371031514548
+    second: Walker_Shuffle_v1_61
+  - first:
+      213: 1220080099936060690
+    second: Walker_Shuffle_v1_62
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 200
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Walker_Shuffle_0
+      rect:
+        serializedVersion: 2
+        x: 75
+        y: 524
+        width: 296
+        height: 488
+      alignment: 9
+      pivot: {x: 0.625, y: 0.012295082}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f96dab9532e99f640831cf32267af803
+      internalID: -1971692078
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walker_Shuffle_1
+      rect:
+        serializedVersion: 2
+        x: 471
+        y: 524
+        width: 263
+        height: 472
+      alignment: 9
+      pivot: {x: 0.53612167, y: 0.012711864}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: be9c52b95b7b72740aeb3c19ef4f3df0
+      internalID: -1961558284
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walker_Shuffle_2
+      rect:
+        serializedVersion: 2
+        x: 831
+        y: 524
+        width: 233
+        height: 464
+      alignment: 9
+      pivot: {x: 0.5751073, y: 0.012931035}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 542960f76c56bb54db19999ca8a42646
+      internalID: 412262756
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walker_Shuffle_3
+      rect:
+        serializedVersion: 2
+        x: 1167
+        y: 524
+        width: 304
+        height: 485
+      alignment: 9
+      pivot: {x: 0.5855263, y: 0.012371134}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1852a3e7d1ba37d4db7eb445dd6f0216
+      internalID: 1028623572
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walker_Shuffle_4
+      rect:
+        serializedVersion: 2
+        x: 62
+        y: 12
+        width: 351
+        height: 492
+      alignment: 9
+      pivot: {x: 0.5356125, y: 0.0121951215}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 16d6f5689dda16a4dbbd3ced6edabad1
+      internalID: 1331278499
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walker_Shuffle_5
+      rect:
+        serializedVersion: 2
+        x: 471
+        y: 11
+        width: 264
+        height: 487
+      alignment: 9
+      pivot: {x: 0.5037879, y: 0.0123203285}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7f07603c1d95c4740822f793c22257e6
+      internalID: 1074171462
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walker_Shuffle_6
+      rect:
+        serializedVersion: 2
+        x: 832
+        y: 12
+        width: 222
+        height: 485
+      alignment: 9
+      pivot: {x: 0.6216216, y: 0.012371134}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c9d0de68a3fb6e948b4421c58dc7909a
+      internalID: -776365322
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walker_Shuffle_7
+      rect:
+        serializedVersion: 2
+        x: 1176
+        y: 10
+        width: 307
+        height: 502
+      alignment: 9
+      pivot: {x: 0.5439739, y: 0.011952192}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 45640bedb6ddfce448c70a59cafb0737
+      internalID: -695159017
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: bcb4ef1389075fa4e89a816220ec289c
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Walker_Shuffle_0: -1971692078
+      Walker_Shuffle_1: -1961558284
+      Walker_Shuffle_2: 412262756
+      Walker_Shuffle_3: 1028623572
+      Walker_Shuffle_4: 1331278499
+      Walker_Shuffle_5: 1074171462
+      Walker_Shuffle_6: -776365322
+      Walker_Shuffle_7: -695159017
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

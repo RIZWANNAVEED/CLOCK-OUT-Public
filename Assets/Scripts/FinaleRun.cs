@@ -1,0 +1,250 @@
+using UnityEngine;
+using static UnityEngine.Mathf;
+
+namespace ClockOut
+{
+    public struct HouseInput
+    {
+        public bool left,right,up,act,held,pause,back;
+        public int choice,page;
+        public HouseInput Held()=>new(){left=left,right=right,held=held};
+    }
+
+    // The hall is continuous. Each bedroom sits on a short parallel path
+    // starting at its threshold. Door and stair transitions preserve world X.
+    public sealed partial class FinaleRun
+    {
+        public enum Beat { Arrival, Outside, Enter, Hall, Drawer, KeyTaken, TryLatch, Unlock, Room, Search, Return,
+            Climb, Pickup, Letter, Grief, Knock, Blocked, Push, Give, Reunion, Reveal, Reach, Collapse, Memory, Stand, Embrace,
+            Photo, Black, Promise, Studio, Credits, Complete }
+        public enum Site { Living, Kitchen, Drawing, Bath, Guest, Children, Study, Master }
+        public static readonly float[] Centres={0,-8,-16,8,16,32,40,48};
+        public static readonly string[] Rooms={"LIVING ROOM","KITCHEN","DRAWING ROOM","BATHROOM","GUEST BEDROOM","CHILDREN'S ROOM","STUDY","MASTER BEDROOM"};
+        static readonly string[] Replies={"What happened here?","They were here...","We were supposed to leave tomorrow.","[Only the dripping tap]","Nothing...","Where are you, sweetheart?","[The room is empty]"};
+        static readonly string[] Visits={"PHOTO","TABLE","LUGGAGE","INSPECT","INSPECT","TOY","INSPECT","DOOR"};
+        public const float Stair=20,Landing=27,Height=4.15f;
+        public const float NoteX=46.69f, Grip=46.98f;
+        public const int Steps=22, FinalPress=6;
+        public int Attempts {get;private set;}
+        public bool Read {get;private set;}
+        public float Stroke {get;private set;}
+        public float Duration=>Attempts switch {1=>.76f,2=>.93f,3=>.84f,4=>.97f,5=>1.04f,_=>1.2f};
+        public bool Ready=>State==Beat.Push && !Accented;
+        public float Passage=>State==Beat.Unlock?S((Age-1.14f)/.99f):
+            State==Beat.Return?1-S((Age-returnWalk)/1.04f):State==Beat.Room || State==Beat.Search && Room!=Site.Living?1:0;
+        public float Aperture=>State==Beat.Unlock?S((Age-.84f)/.62f):
+            State==Beat.Return?1-S((Age-returnWalk-.8f)/.64f):Passage;
+        public float Entry=>State==Beat.Enter?S((Age-1.01f)/1.24f):State<Beat.Enter?0:1;
+        public float Opening=>State==Beat.Give?S(Age/1.27f):State>Beat.Give?1:0;
+        public float StairIndex=>Steps*InverseLerp(Stair,Landing,X);
+        float returnWalk,returnX;
+
+        public Beat State{get;private set;}
+        public Site Room{get;private set;}
+        public float Age,Time,X,Y,Speed,Stride;
+        public int Facing=1,Mask,Unlocked,Save;
+        public bool Upstairs,Keys,Learned;
+        public float Centre=>Centres[(int)Room];
+        public bool GroundDone=>(Mask&31)==31;
+        public bool UpperDone=>(Mask&96)==96;
+        public bool All=>GroundDone && UpperDone;
+        public int Count{get{int sum=0;for(int i=Upstairs?5:0;i<(Upstairs?7:5);i++)sum+=(Mask>>i)&1;return sum;}}
+        public bool AtDrawer=>!Upstairs && Abs(X-1.42f)<.9f && !Keys;
+        public bool AtPhoto=>!Upstairs && Abs(X+1.35f)<1;
+        public bool AtStairs=>!Upstairs && X>=Stair-1.1f;
+        public int Door
+        {
+            get{for(int i=1;i<Centres.Length;i++)if(Upstairs==(i>=5) && Abs(X-(Centres[i]-.7f))<1.27f)return i;return -1;}
+        }
+        public bool AtItem=>X>=Centre+.21f && X<=Centre+2.32f;
+
+        public bool Visited(int i)=>(Mask&(1<<i))!=0;
+        public string Objective=>State is Beat.Blocked or Beat.Push or Beat.Give?"OPEN THE BEDROOM DOOR":
+            Upstairs?(UpperDone?"CHECK THE MASTER BEDROOM":"SEARCH UPSTAIRS"):GroundDone?"SEARCH UPSTAIRS":
+            Learned && !Keys?"FIND THE HOUSE KEYS":"FIND YOUR FAMILY";
+        public string Action=>State switch
+        {
+            Beat.Outside=>"ENTER",
+            Beat.Drawer=>Age>1.06f?"TAKE KEYS":null,
+            Beat.Hall when AtStairs=>GroundDone?"UP":"CHECK",
+            Beat.Hall when AtDrawer=>"INSPECT",
+            Beat.Hall when AtPhoto=>"PHOTO",
+            Beat.Hall when Upstairs && X>NoteX-1.32f && UpperDone=>"READ LETTER",
+            Beat.Hall when Door>=1=>(Unlocked&(1<<Door))!=0?"ENTER":"OPEN",
+            Beat.Room when AtItem=>Visits[(int)Room],
+            Beat.Room when X<Centre+.21f=>"LEAVE",
+            Beat.Letter when Age>.5f=>Page<LastPage?"NEXT":CanContinue?"CONTINUE":null,
+            Beat.Push when Ready=>"OPEN",
+            _=>null
+        };
+        string remark,second;
+        float until;
+        public string Line=>State switch
+        {
+            Beat.Arrival=>Age<2.6f?"Finally... I'm home.":Age<5.32f?"Why is the door open?":"Something's wrong.",
+            Beat.Enter=>Age<2.58f?"I'm home!":"Can anyone hear me?",
+            Beat.Search when Room==Site.Children && Age<2.55f=>null,
+            Beat.Search=>Replies[(int)Room],
+            Beat.Knock=>Age<2.46f?"[Movement behind the bedroom door]":Age<4.8f?"Are you in there?":"It's me!",
+            Beat.Blocked=>Age<1.55f?"[The key turns. Something blocks the door.]":Age<4.82f?"Why have you locked yourselves in?":"Open the door... Please!",
+            Beat.Push when Attempts==0=>"[The door won't move]",
+            Beat.Give=>"[Furniture scraping across the floor]",
+            Beat.Reunion=>Age<2.65f?"Thank God...":"I found you!",
+            Beat.Reveal=>Age<2.36f?"No...":"No, no, no...",
+            Beat.Embrace when Age>3.5f && Age<6.2f=>"[Ayaan gasps as they bite him.]",
+            Beat.Grief when Age>=11 && Age<23=>Age<15?"I came home...":Age<19?"I promised I'd be here.":"I'm sorry.",
+            Beat.Memory=>Age>=5.7f && Age<7.6f?"Yeah, I'll talk to him right now.":null,
+            Beat.Stand=>Age<3.14f?"It's me.":"I love you.",
+            _=>Time<until?remark:null
+        };
+        public FinaleRun(int save)
+        {
+            Save=save;
+            if(save==Campaign.House)X=-1.24f;
+            if(save==Campaign.Finished){Begin(Beat.Complete);return;}
+            if(save==Campaign.Upper)
+            {
+                Upstairs=Keys=Learned=true;Mask=Unlocked=31;X=Landing;Y=Height;Begin(Beat.Hall);
+            }
+        }
+        void Say(string a,string b=null){remark=a;second=b;until=Time+2.9f;}
+        void Begin(Beat state){State=state;Age=0;Speed=0;remark=second=null;until=0;start=X;}
+        float start;
+        static float S(float t)=>SmoothStep(0,1,t);
+        void Move(float dt,HouseInput k,float min,float max)
+        {
+            int direction=(k.right?1:0)-(k.left?1:0);
+            if(direction!=0)Facing=direction;
+            float pace=State==Beat.Room?1.48f:Upstairs && X>44?1.69f:2.35f;
+            if(State==Beat.Hall)
+            {
+                float distance=Upstairs?Abs(X-NoteX):Min(Abs(X+1.35f),Abs(X-1.42f));
+                if(Door>0)distance=Min(distance,Abs(X-Centres[Door]+1));
+                pace=Lerp(1.36f,pace,S(distance/1.26f));
+            }
+            Speed=MoveTowards(Speed,direction*pace,dt*13);
+            float before=X;
+            X=Clamp(X+Speed*dt,min,max);
+            if(before==X)Speed=0;
+            Stride=Repeat(Stride+Abs(X-before)/1.48f,1);
+        }
+        void Travel(float target,float phase,float dt)
+        {
+            float old=X;X=Lerp(start,target,S(phase));
+            Speed=(X-old)/dt;Stride+=Abs(old-X)/1.48f;
+        }
+        void InspectDoor(int id)
+        {
+            Room=(Site)id;
+            if(!Keys)
+            {
+                Learned=true;Facing=X>Centre-1.02f?-1:1;
+                Begin(Beat.TryLatch);return;
+            }
+            if(id==7 && !UpperDone){Say("I should check the other rooms first.");return;}
+            Facing=X>(id==7?NoteX-.58f:Centre-1.02f)?-1:1;
+            Begin(id==7?Beat.Pickup:Beat.Unlock);
+        }
+        void Hall(float dt,HouseInput k)
+        {
+            Move(dt,k,Upstairs?Landing:-17.6f,Upstairs?NoteX-.54f:Stair);
+            if(AtStairs && (k.up || k.act))
+            {
+                if(GroundDone){Facing=1;Begin(Beat.Climb);}
+                else Say("I need to check every room down here.");
+                return;
+            }
+            if(!k.act)return;
+            if(AtDrawer){Facing=X>1.42f?-1:1;Begin(Beat.Drawer);return;}
+            if(AtPhoto){Facing=X>-1.35f?-1:1;Room=Site.Living;Mask|=1;Begin(Beat.Search);return;}
+            if(Upstairs && X>NoteX-1.32f && UpperDone)InspectDoor(7);
+            else if(Door>=1)InspectDoor(Door);
+        }
+        // Inputs are edges. Each performance must finish before accepting another.
+        public void Tick(float dt,HouseInput k)
+        {
+            if(Scored){ScoreAt(SongTime+dt,k.act);return;}
+            Age+=dt;Time+=dt;
+            if(Time>=until && second!=null)Say(second);
+            switch(State)
+            {
+                case Beat.Arrival:if(Age>=8)Begin(Beat.Outside);break;
+                case Beat.Outside:if(k.act)Begin(Beat.Enter);break;
+                case Beat.Enter:
+                    Travel(0,Age/2.08f,dt);
+
+                    if(Age>=5.53f)Begin(Beat.Hall);break;
+                case Beat.Hall:Hall(dt,k);break;
+                case Beat.Drawer:
+                    if(k.back)Begin(Beat.Hall);
+                    else if(k.act && Action!=null){Keys=true;Begin(Beat.KeyTaken);Say("[House keys collected]");}break;
+                case Beat.KeyTaken:if(Age>1.36f)Begin(Beat.Hall);break;
+                case Beat.TryLatch:
+                    if(Age>.55f)Facing=1;
+                    Travel(Centre-1.02f,Age/.72f,dt);
+                    if(Age>1.49f)
+                    {
+                        Begin(Beat.Hall);
+                        Say("Locked...","There should be a spare set of keys somewhere.");
+                    }
+                    break;
+                case Beat.Unlock:
+                    if(Age>.55f)Facing=1;
+                    if(Age<1.16f)Travel(Centre-1.02f,Age/.62f,dt);
+                    if(Age>=1.16f)
+                    {
+                        start=Centre-1.02f;
+                        Travel(Centre+.06f,(Age-1.16f)/1.08f,dt);
+                    }
+
+                    if(Age>=2.28f){Unlocked|=1<<(int)Room;Begin(Beat.Room);}break;
+                case Beat.Room:
+                    Move(dt,k,Centre-.83f,Centre+(Room is Site.Drawing or Site.Study?1.48f:2.1f));
+                    if(k.act && AtItem)
+                    {Facing=X>Centre+(Room==Site.Children?.77f:1.29f)?-1:1;Mask|=1<<(int)Room;Begin(Beat.Search);}
+                    else if(k.back || k.act && X<Centre+.21f)
+                    {
+                        returnX=X;returnWalk=Max(.48f,Abs(X-Centre)/1.24f);
+                        Begin(Beat.Return);
+                    }
+                    break;
+                case Beat.Search:
+                    if(Age>(Room==Site.Children?5.46f:2.86f))
+                    {
+                        Begin(Room==Site.Living?Beat.Hall:Beat.Room);
+                        if(Room==Site.Living && GroundDone)Say("They're not down here.","Maybe they're upstairs.");
+                    }break;
+                case Beat.Return:
+                    Facing=Age<returnWalk && returnX<Centre?1:-1;
+                    if(Age<returnWalk)Travel(Centre,Age/returnWalk,dt);
+                    else {start=Centre;Travel(Centre-1.02f,(Age-returnWalk)/1.1f,dt);}
+                    if(Age>returnWalk+1.51f)
+                    {
+                        Begin(Beat.Hall);
+                        if(!Upstairs && GroundDone)Say("They're not down here.","Maybe they're upstairs.");
+                    }break;
+                case Beat.Climb:
+                    if(Age<.84f)Travel(Stair,Age/.84f,dt);
+                    else
+                    {
+                        float u=Clamp01((Age-.84f)/6.6f);
+                        X=Lerp(Stair,Landing,u);Y=Height*u;
+                        Speed=u<1?(Landing-Stair)/6.6f:0;
+                        Stride=StairIndex*.5f;
+                    }
+                    if(Age>=7.45f){Upstairs=true;Save=Campaign.Upper;Begin(Beat.Hall);}break;
+                case Beat.Pickup:
+                    Travel(NoteX-.58f,Age/1.06f,dt);
+                    if(Age>.95f)Facing=1;
+                    if(Age>4.08f)Begin(Beat.Letter);break;
+                case Beat.Letter:
+                    if(Age<=.5f)break;
+                    if(k.page!=0 || k.back)Page=Clamp(Page+(k.back?-1:k.page),0,LastPage);
+                    else if(k.act && Page<LastPage)Page++;
+                    else if(k.act && CanContinue){Read=true;Begin(Beat.Grief);}
+                    break;
+                case Beat.Credits:if(Age>=11.4f)Begin(Beat.Complete);break;
+            }
+        }
+    }
+}

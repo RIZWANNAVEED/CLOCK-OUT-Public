@@ -1,0 +1,936 @@
+fileFormatVersion: 2
+guid: b809e3e11a46d7c4286a50b8224a12e1
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 6815240992796302018
+    second: MotorPool_0
+  - first:
+      213: -39153031264766212
+    second: MotorPool_1
+  - first:
+      213: 8953977315291171956
+    second: MotorPool_2
+  - first:
+      213: 4497275477815491888
+    second: MotorPool_3
+  - first:
+      213: -4632073766478783520
+    second: MotorPool_4
+  - first:
+      213: 6148138965974257471
+    second: MotorPool_5
+  - first:
+      213: -5482135338332536562
+    second: MotorPool_6
+  - first:
+      213: -8944921028926361835
+    second: MotorPool_7
+  - first:
+      213: 8462861465179024820
+    second: MotorPool_8
+  - first:
+      213: 6812424741431171156
+    second: MotorPool_9
+  - first:
+      213: -7881058822999166764
+    second: MotorPool_10
+  - first:
+      213: 9088172859654026887
+    second: MotorPool_11
+  - first:
+      213: -1348279458671436638
+    second: MotorPool_12
+  - first:
+      213: 5367872388482651935
+    second: MotorPool_13
+  - first:
+      213: -9192132690857936875
+    second: MotorPool_14
+  - first:
+      213: -8488135971986492265
+    second: MotorPool_15
+  - first:
+      213: -6180581701477299600
+    second: MotorPool_16
+  - first:
+      213: -8532536549979726575
+    second: MotorPool_17
+  - first:
+      213: -2813507815144004046
+    second: MotorPool_18
+  - first:
+      213: -6500466329012613511
+    second: MotorPool_19
+  - first:
+      213: 6879925959728671002
+    second: MotorPool_20
+  - first:
+      213: 3141661423272525501
+    second: MotorPool_21
+  - first:
+      213: -5656904817466367593
+    second: MotorPool_22
+  - first:
+      213: 1384377532512828357
+    second: MotorPool_23
+  - first:
+      213: -914779775291300358
+    second: MotorPool_24
+  - first:
+      213: -6037633478553226984
+    second: MotorPool_25
+  - first:
+      213: 4132835775152334267
+    second: MotorPool_26
+  - first:
+      213: -3534864639591994252
+    second: MotorPool_27
+  - first:
+      213: -2848534409310536885
+    second: MotorPool_28
+  - first:
+      213: 6350265023843457384
+    second: MotorPool_29
+  - first:
+      213: -3925303361338428774
+    second: MotorPool_30
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: MotorPool_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 372
+        width: 1774
+        height: 515
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2cadd420399949e50800000000000000
+      internalID: 6815240992796302018
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MotorPool_1
+      rect:
+        serializedVersion: 2
+        x: 788
+        y: 875
+        width: 58
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf675978686e47ff0800000000000000
+      internalID: -39153031264766212
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MotorPool_2
+      rect:
+        serializedVersion: 2
+        x: 1768
+        y: 874
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 47c06d49deae24c70800000000000000
+      internalID: 8953977315291171956
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MotorPool_3
+      rect:
+        serializedVersion: 2
+        x: 798
+        y: 856
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03d74403838896e30800000000000000
+      internalID: 4497275477815491888
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MotorPool_4
+      rect:
+        serializedVersion: 2
+        x: 387
+        y: 464
+        width: 68
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0eb50af737197bfb0800000000000000
+      internalID: -4632073766478783520
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MotorPool_5
+      rect:
+        serializedVersion: 2
+        x: 443
+        y: 467
+        width: 24
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3f02a8b0d3925550800000000000000
+      internalID: 6148138965974257471
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MotorPool_6
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 448
+        width: 16
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e01c21494fa8be3b0800000000000000
+      internalID: -5482135338332536562
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MotorPool_7
+      rect:
+        serializedVersion: 2
+        x: 788
+        y: 457
+        width: 21
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 51f2ce667b14dd380800000000000000
+      internalID: -8944921028926361835
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MotorPool_8
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 441
+        width: 7
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4bd66571aaf127570800000000000000
+      internalID: 8462861465179024820
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MotorPool_9
+      rect:
+        serializedVersion: 2
+        x: 56
+        y: 436
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 458561465389a8e50800000000000000
+      internalID: 6812424741431171156
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MotorPool_10
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 442
+        width: 19
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d03d2191cad0a290800000000000000
+      internalID: -7881058822999166764
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MotorPool_11
+      rect:
+        serializedVersion: 2
+        x: 645
+        y: 432
+        width: 31
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 786360d801daf1e70800000000000000
+      internalID: 9088172859654026887
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MotorPool_12
+      rect:
+        serializedVersion: 2
+        x: 675
+        y: 422
+        width: 19
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2acdeefc9f2f94de0800000000000000
+      internalID: -1348279458671436638
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MotorPool_13
+      rect:
+        serializedVersion: 2
+        x: 691
+        y: 426
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f17d2234f738e7a40800000000000000
+      internalID: 5367872388482651935
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MotorPool_14
+      rect:
+        serializedVersion: 2
+        x: 716
+        y: 430
+        width: 9
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5183829050cfe6080800000000000000
+      internalID: -9192132690857936875
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MotorPool_15
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 424
+        width: 23
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 794b7883e45143a80800000000000000
+      internalID: -8488135971986492265
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MotorPool_16
+      rect:
+        serializedVersion: 2
+        x: 782
+        y: 416
+        width: 23
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07a8a2a40b92a3aa0800000000000000
+      internalID: -6180581701477299600
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MotorPool_17
+      rect:
+        serializedVersion: 2
+        x: 895
+        y: 0
+        width: 879
+        height: 444
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11ddb611737569980800000000000000
+      internalID: -8532536549979726575
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MotorPool_18
+      rect:
+        serializedVersion: 2
+        x: 70
+        y: 434
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2366e897c8964f8d0800000000000000
+      internalID: -2813507815144004046
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MotorPool_19
+      rect:
+        serializedVersion: 2
+        x: 329
+        y: 392
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 97ec0d09054b9c5a0800000000000000
+      internalID: -6500466329012613511
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MotorPool_20
+      rect:
+        serializedVersion: 2
+        x: 337
+        y: 394
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a19ad9e75386a7f50800000000000000
+      internalID: 6879925959728671002
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MotorPool_21
+      rect:
+        serializedVersion: 2
+        x: 395
+        y: 403
+        width: 7
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dbef4b25b6c699b20800000000000000
+      internalID: 3141661423272525501
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MotorPool_22
+      rect:
+        serializedVersion: 2
+        x: 401
+        y: 402
+        width: 9
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 791a8b24a03ae71b0800000000000000
+      internalID: -5656904817466367593
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MotorPool_23
+      rect:
+        serializedVersion: 2
+        x: 99
+        y: 372
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5cb7574f70c463310800000000000000
+      internalID: 1384377532512828357
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MotorPool_24
+      rect:
+        serializedVersion: 2
+        x: 135
+        y: 378
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af5ec0e14ac0e43f0800000000000000
+      internalID: -914779775291300358
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MotorPool_25
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 17
+        width: 888
+        height: 357
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 81134da0754063ca0800000000000000
+      internalID: -6037633478553226984
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MotorPool_26
+      rect:
+        serializedVersion: 2
+        x: 493
+        y: 366
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb52bf4ad38ca5930800000000000000
+      internalID: 4132835775152334267
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MotorPool_27
+      rect:
+        serializedVersion: 2
+        x: 449
+        y: 17
+        width: 24
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 47ca70cb653a1fec0800000000000000
+      internalID: -3534864639591994252
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MotorPool_28
+      rect:
+        serializedVersion: 2
+        x: 482
+        y: 15
+        width: 19
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4b71920c09f778d0800000000000000
+      internalID: -2848534409310536885
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MotorPool_29
+      rect:
+        serializedVersion: 2
+        x: 1209
+        y: 0
+        width: 117
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 869d6cfd46ca02850800000000000000
+      internalID: 6350265023843457384
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MotorPool_30
+      rect:
+        serializedVersion: 2
+        x: 1312
+        y: 7
+        width: 30
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a92b6c7d3658689c0800000000000000
+      internalID: -3925303361338428774
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      MotorPool_0: 6815240992796302018
+      MotorPool_1: -39153031264766212
+      MotorPool_10: -7881058822999166764
+      MotorPool_11: 9088172859654026887
+      MotorPool_12: -1348279458671436638
+      MotorPool_13: 5367872388482651935
+      MotorPool_14: -9192132690857936875
+      MotorPool_15: -8488135971986492265
+      MotorPool_16: -6180581701477299600
+      MotorPool_17: -8532536549979726575
+      MotorPool_18: -2813507815144004046
+      MotorPool_19: -6500466329012613511
+      MotorPool_2: 8953977315291171956
+      MotorPool_20: 6879925959728671002
+      MotorPool_21: 3141661423272525501
+      MotorPool_22: -5656904817466367593
+      MotorPool_23: 1384377532512828357
+      MotorPool_24: -914779775291300358
+      MotorPool_25: -6037633478553226984
+      MotorPool_26: 4132835775152334267
+      MotorPool_27: -3534864639591994252
+      MotorPool_28: -2848534409310536885
+      MotorPool_29: 6350265023843457384
+      MotorPool_3: 4497275477815491888
+      MotorPool_30: -3925303361338428774
+      MotorPool_4: -4632073766478783520
+      MotorPool_5: 6148138965974257471
+      MotorPool_6: -5482135338332536562
+      MotorPool_7: -8944921028926361835
+      MotorPool_8: 8462861465179024820
+      MotorPool_9: 6812424741431171156
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

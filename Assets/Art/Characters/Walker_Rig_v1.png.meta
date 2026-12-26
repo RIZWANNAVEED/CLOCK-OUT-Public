@@ -1,0 +1,451 @@
+fileFormatVersion: 2
+guid: 6d57010246c54f3428b216dea3ac7c1b
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -5431373139932794164
+    second: Walker_Rig_v1_0
+  - first:
+      213: -8346584332044232435
+    second: Walker_Rig_v1_1
+  - first:
+      213: -271342322191512934
+    second: Walker_Rig_v1_2
+  - first:
+      213: 3925642985657422851
+    second: Walker_Rig_v1_3
+  - first:
+      213: -138532691400652586
+    second: Walker_Rig_v1_4
+  - first:
+      213: -5348485601001142975
+    second: Walker_Rig_v1_5
+  - first:
+      213: -161489444741528862
+    second: Walker_Rig_v1_6
+  - first:
+      213: -4312054637021741982
+    second: Walker_Rig_v1_7
+  - first:
+      213: -6785820531338896711
+    second: Walker_Rig_v1_8
+  - first:
+      213: -1501544084755386484
+    second: Walker_Rig_v1_9
+  - first:
+      213: -2203545303084707272
+    second: Walker_Rig_v1_10
+  - first:
+      213: 2493910827665600413
+    second: Walker_Rig_v1_11
+  - first:
+      213: -2949698964697492775
+    second: Walker_Rig_v1_12
+  - first:
+      213: -4894067362249545451
+    second: Walker_Rig_v1_13
+  - first:
+      213: 8314025579459243708
+    second: Walker_Rig_v1_14
+  - first:
+      213: -4204713400544943905
+    second: Walker_Rig_v1_15
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 1
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 2
+    aniso: 1
+    mipBias: -0.65
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 1000
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Walker_Profile
+      rect:
+        serializedVersion: 2
+        x: 47
+        y: 463
+        width: 359
+        height: 406
+      alignment: 9
+      pivot: {x: 0.3119777, y: 0.17980295}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 48bd780a9a4906343b4e2f29f0d77713
+      internalID: -1149481779
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walker_Turn
+      rect:
+        serializedVersion: 2
+        x: 454
+        y: 469
+        width: 310
+        height: 405
+      alignment: 9
+      pivot: {x: 0.31612903, y: 0.1654321}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2500493905ebc0e4aac6d33611fb299d
+      internalID: -1599691095
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walker_Chest
+      rect:
+        serializedVersion: 2
+        x: 820
+        y: 444
+        width: 235
+        height: 440
+      alignment: 9
+      pivot: {x: 0.5276596, y: 0.19545455}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fb22458f172e20b48add2ef9fca4d6cd
+      internalID: 1496398981
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walker_Sleeve
+      rect:
+        serializedVersion: 2
+        x: 1168
+        y: 459
+        width: 185
+        height: 418
+      alignment: 9
+      pivot: {x: 0.4972973, y: 0.76076555}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a4cea71eed514324dbf3967e2ada9d09
+      internalID: -14468929
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walker_NearArm
+      rect:
+        serializedVersion: 2
+        x: 1481
+        y: 437
+        width: 203
+        height: 441
+      alignment: 9
+      pivot: {x: 0.3497537, y: 0.89342403}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0939295fea723e647bcf8bdd9048b9d3
+      internalID: 1621322644
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walker_Thigh
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 6
+        width: 224
+        height: 433
+      alignment: 9
+      pivot: {x: 0.51785713, y: 0.7713626}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline:
+      - - {x: -112, y: 126.5}
+        - {x: -108.18369, y: 145.6526}
+        - {x: -96.99484, y: 163.5}
+        - {x: -79.19596, y: 178.8259}
+        - {x: -55.999996, y: 190.58588}
+        - {x: -28.987736, y: 197.97852}
+        - {x: 0.0000048956754, y: 200.5}
+        - {x: 28.987747, y: 197.97852}
+        - {x: 56.000008, y: 190.58588}
+        - {x: 79.19596, y: 178.8259}
+        - {x: 96.99484, y: 163.5}
+        - {x: 108.1837, y: 145.6526}
+        - {x: 112, y: 126.49999}
+        - {x: 83, y: -146.5}
+        - {x: 80.96916, y: -161.85394}
+        - {x: 74.97848, y: -176.43797}
+        - {x: 65.32835, y: -189.5208}
+        - {x: 52.502674, y: -200.44638}
+        - {x: 37.144585, y: -208.66685}
+        - {x: 20.024189, y: -213.77002}
+        - {x: 1.9999964, y: -215.5}
+        - {x: -16.024197, y: -213.77002}
+        - {x: -33.144592, y: -208.66685}
+        - {x: -48.502674, y: -200.44638}
+        - {x: -61.32835, y: -189.5208}
+        - {x: -70.978485, y: -176.43797}
+        - {x: -76.96916, y: -161.85394}
+        - {x: -79, y: -146.5}
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6de6b82e1f0583d429c5166685103ed8
+      internalID: 951448933
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walker_Calf
+      rect:
+        serializedVersion: 2
+        x: 414
+        y: 6
+        width: 190
+        height: 430
+      alignment: 9
+      pivot: {x: 0.57894737, y: 0.855814}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline:
+      - - {x: -95, y: 141}
+        - {x: -91.762955, y: 159.63496}
+        - {x: -82.272415, y: 177}
+        - {x: -67.17514, y: 191.91168}
+        - {x: -47.499996, y: 203.35384}
+        - {x: -24.587812, y: 210.54666}
+        - {x: 0.000004152582, y: 213}
+        - {x: 24.58782, y: 210.54666}
+        - {x: 47.500004, y: 203.35382}
+        - {x: 67.17514, y: 191.91168}
+        - {x: 82.272415, y: 177}
+        - {x: 91.762955, y: 159.63496}
+        - {x: 95, y: 141}
+        - {x: 95, y: -215}
+        - {x: -95, y: -215}
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b0ca05056f9cf9b428cc72d46f8b6f8e
+      internalID: 1628933133
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walker_Shoe
+      rect:
+        serializedVersion: 2
+        x: 675
+        y: 54
+        width: 384
+        height: 224
+      alignment: 9
+      pivot: {x: 0.26302084, y: 0.52678573}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 67ada4af702f3ea48b453b9c3a9ff651
+      internalID: -1041470758
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walker_FarArm
+      rect:
+        serializedVersion: 2
+        x: 1135
+        y: 3
+        width: 213
+        height: 435
+      alignment: 9
+      pivot: {x: 0.28638497, y: 0.89885056}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 296f278bd69394146be6d9fba9955c8e
+      internalID: 73158547
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walker_Action
+      rect:
+        serializedVersion: 2
+        x: 1474
+        y: 7
+        width: 178
+        height: 430
+      alignment: 9
+      pivot: {x: 0.37078652, y: 0.90697676}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a00fd1ac0ac943a41a5eca41f1343f19
+      internalID: 1887759552
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 6fe34a71762ee7a47b5e3e0e8b0b5ab5
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Walker_Action: 1887759552
+      Walker_Calf: 1628933133
+      Walker_Chest: 1496398981
+      Walker_FarArm: 73158547
+      Walker_NearArm: 1621322644
+      Walker_Profile: -1149481779
+      Walker_Shoe: -1041470758
+      Walker_Sleeve: -14468929
+      Walker_Thigh: 951448933
+      Walker_Turn: -1599691095
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

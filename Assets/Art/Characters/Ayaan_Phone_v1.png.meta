@@ -1,0 +1,397 @@
+fileFormatVersion: 2
+guid: e7e96f365bb50494cb04d60c320af0b6
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -6368175985083063651
+    second: Ayaan_Phone_v1_0
+  - first:
+      213: -2818678890555894403
+    second: Ayaan_Phone_v1_1
+  - first:
+      213: 894838686388460294
+    second: Ayaan_Phone_v1_2
+  - first:
+      213: -6359652831591324834
+    second: Ayaan_Phone_v1_3
+  - first:
+      213: -6787166781108172985
+    second: Ayaan_Phone_v1_4
+  - first:
+      213: 8326134023305585710
+    second: Ayaan_Phone_v1_5
+  - first:
+      213: -6296417777636581592
+    second: Ayaan_Phone_v1_6
+  - first:
+      213: -2704309137772422206
+    second: Ayaan_Phone_v1_7
+  - first:
+      213: 2933055194666661169
+    second: Ayaan_Phone_v1_8
+  - first:
+      213: 8355744339406263359
+    second: Ayaan_Phone_v1_9
+  - first:
+      213: -6229234675402583609
+    second: Ayaan_Phone_v1_10
+  - first:
+      213: -2660674798454424430
+    second: Ayaan_Phone_v1_11
+  - first:
+      213: 6180069044860715008
+    second: Ayaan_Phone_v1_12
+  - first:
+      213: 6647763783118332406
+    second: Ayaan_Phone_v1_13
+  - first:
+      213: -6207373676648281582
+    second: Ayaan_Phone_v1_14
+  - first:
+      213: -4215344491890924206
+    second: Ayaan_Phone_v1_15
+  - first:
+      213: -3920613350447692001
+    second: Ayaan_Phone_v1_16
+  - first:
+      213: 1794639710876808444
+    second: Ayaan_Phone_v1_17
+  - first:
+      213: 6677278945315810779
+    second: Ayaan_Phone_v1_18
+  - first:
+      213: -660490553812144779
+    second: Ayaan_Phone_v1_19
+  - first:
+      213: -468087097040677309
+    second: Ayaan_Phone_v1_20
+  - first:
+      213: 940449098336500122
+    second: Ayaan_Phone_v1_21
+  - first:
+      213: -4646966664539223481
+    second: Ayaan_Phone_v1_22
+  - first:
+      213: 7938436785337813047
+    second: Ayaan_Phone_v1_23
+  - first:
+      213: 7950518811509053817
+    second: Ayaan_Phone_v1_24
+  - first:
+      213: 4908238989358082767
+    second: Ayaan_Phone_v1_25
+  - first:
+      213: -7756890427337615366
+    second: Ayaan_Phone_v1_26
+  - first:
+      213: 6574630988126067481
+    second: Ayaan_Phone_v1_27
+  - first:
+      213: 7558622075263042943
+    second: Ayaan_Phone_v1_28
+  - first:
+      213: -6113389929102017642
+    second: Ayaan_Phone_v1_29
+  - first:
+      213: 4552988873542585034
+    second: Ayaan_Phone_v1_30
+  - first:
+      213: 6206304262954096687
+    second: Ayaan_Phone_v1_31
+  - first:
+      213: 5353724813559837315
+    second: Ayaan_Phone_v1_32
+  - first:
+      213: 5002041510594399599
+    second: Ayaan_Phone_v1_33
+  - first:
+      213: -5254174274635704358
+    second: Ayaan_Phone_v1_34
+  - first:
+      213: -1041703752316803524
+    second: Ayaan_Phone_v1_35
+  - first:
+      213: -2660496524370427415
+    second: Ayaan_Phone_v1_36
+  - first:
+      213: 4514683770905299669
+    second: Ayaan_Phone_v1_37
+  - first:
+      213: 7681941323429474317
+    second: Ayaan_Phone_v1_38
+  - first:
+      213: 7312503833630445423
+    second: Ayaan_Phone_v1_39
+  - first:
+      213: -5682062559077000240
+    second: Ayaan_Phone_v1_40
+  - first:
+      213: 4522194539401229368
+    second: Ayaan_Phone_v1_41
+  - first:
+      213: 2628677635086396290
+    second: Ayaan_Phone_v1_42
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 200
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Ayaan_Phone_0
+      rect:
+        serializedVersion: 2
+        x: 15
+        y: 115
+        width: 343
+        height: 463
+      alignment: 9
+      pivot: {x: 0.24781342, y: 0.012958963}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a16d758812ccc274782e74463d9af40c
+      internalID: -1120286397
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ayaan_Phone_1
+      rect:
+        serializedVersion: 2
+        x: 376
+        y: 115
+        width: 341
+        height: 465
+      alignment: 9
+      pivot: {x: 0.2521994, y: 0.012903226}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f06e776543090954e827becbd60879fa
+      internalID: 99010220
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ayaan_Phone_2
+      rect:
+        serializedVersion: 2
+        x: 736
+        y: 115
+        width: 348
+        height: 465
+      alignment: 9
+      pivot: {x: 0.25574714, y: 0.012903226}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 66b61dd849b77c0409ec88a781ce9e43
+      internalID: 1216774754
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ayaan_Phone_3
+      rect:
+        serializedVersion: 2
+        x: 1096
+        y: 115
+        width: 343
+        height: 467
+      alignment: 9
+      pivot: {x: 0.26239067, y: 0.012847966}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 19959faae70cbf540ba225ff9d444841
+      internalID: 7407442
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ayaan_Phone_4
+      rect:
+        serializedVersion: 2
+        x: 1456
+        y: 115
+        width: 323
+        height: 466
+      alignment: 9
+      pivot: {x: 0.28482974, y: 0.012875536}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fb3b63ecdc672d04592375baee52fb28
+      internalID: -1088656455
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ayaan_Phone_5
+      rect:
+        serializedVersion: 2
+        x: 1815
+        y: 115
+        width: 323
+        height: 466
+      alignment: 9
+      pivot: {x: 0.3003096, y: 0.012875536}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c6a6db397cb2aaa459ba3a8b41f6d1d3
+      internalID: 1302150006
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5ef39e5911d07344bbb57c9a3798f289
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Ayaan_Phone_0: -1120286397
+      Ayaan_Phone_1: 99010220
+      Ayaan_Phone_2: 1216774754
+      Ayaan_Phone_3: 7407442
+      Ayaan_Phone_4: -1088656455
+      Ayaan_Phone_5: 1302150006
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

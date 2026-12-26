@@ -1,0 +1,480 @@
+fileFormatVersion: 2
+guid: 15b6f572f25663b4ba8a7f379022b4bf
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 7660174756661456998
+    second: NightShift_v1_0
+  - first:
+      213: 4346373620224482493
+    second: NightShift_v1_1
+  - first:
+      213: 9171506355509054302
+    second: NightShift_v1_2
+  - first:
+      213: -648253270545016852
+    second: NightShift_v1_3
+  - first:
+      213: 8714327109337596464
+    second: NightShift_v1_4
+  - first:
+      213: 5468968396018098090
+    second: NightShift_v1_5
+  - first:
+      213: -4511262770944571445
+    second: NightShift_v1_6
+  - first:
+      213: -2118751332718701644
+    second: NightShift_v1_7
+  - first:
+      213: 737506033163052910
+    second: NightShift_v1_8
+  - first:
+      213: 4861633385649932796
+    second: NightShift_v1_9
+  - first:
+      213: 5083466789581660921
+    second: NightShift_v1_10
+  - first:
+      213: 5986375477693087786
+    second: NightShift_v1_11
+  - first:
+      213: 6950230597883057496
+    second: NightShift_v1_12
+  - first:
+      213: 7580105531282960703
+    second: NightShift_v1_13
+  - first:
+      213: -7597821614602596221
+    second: NightShift_v1_14
+  - first:
+      213: -6830622812573473886
+    second: NightShift_v1_15
+  - first:
+      213: 4513468155189160078
+    second: NightShift_v1_16
+  - first:
+      213: -6318199299097390578
+    second: NightShift_v1_17
+  - first:
+      213: 5571888725533627185
+    second: NightShift_v1_18
+  - first:
+      213: -8080333126925027382
+    second: NightShift_v1_19
+  - first:
+      213: -8360792556060572033
+    second: NightShift_v1_20
+  - first:
+      213: -3320557087862592049
+    second: NightShift_v1_21
+  - first:
+      213: 775525506983682303
+    second: NightShift_v1_22
+  - first:
+      213: 6354839751409102233
+    second: NightShift_v1_23
+  - first:
+      213: -9216085473553835596
+    second: NightShift_v1_24
+  - first:
+      213: 5981142887334627993
+    second: NightShift_v1_25
+  - first:
+      213: -7354757947534078709
+    second: NightShift_v1_26
+  - first:
+      213: -4195401576509294397
+    second: NightShift_v1_27
+  - first:
+      213: 1688195243493229923
+    second: NightShift_v1_28
+  - first:
+      213: 5368621888769133948
+    second: NightShift_v1_29
+  - first:
+      213: 8598992244423413135
+    second: NightShift_v1_30
+  - first:
+      213: 295423147209967838
+    second: NightShift_v1_31
+  - first:
+      213: 6130996370468001636
+    second: NightShift_v1_32
+  - first:
+      213: -3681352405229047210
+    second: NightShift_v1_33
+  - first:
+      213: 2390580136715867119
+    second: NightShift_v1_34
+  - first:
+      213: -3307531004955750419
+    second: NightShift_v1_35
+  - first:
+      213: -4730801055092546334
+    second: NightShift_v1_36
+  - first:
+      213: -5968914011635283623
+    second: NightShift_v1_37
+  - first:
+      213: -3079278245340178699
+    second: NightShift_v1_38
+  - first:
+      213: -6215843818680476272
+    second: NightShift_v1_39
+  - first:
+      213: 3056892099253156469
+    second: NightShift_v1_40
+  - first:
+      213: 1652100462037867910
+    second: NightShift_v1_41
+  - first:
+      213: -2139459336755390028
+    second: NightShift_v1_42
+  - first:
+      213: 5160735577295958683
+    second: NightShift_v1_43
+  - first:
+      213: 4016065635303443616
+    second: NightShift_v1_44
+  - first:
+      213: 1693092880210520048
+    second: NightShift_v1_45
+  - first:
+      213: 8651781164135763157
+    second: NightShift_v1_46
+  - first:
+      213: 2744477214964399065
+    second: NightShift_v1_47
+  - first:
+      213: -4256997941740257869
+    second: NightShift_v1_48
+  - first:
+      213: 1290543994728578605
+    second: NightShift_v1_49
+  - first:
+      213: 6438817189072957566
+    second: NightShift_v1_50
+  - first:
+      213: 3640353836355593750
+    second: NightShift_v1_51
+  - first:
+      213: -3170159765738313275
+    second: NightShift_v1_52
+  - first:
+      213: 6842494991680889043
+    second: NightShift_v1_53
+  - first:
+      213: -2103842416629517730
+    second: NightShift_v1_54
+  - first:
+      213: -4035345681001251821
+    second: NightShift_v1_55
+  - first:
+      213: 7164095220408281436
+    second: NightShift_v1_56
+  - first:
+      213: 1066379986643815452
+    second: NightShift_v1_57
+  - first:
+      213: 5935631478888163763
+    second: NightShift_v1_58
+  - first:
+      213: -6958918106397231262
+    second: NightShift_v1_59
+  - first:
+      213: 5751298426191339437
+    second: NightShift_v1_60
+  - first:
+      213: -6424729182479639791
+    second: NightShift_v1_61
+  - first:
+      213: -3803044996516612674
+    second: NightShift_v1_62
+  - first:
+      213: 6772531389348274465
+    second: NightShift_v1_63
+  - first:
+      213: -3072659741684766349
+    second: NightShift_v1_64
+  - first:
+      213: 5969252926375059544
+    second: NightShift_v1_65
+  - first:
+      213: 2299200457735623235
+    second: NightShift_v1_66
+  - first:
+      213: -3170213872570896029
+    second: NightShift_v1_67
+  - first:
+      213: 9122725944337817826
+    second: NightShift_v1_68
+  - first:
+      213: -3194863304062157736
+    second: NightShift_v1_69
+  - first:
+      213: -3822061382110564683
+    second: NightShift_v1_70
+  - first:
+      213: 7984646419987770017
+    second: NightShift_v1_71
+  - first:
+      213: 6714647840935759412
+    second: NightShift_v1_72
+  - first:
+      213: -5000993505275361569
+    second: NightShift_v1_73
+  - first:
+      213: -6930135725670653886
+    second: NightShift_v1_74
+  - first:
+      213: -3289489149242186023
+    second: NightShift_v1_75
+  - first:
+      213: 6583937527919964113
+    second: NightShift_v1_76
+  - first:
+      213: -6923935373938233779
+    second: NightShift_v1_77
+  - first:
+      213: 3390465834517821584
+    second: NightShift_v1_78
+  - first:
+      213: 4098400380771035412
+    second: NightShift_v1_79
+  - first:
+      213: 1211873401864062728
+    second: NightShift_v1_80
+  - first:
+      213: -1757838748269288665
+    second: NightShift_v1_81
+  - first:
+      213: -8414652776590228106
+    second: NightShift_v1_82
+  - first:
+      213: 1983983322648906234
+    second: NightShift_v1_83
+  - first:
+      213: -5244760649460738466
+    second: NightShift_v1_84
+  - first:
+      213: -7701373791928860012
+    second: NightShift_v1_85
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 1
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 2
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 48
+    textureCompression: 1
+    compressionQuality: 72
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Night shift
+      rect:
+        serializedVersion: 2
+        x: 10
+        y: 570
+        width: 751
+        height: 415
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9135e878ae4a2ff4fb388d7d747bd2cd
+      internalID: -1935961109
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Print station
+      rect:
+        serializedVersion: 2
+        x: 773
+        y: 570
+        width: 754
+        height: 392
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3ce2863aaafb933479666cf1b12339b3
+      internalID: -2071009411
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Standup table
+      rect:
+        serializedVersion: 2
+        x: 18
+        y: 25
+        width: 727
+        height: 481
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 203fd4276a401c544871c7f9eb508486
+      internalID: 1363965910
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Design pod
+      rect:
+        serializedVersion: 2
+        x: 764
+        y: 44
+        width: 772
+        height: 420
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 810ea1c97ce13004198c3bdb25aa67ff
+      internalID: 1366077992
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 0506015df22f9de4cafc248cdf3620de
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Design pod: 1366077992
+      Night shift: -1935961109
+      Print station: -2071009411
+      Standup table: 1363965910
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

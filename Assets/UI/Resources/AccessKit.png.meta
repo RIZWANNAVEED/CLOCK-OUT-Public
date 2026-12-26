@@ -1,0 +1,1664 @@
+fileFormatVersion: 2
+guid: 5198137d40835084988541fcf320f819
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 5663233062578828553
+    second: AccessKit_0
+  - first:
+      213: -5314837717213084756
+    second: AccessKit_1
+  - first:
+      213: 2208027330291014081
+    second: AccessKit_2
+  - first:
+      213: 5634711207116925988
+    second: AccessKit_3
+  - first:
+      213: 5263184450112114478
+    second: AccessKit_4
+  - first:
+      213: -4628043750041639903
+    second: AccessKit_5
+  - first:
+      213: 4874580640837732515
+    second: AccessKit_6
+  - first:
+      213: -3223245480978659230
+    second: AccessKit_7
+  - first:
+      213: 882340749523523321
+    second: AccessKit_8
+  - first:
+      213: 6681880701050100302
+    second: AccessKit_9
+  - first:
+      213: 3901826987285710314
+    second: AccessKit_10
+  - first:
+      213: -2143690657069673898
+    second: AccessKit_11
+  - first:
+      213: -5056504466467754596
+    second: AccessKit_12
+  - first:
+      213: 1339527129089067751
+    second: AccessKit_13
+  - first:
+      213: -534751287033646752
+    second: AccessKit_14
+  - first:
+      213: -3539976434491099993
+    second: AccessKit_15
+  - first:
+      213: -5092786710900357610
+    second: AccessKit_16
+  - first:
+      213: 7261834376302149876
+    second: AccessKit_17
+  - first:
+      213: -3824461380451134358
+    second: AccessKit_18
+  - first:
+      213: -6099014699864144167
+    second: AccessKit_19
+  - first:
+      213: -1870964531833211940
+    second: AccessKit_20
+  - first:
+      213: -7268278181825436278
+    second: AccessKit_21
+  - first:
+      213: 3744028253255278929
+    second: AccessKit_22
+  - first:
+      213: -1575817803674863289
+    second: AccessKit_23
+  - first:
+      213: -96266426339587981
+    second: AccessKit_24
+  - first:
+      213: -4900311200294436912
+    second: AccessKit_25
+  - first:
+      213: -2343910328339438826
+    second: AccessKit_26
+  - first:
+      213: -4875880518290922378
+    second: AccessKit_27
+  - first:
+      213: -5849878342089176599
+    second: AccessKit_28
+  - first:
+      213: 4599659088493632213
+    second: AccessKit_29
+  - first:
+      213: 6304177892199418902
+    second: AccessKit_30
+  - first:
+      213: -227209472736000690
+    second: AccessKit_31
+  - first:
+      213: -448551039755120078
+    second: AccessKit_32
+  - first:
+      213: -3475315691779286907
+    second: AccessKit_33
+  - first:
+      213: 2684066771092428887
+    second: AccessKit_34
+  - first:
+      213: -800986876986062975
+    second: AccessKit_35
+  - first:
+      213: 993827262340208690
+    second: AccessKit_36
+  - first:
+      213: 5020341502448668928
+    second: AccessKit_37
+  - first:
+      213: -3156144267686221217
+    second: AccessKit_38
+  - first:
+      213: 7275306013743564022
+    second: AccessKit_39
+  - first:
+      213: -8442388774529427246
+    second: AccessKit_40
+  - first:
+      213: -7580197777917157111
+    second: AccessKit_41
+  - first:
+      213: 6500596208883662852
+    second: AccessKit_42
+  - first:
+      213: -3075039490255191210
+    second: AccessKit_43
+  - first:
+      213: -7258605422207685087
+    second: AccessKit_44
+  - first:
+      213: -3746620882805578133
+    second: AccessKit_45
+  - first:
+      213: 4145873090446253138
+    second: AccessKit_46
+  - first:
+      213: -9127118296174559884
+    second: AccessKit_47
+  - first:
+      213: 9191699518496322188
+    second: AccessKit_48
+  - first:
+      213: -5518202350462338711
+    second: AccessKit_49
+  - first:
+      213: 7566834508425233401
+    second: AccessKit_50
+  - first:
+      213: -2350800229728025873
+    second: AccessKit_51
+  - first:
+      213: 450373321090255638
+    second: AccessKit_52
+  - first:
+      213: 8961361560738246747
+    second: AccessKit_53
+  - first:
+      213: -5712217540656059369
+    second: AccessKit_54
+  - first:
+      213: -8791327704558445070
+    second: AccessKit_55
+  - first:
+      213: -6177452241720488468
+    second: AccessKit_56
+  - first:
+      213: -7362065420312533955
+    second: AccessKit_57
+  - first:
+      213: 3013128106028763792
+    second: AccessKit_58
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: AccessKit_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 801
+        width: 415
+        height: 453
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 905324f1778d79e40800000000000000
+      internalID: 5663233062578828553
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AccessKit_1
+      rect:
+        serializedVersion: 2
+        x: 440
+        y: 1140
+        width: 76
+        height: 84
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca38aa26147ed36b0800000000000000
+      internalID: -5314837717213084756
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AccessKit_2
+      rect:
+        serializedVersion: 2
+        x: 545
+        y: 1213
+        width: 80
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c99954882d74ae10800000000000000
+      internalID: 2208027330291014081
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AccessKit_3
+      rect:
+        serializedVersion: 2
+        x: 619
+        y: 1140
+        width: 124
+        height: 94
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 42ced182df3823e40800000000000000
+      internalID: 5634711207116925988
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AccessKit_4
+      rect:
+        serializedVersion: 2
+        x: 625
+        y: 1207
+        width: 23
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2fca403f569a0940800000000000000
+      internalID: 5263184450112114478
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AccessKit_5
+      rect:
+        serializedVersion: 2
+        x: 668
+        y: 1241
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1242dc1dab2e5cfb0800000000000000
+      internalID: -4628043750041639903
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AccessKit_6
+      rect:
+        serializedVersion: 2
+        x: 673
+        y: 1240
+        width: 19
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a80126244df5a340800000000000000
+      internalID: 4874580640837732515
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AccessKit_7
+      rect:
+        serializedVersion: 2
+        x: 860
+        y: 871
+        width: 379
+        height: 367
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2684262005bb443d0800000000000000
+      internalID: -3223245480978659230
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AccessKit_8
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1181
+        width: 17
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f69332ac34be3c00800000000000000
+      internalID: 882340749523523321
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AccessKit_9
+      rect:
+        serializedVersion: 2
+        x: 514
+        y: 1154
+        width: 86
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4a11a1781fcabc50800000000000000
+      internalID: 6681880701050100302
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AccessKit_10
+      rect:
+        serializedVersion: 2
+        x: 551
+        y: 1189
+        width: 19
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae58230e8f2162630800000000000000
+      internalID: 3901826987285710314
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AccessKit_11
+      rect:
+        serializedVersion: 2
+        x: 573
+        y: 1193
+        width: 15
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 652d90584b41042e0800000000000000
+      internalID: -2143690657069673898
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AccessKit_12
+      rect:
+        serializedVersion: 2
+        x: 593
+        y: 1181
+        width: 21
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9d630f6affa3d9b0800000000000000
+      internalID: -5056504466467754596
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AccessKit_13
+      rect:
+        serializedVersion: 2
+        x: 770
+        y: 1164
+        width: 61
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ea4a58a3d4f69210800000000000000
+      internalID: 1339527129089067751
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AccessKit_14
+      rect:
+        serializedVersion: 2
+        x: 410
+        y: 785
+        width: 429
+        height: 383
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0613d25a98e2498f0800000000000000
+      internalID: -534751287033646752
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AccessKit_15
+      rect:
+        serializedVersion: 2
+        x: 496
+        y: 1137
+        width: 42
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a477ec303a7fdec0800000000000000
+      internalID: -3539976434491099993
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AccessKit_16
+      rect:
+        serializedVersion: 2
+        x: 699
+        y: 1150
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61644fb1879c259b0800000000000000
+      internalID: -5092786710900357610
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AccessKit_17
+      rect:
+        serializedVersion: 2
+        x: 705
+        y: 1148
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f0c531f3e737c460800000000000000
+      internalID: 7261834376302149876
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AccessKit_18
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1100
+        width: 5
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a64920923a8cceac0800000000000000
+      internalID: -3824461380451134358
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AccessKit_19
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 939
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d646b6c172fb5ba0800000000000000
+      internalID: -6099014699864144167
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AccessKit_20
+      rect:
+        serializedVersion: 2
+        x: 534
+        y: 933
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd3f9bccbaff806e0800000000000000
+      internalID: -1870964531833211940
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AccessKit_21
+      rect:
+        serializedVersion: 2
+        x: 625
+        y: 930
+        width: 15
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a85a29ba083e12b90800000000000000
+      internalID: -7268278181825436278
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AccessKit_22
+      rect:
+        serializedVersion: 2
+        x: 639
+        y: 937
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 151ae401cd575f330800000000000000
+      internalID: 3744028253255278929
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AccessKit_23
+      rect:
+        serializedVersion: 2
+        x: 649
+        y: 931
+        width: 11
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 749393d7e02912ae0800000000000000
+      internalID: -1575817803674863289
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AccessKit_24
+      rect:
+        serializedVersion: 2
+        x: 659
+        y: 931
+        width: 7
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3788b3ef13ef9aef0800000000000000
+      internalID: -96266426339587981
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AccessKit_25
+      rect:
+        serializedVersion: 2
+        x: 709
+        y: 857
+        width: 22
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0dff4912de89efbb0800000000000000
+      internalID: -4900311200294436912
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AccessKit_26
+      rect:
+        serializedVersion: 2
+        x: 1153
+        y: 883
+        width: 38
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61365f599f1c87fd0800000000000000
+      internalID: -2343910328339438826
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AccessKit_27
+      rect:
+        serializedVersion: 2
+        x: 506
+        y: 867
+        width: 24
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 674a50c8084655cb0800000000000000
+      internalID: -4875880518290922378
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AccessKit_28
+      rect:
+        serializedVersion: 2
+        x: 657
+        y: 843
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e9068054ae01dea0800000000000000
+      internalID: -5849878342089176599
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AccessKit_29
+      rect:
+        serializedVersion: 2
+        x: 713
+        y: 849
+        width: 16
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5da5f89229545df30800000000000000
+      internalID: 4599659088493632213
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AccessKit_30
+      rect:
+        serializedVersion: 2
+        x: 846
+        y: 413
+        width: 407
+        height: 441
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61cca695460fc7750800000000000000
+      internalID: 6304177892199418902
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AccessKit_31
+      rect:
+        serializedVersion: 2
+        x: 418
+        y: 323
+        width: 403
+        height: 515
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4587f7303ac8dcf0800000000000000
+      internalID: -227209472736000690
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AccessKit_32
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 825
+        width: 15
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 23293c3b43d66c9f0800000000000000
+      internalID: -448551039755120078
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AccessKit_33
+      rect:
+        serializedVersion: 2
+        x: 727
+        y: 834
+        width: 10
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 58897259ac235cfc0800000000000000
+      internalID: -3475315691779286907
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AccessKit_34
+      rect:
+        serializedVersion: 2
+        x: 340
+        y: 811
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 758d46ce188bf3520800000000000000
+      internalID: 2684066771092428887
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AccessKit_35
+      rect:
+        serializedVersion: 2
+        x: 394
+        y: 793
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1870f7fdda252e4f0800000000000000
+      internalID: -800986876986062975
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AccessKit_36
+      rect:
+        serializedVersion: 2
+        x: 426
+        y: 801
+        width: 25
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 23813eb21a8cacd00800000000000000
+      internalID: 993827262340208690
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AccessKit_37
+      rect:
+        serializedVersion: 2
+        x: 392
+        y: 797
+        width: 11
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0019a906ff5dba540800000000000000
+      internalID: 5020341502448668928
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AccessKit_38
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 793
+        width: 11
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f5a6da0b28f1334d0800000000000000
+      internalID: -3156144267686221217
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AccessKit_39
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 419
+        width: 421
+        height: 377
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f4c275f54417f460800000000000000
+      internalID: 7275306013743564022
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AccessKit_40
+      rect:
+        serializedVersion: 2
+        x: 408
+        y: 771
+        width: 25
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d89d66a32c96da80800000000000000
+      internalID: -8442388774529427246
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AccessKit_41
+      rect:
+        serializedVersion: 2
+        x: 415
+        y: 586
+        width: 12
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 901ea08584abdc690800000000000000
+      internalID: -7580197777917157111
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AccessKit_42
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 453
+        height: 421
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40003c27fc1c63a50800000000000000
+      internalID: 6500596208883662852
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AccessKit_43
+      rect:
+        serializedVersion: 2
+        x: 348
+        y: 412
+        width: 39
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6538a0930e34355d0800000000000000
+      internalID: -3075039490255191210
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AccessKit_44
+      rect:
+        serializedVersion: 2
+        x: 392
+        y: 413
+        width: 45
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 12e269483d0444b90800000000000000
+      internalID: -7258605422207685087
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AccessKit_45
+      rect:
+        serializedVersion: 2
+        x: 846
+        y: 0
+        width: 399
+        height: 414
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b6620545824510cc0800000000000000
+      internalID: -3746620882805578133
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AccessKit_46
+      rect:
+        serializedVersion: 2
+        x: 410
+        y: 308
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 25c56e72c99198930800000000000000
+      internalID: 4145873090446253138
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AccessKit_47
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 312
+        width: 11
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 47dfb856446f55180800000000000000
+      internalID: -9127118296174559884
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AccessKit_48
+      rect:
+        serializedVersion: 2
+        x: 424
+        y: 278
+        width: 27
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c823a1a230a7f8f70800000000000000
+      internalID: 9191699518496322188
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AccessKit_49
+      rect:
+        serializedVersion: 2
+        x: 458
+        y: 0
+        width: 371
+        height: 326
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96977fde2386b63b0800000000000000
+      internalID: -5518202350462338711
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AccessKit_50
+      rect:
+        serializedVersion: 2
+        x: 811
+        y: 302
+        width: 22
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f38ad405ebc20960800000000000000
+      internalID: 7566834508425233401
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AccessKit_51
+      rect:
+        serializedVersion: 2
+        x: 563
+        y: 86
+        width: 15
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe2872965a7406fd0800000000000000
+      internalID: -2350800229728025873
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AccessKit_52
+      rect:
+        serializedVersion: 2
+        x: 450
+        y: 16
+        width: 37
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61bc5eb362c004600800000000000000
+      internalID: 450373321090255638
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AccessKit_53
+      rect:
+        serializedVersion: 2
+        x: 715
+        y: 47
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b50b4a33cd62d5c70800000000000000
+      internalID: 8961361560738246747
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AccessKit_54
+      rect:
+        serializedVersion: 2
+        x: 721
+        y: 47
+        width: 11
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 71ca07159602ab0b0800000000000000
+      internalID: -5712217540656059369
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AccessKit_55
+      rect:
+        serializedVersion: 2
+        x: 729
+        y: 49
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2fd5eb9f70eeef580800000000000000
+      internalID: -8791327704558445070
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AccessKit_56
+      rect:
+        serializedVersion: 2
+        x: 438
+        y: 18
+        width: 11
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ced4f4b6ae7454aa0800000000000000
+      internalID: -6177452241720488468
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AccessKit_57
+      rect:
+        serializedVersion: 2
+        x: 675
+        y: 31
+        width: 15
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d34a5119180b4d990800000000000000
+      internalID: -7362065420312533955
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AccessKit_58
+      rect:
+        serializedVersion: 2
+        x: 713
+        y: 31
+        width: 12
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09a07965c08c0d920800000000000000
+      internalID: 3013128106028763792
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    customData:
+    physicsShape: []
+    bones: []
+    spriteID:
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      AccessKit_0: 5663233062578828553
+      AccessKit_1: -5314837717213084756
+      AccessKit_10: 3901826987285710314
+      AccessKit_11: -2143690657069673898
+      AccessKit_12: -5056504466467754596
+      AccessKit_13: 1339527129089067751
+      AccessKit_14: -534751287033646752
+      AccessKit_15: -3539976434491099993
+      AccessKit_16: -5092786710900357610
+      AccessKit_17: 7261834376302149876
+      AccessKit_18: -3824461380451134358
+      AccessKit_19: -6099014699864144167
+      AccessKit_2: 2208027330291014081
+      AccessKit_20: -1870964531833211940
+      AccessKit_21: -7268278181825436278
+      AccessKit_22: 3744028253255278929
+      AccessKit_23: -1575817803674863289
+      AccessKit_24: -96266426339587981
+      AccessKit_25: -4900311200294436912
+      AccessKit_26: -2343910328339438826
+      AccessKit_27: -4875880518290922378
+      AccessKit_28: -5849878342089176599
+      AccessKit_29: 4599659088493632213
+      AccessKit_3: 5634711207116925988
+      AccessKit_30: 6304177892199418902
+      AccessKit_31: -227209472736000690
+      AccessKit_32: -448551039755120078
+      AccessKit_33: -3475315691779286907
+      AccessKit_34: 2684066771092428887
+      AccessKit_35: -800986876986062975
+      AccessKit_36: 993827262340208690
+      AccessKit_37: 5020341502448668928
+      AccessKit_38: -3156144267686221217
+      AccessKit_39: 7275306013743564022
+      AccessKit_4: 5263184450112114478
+      AccessKit_40: -8442388774529427246
+      AccessKit_41: -7580197777917157111
+      AccessKit_42: 6500596208883662852
+      AccessKit_43: -3075039490255191210
+      AccessKit_44: -7258605422207685087
+      AccessKit_45: -3746620882805578133
+      AccessKit_46: 4145873090446253138
+      AccessKit_47: -9127118296174559884
+      AccessKit_48: 9191699518496322188
+      AccessKit_49: -5518202350462338711
+      AccessKit_5: -4628043750041639903
+      AccessKit_50: 7566834508425233401
+      AccessKit_51: -2350800229728025873
+      AccessKit_52: 450373321090255638
+      AccessKit_53: 8961361560738246747
+      AccessKit_54: -5712217540656059369
+      AccessKit_55: -8791327704558445070
+      AccessKit_56: -6177452241720488468
+      AccessKit_57: -7362065420312533955
+      AccessKit_58: 3013128106028763792
+      AccessKit_6: 4874580640837732515
+      AccessKit_7: -3223245480978659230
+      AccessKit_8: 882340749523523321
+      AccessKit_9: 6681880701050100302
+  mipmapLimitGroupName:
+  pSDRemoveMatte: 0
+  userData:
+  assetBundleName:
+  assetBundleVariant:

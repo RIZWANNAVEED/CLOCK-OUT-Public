@@ -1,0 +1,426 @@
+fileFormatVersion: 2
+guid: a1639f5be6d26d1418aae3d97f9930bd
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 2612762919583885728
+    second: Walker_Chase_v1_0
+  - first:
+      213: 2938641128423907145
+    second: Walker_Chase_v1_1
+  - first:
+      213: -1450651450072611903
+    second: Walker_Chase_v1_2
+  - first:
+      213: 447929772183590581
+    second: Walker_Chase_v1_3
+  - first:
+      213: -8054259579005945851
+    second: Walker_Chase_v1_4
+  - first:
+      213: 5571588374305581299
+    second: Walker_Chase_v1_5
+  - first:
+      213: -1377627766624801195
+    second: Walker_Chase_v1_6
+  - first:
+      213: -1500089088965735644
+    second: Walker_Chase_v1_7
+  - first:
+      213: 4853410548791812763
+    second: Walker_Chase_v1_8
+  - first:
+      213: -4721043375967707669
+    second: Walker_Chase_v1_9
+  - first:
+      213: 1128782323592308376
+    second: Walker_Chase_v1_10
+  - first:
+      213: -1139429377103560626
+    second: Walker_Chase_v1_11
+  - first:
+      213: 2402544428994491057
+    second: Walker_Chase_v1_12
+  - first:
+      213: 9121356463916343475
+    second: Walker_Chase_v1_13
+  - first:
+      213: -2781304775460293035
+    second: Walker_Chase_v1_14
+  - first:
+      213: -894503282591610720
+    second: Walker_Chase_v1_15
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 200
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Walker_Chase_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 467
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5503212, y: 0.041015625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline:
+      - - {x: -233.5, y: 256}
+        - {x: 155.5, y: 256}
+        - {x: 155.5, y: -2}
+        - {x: 233.5, y: -101}
+        - {x: 233.5, y: -256}
+        - {x: -233.5, y: -256}
+        - {x: -233.5, y: -101}
+        - {x: -233.5, y: -2}
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3192cf85277c1684685e8d9106372d45
+      internalID: 1109693563
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walker_Chase_1
+      rect:
+        serializedVersion: 2
+        x: 389
+        y: 512
+        width: 396
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5984849, y: 0.046875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline:
+      - - {x: -198, y: 256}
+        - {x: 192, y: 256}
+        - {x: 192, y: -2}
+        - {x: 198, y: -101}
+        - {x: 198, y: -256}
+        - {x: -120, y: -256}
+        - {x: -120, y: -101}
+        - {x: -198, y: -2}
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1e080dcd7fdf8cb49a93e25ea6914e6f
+      internalID: -1114302379
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walker_Chase_2
+      rect:
+        serializedVersion: 2
+        x: 779
+        y: 512
+        width: 351
+        height: 512
+      alignment: 9
+      pivot: {x: 0.62393165, y: 0.048828125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline:
+      - - {x: -175.5, y: 256}
+        - {x: 175.5, y: 256}
+        - {x: 175.5, y: -2}
+        - {x: 175.5, y: -101}
+        - {x: 175.5, y: -256}
+        - {x: -169.5, y: -256}
+        - {x: -169.5, y: -101}
+        - {x: -175.5, y: -2}
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b515d891fb49b484e8fc441d122a05cb
+      internalID: -1343682313
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walker_Chase_3
+      rect:
+        serializedVersion: 2
+        x: 1130
+        y: 512
+        width: 406
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5960591, y: 0.048828125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline:
+      - - {x: -203, y: 256}
+        - {x: 203, y: 256}
+        - {x: 203, y: -2}
+        - {x: 203, y: -101}
+        - {x: 203, y: -256}
+        - {x: -203, y: -256}
+        - {x: -203, y: -101}
+        - {x: -203, y: -2}
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1e3db316b2b07374898fc2515c93ad25
+      internalID: -1571527077
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walker_Chase_4
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 479
+        height: 512
+      alignment: 9
+      pivot: {x: 0.56367433, y: 0.0390625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline:
+      - - {x: -239.5, y: 256}
+        - {x: 133.5, y: 256}
+        - {x: 133.5, y: -2}
+        - {x: 239.5, y: -101}
+        - {x: 239.5, y: -256}
+        - {x: -239.5, y: -256}
+        - {x: -239.5, y: -101}
+        - {x: -239.5, y: -2}
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7f932381ee3c3c748a110a541712c991
+      internalID: -1601767932
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walker_Chase_5
+      rect:
+        serializedVersion: 2
+        x: 373
+        y: 0
+        width: 436
+        height: 512
+      alignment: 9
+      pivot: {x: 0.58715594, y: 0.041015625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline:
+      - - {x: -218, y: 256}
+        - {x: 156, y: 256}
+        - {x: 156, y: -2}
+        - {x: 218, y: -101}
+        - {x: 218, y: -256}
+        - {x: -112, y: -256}
+        - {x: -112, y: -101}
+        - {x: -218, y: -2}
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 494aba7a5b1fce247b6a661b6c3b70e8
+      internalID: -565219324
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walker_Chase_6
+      rect:
+        serializedVersion: 2
+        x: 747
+        y: 0
+        width: 349
+        height: 512
+      alignment: 9
+      pivot: {x: 0.70487106, y: 0.0390625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline:
+      - - {x: -174.5, y: 256}
+        - {x: 174.5, y: 256}
+        - {x: 174.5, y: -2}
+        - {x: 162.5, y: -101}
+        - {x: 162.5, y: -256}
+        - {x: -112.5, y: -256}
+        - {x: -112.5, y: -101}
+        - {x: -174.5, y: -2}
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1384b9c9e9dca854e9d91cee936b85fd
+      internalID: -1080207620
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walker_Chase_7
+      rect:
+        serializedVersion: 2
+        x: 1084
+        y: 0
+        width: 452
+        height: 512
+      alignment: 9
+      pivot: {x: 0.6084071, y: 0.041015625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline:
+      - - {x: -214, y: 256}
+        - {x: 226, y: 256}
+        - {x: 226, y: -2}
+        - {x: 226, y: -101}
+        - {x: 226, y: -256}
+        - {x: -226, y: -256}
+        - {x: -226, y: -101}
+        - {x: -214, y: -2}
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 81f86661e873acd43ad1440ef3034c7f
+      internalID: 448271174
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 9fa8b3e74a0687742afcdd536257831c
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Walker_Chase_0: 1109693563
+      Walker_Chase_1: -1114302379
+      Walker_Chase_2: -1343682313
+      Walker_Chase_3: -1571527077
+      Walker_Chase_4: -1601767932
+      Walker_Chase_5: -565219324
+      Walker_Chase_6: -1080207620
+      Walker_Chase_7: 448271174
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

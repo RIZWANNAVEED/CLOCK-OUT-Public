@@ -1,0 +1,422 @@
+fileFormatVersion: 2
+guid: 4dafbdf79ec8cc74f83de56dace7262c
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -5070481488227946090
+    second: Ayaan_Run_v1_0
+  - first:
+      213: 8719449837631161551
+    second: Ayaan_Run_v1_1
+  - first:
+      213: 318640422274405371
+    second: Ayaan_Run_v1_2
+  - first:
+      213: -2257491978156714888
+    second: Ayaan_Run_v1_3
+  - first:
+      213: 6497942038314554887
+    second: Ayaan_Run_v1_4
+  - first:
+      213: 9143071869292200613
+    second: Ayaan_Run_v1_5
+  - first:
+      213: 882945917382765559
+    second: Ayaan_Run_v1_6
+  - first:
+      213: -6200789031532436921
+    second: Ayaan_Run_v1_7
+  - first:
+      213: 1434318074959506586
+    second: Ayaan_Run_v1_8
+  - first:
+      213: -5411701630030599324
+    second: Ayaan_Run_v1_9
+  - first:
+      213: -540798670092965367
+    second: Ayaan_Run_v1_10
+  - first:
+      213: 7601097964943030560
+    second: Ayaan_Run_v1_11
+  - first:
+      213: 3250031126095875796
+    second: Ayaan_Run_v1_12
+  - first:
+      213: 4151094609243027236
+    second: Ayaan_Run_v1_13
+  - first:
+      213: 5663843710669618538
+    second: Ayaan_Run_v1_14
+  - first:
+      213: -3946471859490425455
+    second: Ayaan_Run_v1_15
+  - first:
+      213: 3938845397396283813
+    second: Ayaan_Run_v1_16
+  - first:
+      213: -9180032557795552924
+    second: Ayaan_Run_v1_17
+  - first:
+      213: 3293486757472476861
+    second: Ayaan_Run_v1_18
+  - first:
+      213: 1629141868723028694
+    second: Ayaan_Run_v1_19
+  - first:
+      213: -4063071772839297093
+    second: Ayaan_Run_v1_20
+  - first:
+      213: -5564023047447473177
+    second: Ayaan_Run_v1_21
+  - first:
+      213: 6811823735641064727
+    second: Ayaan_Run_v1_22
+  - first:
+      213: 2914284243526799673
+    second: Ayaan_Run_v1_23
+  - first:
+      213: -6697195591605336924
+    second: Ayaan_Run_v1_24
+  - first:
+      213: -3109456245408958526
+    second: Ayaan_Run_v1_25
+  - first:
+      213: -4528580858036590038
+    second: Ayaan_Run_v1_26
+  - first:
+      213: 8824578290321061093
+    second: Ayaan_Run_v1_27
+  - first:
+      213: 2606228503202723305
+    second: Ayaan_Run_v1_28
+  - first:
+      213: -6287477144773577753
+    second: Ayaan_Run_v1_29
+  - first:
+      213: -2560960144882546590
+    second: Ayaan_Run_v1_30
+  - first:
+      213: -4521790278680308917
+    second: Ayaan_Run_v1_31
+  - first:
+      213: 7116911860453210368
+    second: Ayaan_Run_v1_32
+  - first:
+      213: -4085308620604308488
+    second: Ayaan_Run_v1_33
+  - first:
+      213: -6848552948596888231
+    second: Ayaan_Run_v1_34
+  - first:
+      213: 2103228190885752048
+    second: Ayaan_Run_v1_35
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 200
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Ayaan_Run_0
+      rect:
+        serializedVersion: 2
+        x: 13
+        y: 555
+        width: 356
+        height: 451
+      alignment: 9
+      pivot: {x: 0.4494382, y: 0.01330377}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4d5e6bad196110b429a969a68fda3c73
+      internalID: -1056715233
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ayaan_Run_1
+      rect:
+        serializedVersion: 2
+        x: 450
+        y: 549
+        width: 251
+        height: 452
+      alignment: 9
+      pivot: {x: 0.4302789, y: 0.013274336}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1210262e011c5eb4e8d6a0e471c4d6c7
+      internalID: 1830141372
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ayaan_Run_2
+      rect:
+        serializedVersion: 2
+        x: 862
+        y: 550
+        width: 208
+        height: 451
+      alignment: 9
+      pivot: {x: 0.38942307, y: 0.01330377}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6aa860c9b74c4754e8d8ac57724e0b4f
+      internalID: -25032140
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ayaan_Run_3
+      rect:
+        serializedVersion: 2
+        x: 1185
+        y: 549
+        width: 295
+        height: 456
+      alignment: 9
+      pivot: {x: 0.48135594, y: 0.013157895}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5a39fcab66e73b5499daf8524d9ad836
+      internalID: -598370034
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ayaan_Run_4
+      rect:
+        serializedVersion: 2
+        x: 18
+        y: 55
+        width: 388
+        height: 432
+      alignment: 9
+      pivot: {x: 0.4226804, y: 0.013888889}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eeea1aa71b5cae149bbbbcef356e29e2
+      internalID: -1278146807
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ayaan_Run_5
+      rect:
+        serializedVersion: 2
+        x: 455
+        y: 34
+        width: 243
+        height: 451
+      alignment: 9
+      pivot: {x: 0.4238683, y: 0.01330377}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 671c6c3310395d54a821cabd8954c9a8
+      internalID: 511734461
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ayaan_Run_6
+      rect:
+        serializedVersion: 2
+        x: 830
+        y: 35
+        width: 258
+        height: 451
+      alignment: 9
+      pivot: {x: 0.42635658, y: 0.01330377}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bf8512eb131622148af10ad48d079350
+      internalID: -2043296674
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ayaan_Run_7
+      rect:
+        serializedVersion: 2
+        x: 1158
+        y: 34
+        width: 320
+        height: 452
+      alignment: 9
+      pivot: {x: 0.515625, y: 0.013274336}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 221a8d5a24327fe4d8ce8e46251d8877
+      internalID: -1659465789
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 0ddbd26b32b32e34ea047b4065689496
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Ayaan_Run_0: -1056715233
+      Ayaan_Run_1: 1830141372
+      Ayaan_Run_2: -25032140
+      Ayaan_Run_3: -598370034
+      Ayaan_Run_4: -1278146807
+      Ayaan_Run_5: 511734461
+      Ayaan_Run_6: -2043296674
+      Ayaan_Run_7: -1659465789
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
