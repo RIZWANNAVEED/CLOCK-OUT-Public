@@ -6,6 +6,7 @@
 
 Android ARM64 · com.deadbolt.clockout · 344788232 bytes · SHA-256 86d2ccbd7508255fbb9ab9ef2bb0bea9c00b9794bbbff7734c21f41069672690. Verified APK signature and certificate match against v28. [Download v29](https://github.com/RIZWANNAVEED/CLOCK-OUT-Public/releases/download/v29/CLOCK-OUT-Overtime-v29.apk).
 
+- Android build succeeded in 2m 49s with zero errors and three warnings. Two were MCP connection messages. Unity also warned of uncompiled changes affecting import or postprocessing. No importer or build callback was changed. Checked the packaged IL2CPP metadata for ExitScale, BagSearch and GuardSearch and confirmed the old menu thunder, storm timer, Distant thunder and Workday/Buzz references were absent. APK Signature Scheme v2 verified.
 - Passed The Last Exit with retries at all three garage saves. Visually inspected crouch, standing, swipe, lock, infected at the counter, gate and drive-out captures. The standing comparison used an isolated repositioned actor with camera settling. The garage review exercised the normal approach.
 - Passed lobby escape including lift, Detour, garage and recovery. Passed The Rescue, The Broken Promise through credits, The Run Home at 24/30/60/90/120 Hz and The Road Home including four impact identities, retries and the crash.
 - Passed security doors and Walker attacks (20 attacks, 619 jaw checks). Check difficulty passed three campaign paths, pause changes, save migration, Continue and retry.
