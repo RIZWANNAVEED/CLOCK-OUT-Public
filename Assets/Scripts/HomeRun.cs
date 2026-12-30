@@ -6,7 +6,7 @@ namespace ClockOut
 {
     public struct RunInput
     {
-        public bool left,right,climb,action,pause;
+        public bool left,right,climb,action,pause,swipe;
     }
 
     // The simulation owns distance, timing and collisions. The camera never moves a hitbox.
@@ -78,6 +78,8 @@ namespace ClockOut
         public int Save {get;private set;}
         public float Age,Clock,Metres,WalkX,Velocity,Depth,Energy=100,Lead=6,Stride;
         public int Count,Index,Memory,Lane,Look=1;
+        public const int HitLimit=3;
+        public int ObstacleHits {get;private set;}
         public float Stumble,Recoil,TapAge,Climbed;
         public Cue Sound;
         float lateral;
@@ -89,10 +91,25 @@ namespace ClockOut
         public bool HasNext=>Index<Course.Length;
         public Hazard Next=>HasNext?Course[Index]:new Hazard(10000,Kind.Sedan,0);
         public float Gap=>Next.at-Metres;
-        public float Speed=>5.65f-.85f*Fatigue;
+        // The dash builds through the four districts. A tired runner still has a finishing kick.
+        public float Pace=>Clamp01(Metres/Length);
+        public float Speed=>Lerp(4.65f,6.55f,Pace)-.23f*Fatigue;
+        public float CycleLength=>Lerp(2.88f,3.39f,Pace)-.09f*Fatigue;
+        public const float TapWindow=.72f, TurnAt=606;
+        public bool Turning=>Metres>=TurnAt && !HasNext;
+        public int Primed {get;private set;}
+        float tapRemaining;
+#if UNITY_EDITOR
+        public float TapAgeInLane=>TapWindow-tapRemaining;
+#endif
+        public float Intent=>Primed*Clamp01(tapRemaining*5);
+        // At the fastest split allow four deliberate taps plus time for the feet
+        // to cross the last lane. A new row can only warn after the previous one.
+        public float Warning=>Max(Tuning.Warning,Speed*(Next.Pair?2.05f:1.42f));
         public float Fatigue=>Clamp01((39-Energy)/34);
         public float Deadline=>State==Beat.Grab?Struggle:ClimbTime;
         public bool FromGate;
+        public float ClimbDuration {get;private set;}
         public HomeRun(int checkpoint)
         {
             Save=checkpoint;
@@ -102,7 +119,7 @@ namespace ClockOut
         }
         void Enter(Beat state)
         {
-            State=state;Age=0;Count=0;TapAge=1;
+            State=state;Age=0;Count=0;TapAge=1;Primed=0;tapRemaining=0;
             if(state==Beat.Run)Save=17;
             if(state==Beat.Gate){Save=18;Depth=0;Lead=6;Lane=0;}
         }
@@ -131,6 +148,7 @@ namespace ClockOut
                     break;
                 case Beat.Wreck:
                     if(Age>=3.5f)Enter(Beat.Phone);
+                    else if(Age>=1.51f && Age-dt<1.51f || Age>=2.68f && Age-dt<2.68f)Sound=Cue.Knock;
                     break;
                 case Beat.Phone:
                     if(input.action){Sound=Cue.Ring;Enter(Beat.Lure);}
@@ -172,7 +190,7 @@ namespace ClockOut
                         Count++;TapAge=0;Sound=Cue.Knock;
                     }
                     Climbed=MoveTowards(Climbed,Count,dt*6.5f);
-                    if(Climbed>=ClimbTaps)Enter(Beat.Vault);
+                    if(Climbed>=ClimbTaps){ClimbDuration=Age;Enter(Beat.Vault);}
                     break;
                 case Beat.Vault:
                     if(Age>=1.6f && Age-dt<1.6f || Age>=3.2f && Age-dt<3.2f || Age>=5 && Age-dt<5)
@@ -181,12 +199,13 @@ namespace ClockOut
                     break;
                 case Beat.Walk:
                     int dir=(input.right?1:0)-(input.left?1:0);
-                    if(dir!=0)Look=dir;
-                    Velocity=MoveTowards(Velocity,dir*Lerp(1.73f,.84f,InverseLerp(20,26,WalkX)),dt*5);
+                    float pace=Lerp(3.73f,1.14f,SmoothStep(0,1,InverseLerp(21,26,WalkX)));
+                    Velocity=MoveTowards(Velocity,dir*pace,dt*(dir==0?19:14));
+                    if(Abs(Velocity)>.01f)Look=Velocity>0?1:-1;
                     float previous=WalkX;
                     WalkX=Clamp(WalkX+Velocity*dt,0,WalkLength);
                     if(previous==WalkX)Velocity=0;
-                    Footsteps(Abs(WalkX-previous),1.48f);
+                    Footsteps(Abs(WalkX-previous),2.95f);
                     if(WalkX>=WalkLength){Velocity=0;Enter(Beat.Outside);}
                     break;
                 case Beat.Outside: if(Age>5.2f)Enter(Beat.Complete);break;
@@ -205,13 +224,26 @@ namespace ClockOut
         void Run(float dt,RunInput input)
         {
             Stumble=Max(0,Stumble-dt);Recoil=Max(0,Recoil-dt);
-            if(input.left!=input.right && Stumble<.55f)
-                Lane=Clamp(Lane+(input.left?-1:1),-1,1);
-            // Smoothly bank and re-centre. A second distinct tap may cross the centre lane.
+            if((tapRemaining-=dt)<=0 || Turning)Primed=0;
+            if(input.left!=input.right && Stumble<.55f && !Turning)
+            {
+                int direction=input.left?-1:1;
+                if(Lane==direction)Primed=0;
+                else if(input.swipe || Primed==direction)
+                {
+                    Lane+=direction;
+                    Primed=0;
+                }
+                else
+                {
+                    Primed=direction;
+                    tapRemaining=TapWindow;
+                }
+            }
             float old=Depth;
-            Depth=SmoothDamp(Depth,Lane,ref lateral,.177f,2.85f,dt);
+            Depth=SmoothDamp(Depth,Lane,ref lateral,.194f,2.42f,dt);
             // Carry the hips across first, then settle the shoulders and trailing camera.
-            float lean=Clamp(lateral*.44f-(Depth-Trail)*1.24f,-1,1);
+            float lean=Clamp(lateral*.41f-(Depth-Trail)*.61f+.17f*Intent,-1,1);
             Bank=Lerp(Bank,lean,1-Exp(-21*dt));
             Trail=Lerp(Trail,Depth,1-Exp(-14*dt));
             float dx=(Depth-old)*RoadRun.Lane;
@@ -219,7 +251,7 @@ namespace ClockOut
             Metres+=distance;
             // Side steps lengthen the bound. Do not sprint through a second gait cycle
             // just because the player crossed a full lane in a fraction of a second.
-            Footsteps(distance*(1+.085f*Abs(Bank)),3.04f);
+            Footsteps(distance*(1+.047f*Abs(Bank)),CycleLength);
             Recovering=Gap>21 && Index>0;
             Energy=Clamp(Energy+dt*(Recovering?1.75f:-.82f)-Abs(dx)*.066f,0,100);
             Lead=Min(6,Lead+dt*(.12f-.23f*Fatigue));
@@ -228,7 +260,7 @@ namespace ClockOut
             if(Gap>0)return;
             Hazard h=Next;
             bool safe=!h.Hits(Depth);
-            Passed=safe;Index++;
+            Passed=safe;Index++;Primed=0;
             if(safe)return;
             if(h.kind==Kind.Infected && Abs(Depth-h.lane)<Tuning.DodgeRadius)
             {
@@ -238,7 +270,8 @@ namespace ClockOut
             // reaching the front of the obstruction instead of running through it.
             Lane=h.Exit(RoundToInt(Depth));lateral=0;
             Stumble=.95f;Energy=Max(0,Energy-9);Lead-=1.8f;Sound=Cue.Impact;
-            if(Lead<=.64f)Catch();
+            ObstacleHits++;
+            if(ObstacleHits>=HitLimit || Lead<=.64f)Catch();
         }
     }
 }

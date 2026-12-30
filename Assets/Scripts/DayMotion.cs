@@ -47,7 +47,7 @@ namespace ClockOut
         Sprite dayFace;
         internal struct Gesture
         {
-            internal float sit, lean, typing, knock, handle, pocket, back, pull;
+            internal float sit, lean, typing, knock, handle, pocket, back, pull, swivel;
             internal float plant, rub, stretch, sleep, glance, nod, panic, phone, fatigue;
         }
         internal bool DayPose(float x,float y,float size,float dx,int facing,float dt,float time,Gesture g)
@@ -61,6 +61,7 @@ namespace ClockOut
             float root=x/size;
             pivot.Advance(facing,.28f,dt,moving);
             float daySeat=g.sit;
+            float turn=g.swivel;
             travel=MoveTowards(travel,moving?1:0,dt*6);
             if(start)phase=.12f;
             float next=phase+distance/1.62f;
@@ -93,10 +94,27 @@ namespace ClockOut
             var spread=Vector2.right*(.102f*square*pivot.HipSide);
             Leg(hip+spread,a.ankle,a.pitch,.538f,true,0);
             Leg(hip-spread,b.ankle,b.pitch,.538f,false,0);
+            if(turn>0)
+            {
+                SeatedLeg(true,a.ankle);
+                SeatedLeg(false,b.ankle);
+            }
+            void SeatedLeg(bool near,Vector2 ankle)
+            {
+                float side=near?1:-1;
+                Vector2 thigh=hip+Vector2.right*(side*.092f*turn);
+                Vector2 heel=Vector2.Lerp(ankle,new Vector2(side*.208f,.139f),turn);
+                Vector2 knee=Vector2.Lerp(hip+new Vector2(.53f,-.04f),new Vector2(side*.17f,.598f),turn);
+                rig.Place(near?Joint.NearThigh:Joint.FarThigh,Piece.Thigh,thigh,
+                    DownAngle(knee-thigh),(knee-thigh).magnitude/.538f);
+                rig.Place(near?Joint.NearShin:Joint.FarShin,Piece.Calf,knee,
+                    DownAngle(heel-knee),(heel-knee).magnitude/.538f);
+                rig.Place(near?Joint.NearShoe:Joint.FarShoe,turn>.74f?Piece.Heel:turn>.23f?Piece.HeelAngle:Piece.Shoe,heel,0);
+            }
             rig.Face(pivot.Side,true,square);
             dayGroup.sortingOrder=dayOrder;
-            rig.DayLayers(true);
-            float lean=(1.4f+2.5f*travel+31*g.lean+6*g.typing+12*g.pull+8*g.fatigue+50*g.sleep-13*g.stretch+9*g.panic)*(1-square);
+            rig.DayLayers(true,turn>.73f);
+            float lean=(1.4f+2.5f*travel+31*g.lean+10*g.typing+12*g.pull+8*g.fatigue+50*g.sleep-13*g.stretch+9*g.panic)*(1-square);
             Vector2 waist=hip+Rotate(0,.119f+(.005f+.01f*g.panic)*Sin(time*(g.panic>0?5.1f:1.82f)),-.52f*lean);
             Piece chest=square>.72f?Piece.Front:square>.16f?Piece.Quarter:Piece.Chest;
             Piece head=g.panic>.05f?(g.glance>.55f?Piece.FearQuarter:Piece.Fear):Piece.Profile;
@@ -105,11 +123,28 @@ namespace ClockOut
                 chest=g.back>.76f?Piece.Back:Piece.BackAngle;
                 head=g.back>.76f?Piece.Nape:Piece.NapeAngle;
             }
-            rig.Place(Joint.Spine,chest,waist,-lean);
-            Vector2 neck=waist+Rotate(.001f,.524f,-lean);
-            float gaze=-1+.75f*Sin(2*time)-16*g.pocket-9*g.pull+9*g.glance-24*g.nod-62*g.sleep-19*g.phone;
-            rig.Place(Joint.Head,head,neck,gaze,expression:g.back>.25f||g.panic>.05f?null:dayFace);
-            if(dayPortrait)rig.PortraitMaterial(g.back>.25f||g.panic>.05f?dayClothing:dayPortrait);
+            // Stage the fold in depth. Both forearms settle before the neck reaches them.
+            float fold=SmoothStep(0,1,InverseLerp(.16f,1,g.sleep));
+            float rest=SmoothStep(0,1,InverseLerp(0,.74f,g.sleep));
+            float slump=.045f*g.fatigue+.048f*g.nod+.151f*fold;
+            float breath=Sin(time*1.82f)*.006f;
+            if(turn>.2f)
+            {
+                chest=turn>.73f?Piece.Back:Piece.BackAngle;
+                head=turn>.73f && g.glance<.65f?Piece.Nape:Piece.NapeAngle;
+            }
+            waist=Vector2.Lerp(waist,new Vector2(.004f,.762f+breath),turn);
+            lean=Lerp(lean,2.4f*fold-2*g.stretch+.42f*Sin(time*1.32f),turn);
+            rig.Place(Joint.Spine,chest,waist,-lean,1-turn*slump/.524f);
+            Vector2 neck=waist+Rotate(.001f,.524f-turn*slump,-lean);
+            float gaze=-1-5*g.typing+.75f*Sin(2*time)-16*g.pocket-9*g.pull+9*g.glance-24*g.nod-62*g.sleep-19*g.phone;
+            // The nape tucks behind the rounded back as the forehead comes to rest.
+            neck.x+=turn*(.037f*g.glance+.023f*fold);
+            neck.y-=turn*.107f*fold;
+            gaze=Lerp(gaze,-7*g.glance-12*g.nod-8*fold+breath*80,turn);
+            bool profile=turn<=.2f && g.back<=.25f && g.panic<=.05f;
+            rig.Place(Joint.Head,head,neck,gaze,1-turn*(.14f*g.nod+.24f*fold),profile?dayFace:null);
+            if(dayPortrait)rig.PortraitMaterial(profile?dayPortrait:dayClothing);
             Arm(false);
             Arm(true);
             void Arm(bool near)
@@ -124,9 +159,10 @@ namespace ClockOut
                 // Keep each wrist over the keyboard or supported on the thigh.
                 float seated=daySeat*(1-g.lean);
                 float desk=near?g.typing:Max(g.typing,daySeat*(1-g.plant));
-                float beat=Sin(time*(15-9*g.fatigue)+side*1.57f);
-                upper=Lerp(upper,Lerp(18,near?33:37,desk),seated);
-                lower=Lerp(lower,Lerp(75,near?105:101,desk)+beat*1.65f*g.typing,seated);
+                // A changing frequency multiplied by absolute time caused rapid phase jumps.
+                float beat=Sin(time*12+side*1.57f)*(1-.6f*g.fatigue);
+                upper=Lerp(upper,Lerp(18,near?39:42,desk),seated);
+                lower=Lerp(lower,Lerp(75,near?101:99,desk)+beat*.91f*g.typing,seated);
                 upper=Lerp(upper,131+side*8,g.stretch);
                 lower=Lerp(lower,170+side*9,g.stretch);
                 upper=Lerp(upper,near?73:79,g.sleep);
@@ -146,8 +182,32 @@ namespace ClockOut
                     upper=Lerp(upper,36,g.phone);
                     lower=Lerp(lower,149,g.phone);
                 }
-                rig.Place(near?Joint.NearElbow:Joint.FarElbow,Piece.Sleeve,shoulder,upper);
                 Vector2 elbow=shoulder+Rotate(0,-.419f,upper);
+                if(turn>0)
+                {
+                    // Project both forearms from separate planted elbows to key rows.
+                    // The short lift between strikes never changes the target desk plane.
+                    float tap=g.typing*(.5f+.5f*Sin(12*time+side*1.57f+.45f*Sin(3*time)));
+                    float wipe=near?g.rub:0;
+                    Vector2 socket=waist+Rotate(side*.19f,.414f-.79f*slump,-lean);
+                    shoulder=Vector2.Lerp(shoulder,socket,turn);
+                    Vector2 bent=new(side*(.293f+.018f*rest),.866f+.018f*tap+.059f*rest);
+                    bent.y+=.23f*wipe+.47f*g.stretch;
+                    bent.x+=side*.17f*g.stretch;
+                    elbow=Vector2.Lerp(elbow,bent,turn);
+                    Vector2 keys=new((WorkdayFloor.Desk-x)/size-.027f+side*.164f+.012f*Sin(4*time+side),
+                        1.18f/size+.017f*tap);
+                    keys=Vector2.Lerp(keys,new Vector2(-side*.084f,.944f+side*.009f),rest);
+                    keys=Vector2.Lerp(keys,neck+new Vector2(.09f,.12f),wipe);
+                    keys=Vector2.Lerp(keys,new Vector2(side*.31f,1.79f),g.stretch);
+                    if(near)keys=Vector2.Lerp(keys,new Vector2(.19f,.74f),g.pocket);
+                    Vector2 tip=Vector2.Lerp(elbow+Rotate(0,-.466f,lower),keys,turn);
+                    rig.Place(near?Joint.NearElbow:Joint.FarElbow,Piece.Sleeve,shoulder,
+                        DownAngle(elbow-shoulder),(elbow-shoulder).magnitude/.419f);
+                    rig.DeskReach(near,near?watchArm:plainArm,elbow,tip);
+                    return;
+                }
+                rig.Place(near?Joint.NearElbow:Joint.FarElbow,Piece.Sleeve,shoulder,upper);
                 bool handset=near && g.phone>.33f;
                 var part=near?Joint.NearWrist:Joint.FarWrist;
                 if(handset)rig.Place(part,Piece.Action,elbow,lower);

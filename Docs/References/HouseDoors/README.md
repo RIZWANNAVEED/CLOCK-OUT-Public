@@ -1,5 +1,9 @@
 # Chapter 10 · Paired doors
 
+**[v29](../../PROJECT_STATUS.md)**
+
+Keep ordinary door checks separate from the final music-timed threshold, which now cuts on the crossing step.
+
 Older views come from the previous Play Mode run at the two lounge joins. The new 21:9 camera captures show the same sides at the new movement limits.
 
 | Side | Before | Closed | Opening | In the hall |

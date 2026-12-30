@@ -1,38 +1,44 @@
-# CLOCK OUT • Level 08 • The Run Home
+# CLOCK OUT · Chapter 09 · The Run Home
 
-## v21 · The Broken Promise
+**[v29](PROJECT_STATUS.md)**
 
-The Run Home is now 09. Arrival leads to [10 The Broken Promise](THE_BROKEN_PROMISE.md). The earlier stopping point below is historical.
+The wreck phone lure keeps its sound. During the run the third distinct solid obstacle impact triggers capture. Check rear pursuit and recovery after retry.
 
-After the tree impact, Ayaan loses consciousness. Three warm family memories play before a strike against the windshield jolts him awake. His last distraction is the alarm on a phone with 1% battery. He forces his door open, outruns the infected, climbs the locked society gate and walks the last stretch home. The level stops outside number 27. Only his memories show his family. The dark room beyond the open door is deliberately unexplored.
+## v27 Batch 11
 
-## Controls
+The Chapter 08 crash leads to three warm memories and a strike against the windshield. Four infected surround the damaged car and peel away at different times as Ayaan throws the ringing phone. The 1% battery dies. The driver still has to force the door and run.
 
 | Action | Keyboard | Touch |
 | --- | --- | --- |
 | Throw the ringing phone | Space | Distract |
-| Force the damaged door | Four Space presses | Four taps on Force Door |
-| Move across the street while running | Left or Right once per lane | Tap a direction |
-| Break a hold | Five Space presses within 4.5 seconds | Tap Break Free |
-| Scale the security gate | Ten Up presses within nine seconds | Tap Climb |
-| Walk after the landing | Hold Left or Right | Hold a direction |
+| Force the damaged door | Separate Space presses | Force Door |
+| Move one lane | Tap Left or Right twice | Tap the same arrow twice or swipe once horizontally |
+| Cross two lanes | Four taps in the same direction | Four taps or two separate swipes |
+| Break free | Separate Space presses | Break Free |
+| Scale the brick wall | Tap Up repeatedly | Climb |
+| Run inside the society | Hold Left or Right | Hold the corresponding arrow |
 | Pause | Escape | II |
 
-The camera follows Ayaan from behind along a perspective road. The lane guide at the top shows blocked lanes. Dodge left or right. There are no jump or slide hazards. Up remains available at the gate. Clear stretches allow partial recovery. Fatigue changes speed and posture, while a stumble or struggle costs distance.
+The first directional tap shifts Ayaan's weight. A second tap within 0.72 seconds commits the lane change. Reversing direction replaces the pending tap. A timeout, passing a hazard or changing state clears it. A held arrow cannot auto-repeat. A swipe starts off the buttons and moves one lane once per touch. The countdown in the lane cue counts taps, while the white marker shows actual lateral position. Contact uses that position.
 
-## Implementation
+The 620 m route starts at 4.65 m/s and builds toward 6.55 m/s before fatigue, impact or capture penalties. The nominal stride length increases from 2.88 to 3.39 m. The runner loads the supporting foot, drives the opposite elbow, bends into lane changes and shortens his stride under fatigue. The rear view uses the existing skinned character. A separate sprite rig remains available for unsupported shaders.
 
-The checkout at `ef4e40a` ended at the Level 07 tree crash. It had no saved Level 08 implementation. The wreck and start of the run were built from the supplied description. They occupy new save indices 16 and 17. Index 18 restores the pre-climb scene with a fresh input window. PlayerPrefs keeps earlier checkpoints unlocked. Reaching the doorstep shows only **LEVEL 08 COMPLETE** and a return to the menu. Continue uses the gate checkpoint.
+Ayaan turns right at the society entrance while Canal Road continues ahead. The final turn begins at 606 m after the last possible hazard. The closed gate stays locked. Repeated Up or Climb inputs move Ayaan up the masonry beside it. One foot braces while the other seeks the next ledge. Ayaan gets over the wall, drops on the residential side and looks back through the bars at the pursuers. Hold Right to run the final 26 m. He slows over the last five metres and stops outside number 27 before [Chapter 10](THE_BROKEN_PROMISE.md).
 
-* `HomeRun.cs` contains the course, lane changes, collision windows, pursuit and checkpoints. It uses 620 metres with 30 encounters. The three memories play before the phone sequence. Neither the running checkpoint nor the gate checkpoint replays them.
-* `HomeSequence.cs` connects the existing campaign to the street camera and the office capture pose. `RoadSequence.cs` hands off successful runs. Failed drives still use their own retries.
-* `ChaseRoad.cs`, `RearStride.cs`, `HomeStage.cs`, `CharacterStreet.cs` and `RunHome/Street.shader` handle street layers, props, joint animation, contact shadows and the gate. The sequence uses original character sheets and generated background plates. The children’s memory uses the original character and family art as reference. The phone reading and framed photo use opening assets directly.
-* `HomePanel.cs` uses one safe-area transform for input and drawing. `ShiftMenu.cs` and `ShiftProfile.cs` preserve the original 18 indices alongside four interlude checkpoints. Sound reuses existing footsteps and Workday clips. On-screen cues and prompts carry the route with sound off.
-* Editor checks live in `HomeReview.cs`, `RoadReview.cs`, `LobbyReview.cs` and `ShiftReview.cs`. The test runner and its steering inputs are excluded from Android.
+| Mode | Force door | Break free | Climb |
+| --- | --- | --- | --- |
+| Easy | 3 | 3 in 6.3 s | 7 in 12 s |
+| Medium | 4 | 5 in 4.5 s | 10 in 9 s |
+| Hard | 6 | 7 in 4.1 s | 14 in 8 s |
 
-## Current captures
+The same slots restore the wreck (16), street run (17) and society gate before the climb (18). The house uses slot 23. The internal Gate and Walk state names remain for compatibility.
 
-See the [v20 crash dream, wake and perspective run](THE_RESCUE.md#level-08--the-run-home).
+## Maintenance and validation
+
+- `HomeRun.cs` owns hazards, warning distance, tap recognition, progression, recovery and retries. `Difficulty.cs` retains the existing spacing, hit tolerances and struggle counts. `HomePanel.cs` provides the cues and maps touch and keyboard input. `HomeSequence.cs` consumes each press once across simulation substeps.
+- `RunningMan.cs` drives the 15-bone character. `RearStride.cs` is the fallback. `ChaseRoad.cs` stages the street, the turning camera and the side entrance. It reuses Chapter 08's textured attackers through `RoadCity.cs`. `HomeStage.cs` positions the four attackers, wall, foot targets, occlusion and neighbourhood. `CharacterStreet.cs` applies the wall contacts to the side-view rig.
+- In a fresh OvertimePrototype Play session, run **CLOCK OUT → Check The Run Home**. Use **Check difficulty** in another session for all lanes across all modes. The local comparison gallery is at `Builds/v27-Run-11/Review.html`.
+- **Record running preview** outputs a silent 30 fps Editor video of the wreck, early sprint, final hazards, driveway, wall and residential run. It simulates the middle section without recording it. The full review still exercises every row.
 
 ## Play Mode captures
 

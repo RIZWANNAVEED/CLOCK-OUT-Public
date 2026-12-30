@@ -1,12 +1,22 @@
 # CLOCK OUT — game design
 
+**[v29](PROJECT_STATUS.md)**
+
+Keep rain and ambient light in the opening and office. No lightning startle or thunder. Preserve audible noise lures in the lobby, maintenance route and wreck.
+
+## Batch 14 · Patrol rhythm
+
+- Engineering keeps the introductory phone lesson and Hardware's scheduled check. Approaching the third desk starts a 2.25-second patrol timer. An unoccupied guard then extends the round past the desk. Hide and wait for clearance or call as before. The guard does not know whether Ayaan is hidden. Waiting at the midpoint spawn alone does not start this round.
+- Ordinary office rounds slow at turns and pick up through the aisle. The opening guard, Rescue patrol speeds and the trolley diversion keep their authored timing. Search, attack, cover and difficulty rules still take priority.
+- Detour patrols follow different periods. Garage guards vary speed out of phase while on their rounds. Road and runner animation changes do not move collision or dodge windows. Family actors and song cues remain separate.
+
 ## Current Chapter 10 override
 
 In [The Broken Promise](THE_BROKEN_PROMISE.md), the player reads the expanded letter outside the bedroom. Continue unlocks on the last page after twenty seconds of active reading. Sang Banay Jahan starts on dismissal. During the first verse, six optional Open inputs emphasize individual gestures. The first chorus opens the door in every mode, even with no input. The family remains hidden until Ayaan breaks through. The original tragic outcome counts as completion after the credits.
 
 ## Difficulty across the ten chapters
 
-New Game offers Easy, Medium and Hard after any existing overwrite confirmation. Medium is the default and preserves v22. All three share the same story, deaths, retry locations and ending. The choice stays fixed until another new story begins. The main menu and pause screen identify the current mode.
+New Game offers Easy, Medium and Hard after any existing overwrite confirmation. Medium is the default and preserves v22. All three share the same story, deaths, retry locations and ending. In Batch 13, Pause → Difficulty saves a new preference without restarting the story. During a live challenge the pause menu shows both the active and pending modes until a safe transition. Continue uses the saved preference.
 
 Easy supports story-focused play with clearer clues, longer reaction windows, smaller puzzles and less aggressive infected. Hard asks the player to read shift records, time crossings, control cabinet noise, close the storage shutter before the distraction expires and plan more relay and bolt moves. Chapter 09 changes hazards and timing while keeping lane input responsive. Cover continues to separate the actors physically. See the [balance table and test procedure](DIFFICULTY_SYSTEM.md).
 
@@ -20,41 +30,41 @@ After the physical gate on floor 12, Ayaan finds Sana Iqbal behind conference-ro
 
 At the tree crash, memories of the promise, children and photograph precede the shock wake-up. The street run uses a rear camera with lane dodging and occasional struggles. Save Up for the society gate.
 
-## Level 08 • The Run Home
+## Chapter 09 • The Run Home
 
-A successful Level 07 tree crash leads to a 1% phone alarm, the jammed driver's door and a three-lane escape on foot. Between encounters, three memories revisit the promise Ayaan made in the morning. A failed grab or climb uses the existing capture animation. After scaling the locked gate, Ayaan walks to his house under player control. He stops outdoors. The level card does not resolve the family's fate. [Route and controls](RUN_HOME.md)
+Ayaan wakes after the Chapter 08 crash. Three memories recall his promise. The last alarm draws four infected away from the wreck. Force the jammed door, then survive a 620 m sprint with a gradual pace increase. Double-tap one arrow or swipe once to move one lane. Clear stretches restore a little energy. After the last hazard, the camera turns right with Ayaan into the society entrance. He climbs the wall beside the locked gate under pursuit. Hold Right to run through the residential street. He slows near number 27 and stops outside. The family reveal remains in Chapter 10. [Route and controls](RUN_HOME.md)
 
-## Current Editor revision • Windshield and green belt
+## Chapter 08 • The Road Home
 
-At 40 km/h or below, real nearby infected run onto the road. Up to four attach to the front of the car in succession. Each adds drag and damages the windshield. Accelerating above 40 while the engine can still overcome drag throws them off. Four grips overpower the engine. A stall ends in overrun and retry. On a successful drive the final runner hits the windshield, delaying the roadblock reveal. Ayaan avoids the truck, steers onto the green belt and hits a tree. He survives.
+At 40 km/h or below, real nearby infected run onto the road. Up to four attach to the front of the car in succession. Each adds drag and damages the windshield. Accelerating above 40 while the engine can still overcome drag throws them off. Four grips overpower the engine. A stall ends in overrun and retry. The car can also hit a crossing infected at speed. Its clothing and face persist through contact, and damage remains at the point of impact.
 
-The lift cabin uses a standing recovery with breathing, facing the doors. The maintenance sofas retain the same cover spans. Earlier v17 notes below describe the previous APK.
+The Chapter 07 ramp escape leads directly into a 60-second drive through four districts. The wet street reflects the façades, lamps and wrecks. The cockpit keeps the wheel aligned to the right-hand gauge cluster. Direct hits at speed can destroy the vehicle. The driver sees separate glass and car condition indicators.
 
-## Level 07 • The Road Home
+Checkpoint 14 starts the drive. Checkpoint 15 captures a safe midpoint. A normal failure offers a retry. At Canal Road a runner darts out from behind a parked truck. Ayaan brakes and steers left, but the runner clips the glass. The blocked carriageway forces him onto the green belt and into a tree. He survives and wakes in the wreck at the start of Chapter 09. See the [driving guide](ROAD_HOME.md).
 
-The Level 06 ramp escape leads directly to a 60-second drive. Steer through four districts, manage speed and avoid obstacles. At low speed a nearby infected can close the distance and break a side window. Ayaan can pull away. Direct hits at speed can destroy the vehicle. The driver sees separate front glass and car condition indicators. Late debris supplies any missing severe glass damage on a clean route.
-
-Checkpoint 14 starts the drive. Checkpoint 15 captures a safe midpoint. A normal failure offers a retry. At the roadblock, braking and a sharp left turn end against a barrier. Ayaan regains awareness and says “No...” before END OF LEVEL 07. No subsequent story or outcome for the family has been established. See the [driving guide](ROAD_HOME.md).
-
-## Level 06 • The Last Exit
+## Chapter 07 • The Last Exit
 
 The second lift journey still plays the basement arrival. Ayaan crosses the underground parking level on foot. Numbered bays lead to his silver car at B-12. DOWN toggles crouch. A parked car protects crouching Ayaan from the rear patrol lane. A pier gives full cover. Only the exposed gaps allow a Walker to grab him.
 
-The first start fails. The battery puzzle reserves 70 of 100 fictional units for ignition. Headlights, air conditioning, radio and cabin light draw 20, 30, 15 and 10 respectively. Failed starts consume nothing. A successful start attracts the infected. Ayaan switches off and heads right to parking security.
+Seven patrols cover the basement. Ayaan can collect loose wheel trims, aim from cover and draw nearby infected towards the noise on impact. He can also reach the gate without using any. At B-12 he discovers he has lost the key. He looks for something useful without knowing where to find it. At B-10, INSPECT opens a six-item photograph of an abandoned bag. The player must pick out the wire. At B-12 the player steers the wire along the cutaway channels, trips three catches and reaches OUT to open the car.
 
-The booth controls report a jam. Drag the horizontal and vertical sliders until the release bolt reaches the right stop. Two pins are fixed. Closing the panel retains the board and undo stack in this attempt. The motor draws the Walkers to the gate. Return left to B-12, enter and start the engine manually. The ramp and Lahore street sequence leads only to the Level 07 title, The Road Home. The earlier five-chapter outline predates these additions.
+The first start fails. The battery puzzle reserves 70 of 100 fictional units for ignition on Medium. Headlights, air conditioning, radio and cabin light draw 20, 30, 15 and 10 respectively. Failed starts consume nothing. After freeing enough reserve, route the three ignition signals to their matching sockets. A successful start attracts the infected. Ayaan switches off and heads right to parking security.
 
-## Level 05 • The Detour
+Checking the booth door reveals a card reader. Ayaan searches nearby, inspects the scattered belongings at B-14, selects the security pass from six objects and returns to swipe it. Neither inspection awards an item just for opening the image. The booth controls report a jam. Drag the horizontal and vertical sliders until the release bolt reaches the right stop. Two pins are fixed. Closing the panel retains the board and undo stack in this attempt. The motor draws the Walkers to the gate. Return left to B-12, enter and start the engine manually. The car passes in front of the booth and climbs the ramp. The Lahore street sequence leads into the playable Chapter 08, The Road Home.
 
-This revision inserts the second-floor security office after the Level 04 lift defense. The parking chapter and its endings remain future work. Ayaan traps four infected with live CCTV, a storage PA and two shutters. A fifth guards the restart console. Crossing broken glass quietly buys time to restart the elevator. Return on foot, enter the car and select B to reach the existing basement threshold.
+## Chapter 06 • The Detour
 
-## Level 04 • Powered lobby and elevator
+After the Chapter 05 lift defence, the car stalls on floor 02. Ayaan traps four infected using live CCTV, a storage PA and two shutters. Noise near the closed bay triggers staggered impacts. The four stay inside. Through the maintenance workshop a fifth infected listens for footsteps on broken glass.
 
-The scanner suffered physical damage. Lobby power, the emergency lights and elevator are live. Use DOWN to move quietly behind the sofas. Observe the gaps before crossing. The existing glass, drawer and mechanical alarm lead to the manual door override. The staircase is blocked. Repair the external elevator call circuit, call the car manually, enter, tap B and repel the attackers. Combat is exclusive to the lift. The sequence ends at the basement threshold.
+The lift's two landing sensors are out of alignment. DRIVE moves the two readings together. TRIM moves them in opposite directions. Align both with zero and restart the lift. The alarm starts the return chase. Sprint left, enter the car and press B to reach Chapter 07. See [The Detour controls](ELEVATOR_ESCAPE.md#chapter-06--the-detour).
 
-## Level 04 • Lobby Escape
+## Chapter 05 • Powered lobby and elevator
 
-The offline biometric entrance requires an emergency override. Return left to grab the service cart with UP and push it into glass using separate taps. Hide as five Walkers cross from reception. Open the reception drawer and take the fixed key. A dropped tray draws them back. Use the service bell to clear the east exit. Three timed presses wind it. A miss delays the dial without removing a success. The spring runs for four seconds before 18 seconds of ringing. The override uses the key and requires a manual walk through the door. Retry restores the lobby entrance.
+The scanner suffered physical damage. Lobby power, the emergency lights and elevator are live. Use DOWN to move quietly behind the sofas. Observe the gaps before crossing. The existing glass, drawer and mechanical alarm lead to the manual door override. The staircase is blocked. Repair the external elevator call circuit, call the car manually, enter, tap B and repel the attackers. Combat is exclusive to the lift. The lift stalls on floor 02, leading into The Detour. See [controls, modes and retry](ELEVATOR_ESCAPE.md).
+
+## Lobby escape route
+
+The offline biometric entrance requires an emergency override. Return left to grab the service cart with UP and push it into glass using separate taps. Hide as five Walkers cross from reception. Open the reception drawer and set the tray by the desk bell. Take the emergency key from the counter. The remaining keys spill and draw the Walkers back. Ayaan suggests using the emergency alarm on the wall to clear the east exit. Three timed presses wind it. A miss delays the dial without removing a success. The spring runs for four seconds before 18 seconds of ringing. The override uses the key and requires a manual walk through the door. Retry restores the lobby entrance.
 
 ## Power Failure • playable third section
 
@@ -126,12 +136,12 @@ The first clear of each level earns 100 XP and a badge, to 500 XP total. Local p
 
 ## Opening and checkpoint rules • v10
 
-The game opens on a dark CLOCK OUT poster. Lightning exposes a crowd of infected office workers, then the main menu appears. A tap skips the opening. The opening and menus leave the encounter clock stopped.
+The game opens on a dark CLOCK OUT poster. A gradual reveal exposes a crowd of infected office workers, then the main menu appears. A tap skips the opening. The opening and menus leave the encounter clock stopped.
 
 - **New Game** begins Overtime at Software. It asks before replacing a later Continue point. Previously reached locations stay available.
 - **Continue** is dimmed and ignores input until a game has started on this installation. It restores the most recently selected or reached checkpoint.
 - **Load Game** shows Software, Networks, Print Room and Meeting Suite. A first visit unlocks a checkpoint. Loading an earlier one keeps later unlocks. Crossing Networks on the long floor triggers the midpoint save. Hardware and East Wing remain parts of the continuous route.
-- **Settings** stores independent music and effects volumes, a 30 or 60 fps Android target, reduced lightning, objective hints, the side of the movement buttons, and hold or toggle Run. The game currently has storm and encounter audio without a music track.
+- **Settings** stores independent music and effects volumes, a 30 or 60 fps Android target, reduced flashes, objective hints, the side of the movement buttons, and hold or toggle Run. The ending has its own soundtrack.
 - **Quit Game** asks for confirmation. Pause offers Resume, Settings and Main Menu. Returning to the title retains the checkpoint. Resume preserves the exact live encounter.
 
 An offline local profile stores the current and furthest checkpoint. Restoring a checkpoint recreates its patrols and puzzle state at entry. Finishing Overtime leaves the Meeting Suite available until a new start or replay. Version 9 had no saved run to migrate. Campaign progression and multiple independent save slots are outside this prototype.
@@ -176,7 +186,7 @@ In the third visual pass Ayaan reacts to the Walker. He looks over his shoulder,
 
 The fourth pass keeps movement responsive while the characters turn. Ayaan checks behind him during a chase and draws his hands up when caught. On escape he reaches for the bar and steps through the door. The result is already decided when these short reactions play. Retry restores the original camera, door, controls and actor positions.
 
-The fifth pass uses body language to show the threat under the desk. Ayaan checks the handset during dialing and lowers it while the extension continues to ring. He brings his hand to his mouth and holds his breath as the Walker passes. His breathing resumes as it moves away. A distant rumble can make him flinch. These reactions are automatic and cosmetic. Thunder and breathing do not alert the Walker, consume stamina or delay input.
+The fifth pass uses body language to show the threat under the desk. Ayaan checks the handset during dialing and lowers it while the extension continues to ring. He brings his hand to his mouth and holds his breath as the Walker passes. His breathing resumes as it moves away. These reactions are automatic and cosmetic. Breathing cues do not alert the Walker, consume stamina or delay input.
 
 ## Overtime visual cues in v6
 

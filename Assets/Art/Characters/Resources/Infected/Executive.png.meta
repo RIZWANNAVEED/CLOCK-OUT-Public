@@ -1,0 +1,2782 @@
+fileFormatVersion: 2
+guid: 81c1496bddca18c46a748ca0efa4d37f
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -3358898662784683940
+    second: Executive_0
+  - first:
+      213: -6516256935633243145
+    second: Executive_1
+  - first:
+      213: 1759818878922669755
+    second: Executive_2
+  - first:
+      213: 4121550505194133055
+    second: Executive_3
+  - first:
+      213: 1141420184921787218
+    second: Executive_4
+  - first:
+      213: -6699992245002063546
+    second: Executive_5
+  - first:
+      213: 4980156572316411014
+    second: Executive_6
+  - first:
+      213: -3531414005538222131
+    second: Executive_7
+  - first:
+      213: -8273933141541587949
+    second: Executive_8
+  - first:
+      213: 5331303011993293918
+    second: Executive_9
+  - first:
+      213: -8424903546048567702
+    second: Executive_10
+  - first:
+      213: -693421132239242793
+    second: Executive_11
+  - first:
+      213: -6989949405658334253
+    second: Executive_12
+  - first:
+      213: -2675532723518779928
+    second: Executive_13
+  - first:
+      213: -8372363766040095408
+    second: Executive_14
+  - first:
+      213: -6954650592335354246
+    second: Executive_15
+  - first:
+      213: -4061220591668441538
+    second: Executive_16
+  - first:
+      213: 4042710215316486430
+    second: Executive_17
+  - first:
+      213: 7014044222779709809
+    second: Executive_18
+  - first:
+      213: 4460833808140874331
+    second: Executive_19
+  - first:
+      213: 2201308827988946467
+    second: Executive_20
+  - first:
+      213: -7186973849249799938
+    second: Executive_21
+  - first:
+      213: 2066385511026323729
+    second: Executive_22
+  - first:
+      213: -4225049842520626333
+    second: Executive_23
+  - first:
+      213: 3811673076886491377
+    second: Executive_24
+  - first:
+      213: 8612695963307458498
+    second: Executive_25
+  - first:
+      213: -6426261780150099340
+    second: Executive_26
+  - first:
+      213: -6459733243585970132
+    second: Executive_27
+  - first:
+      213: -4526861258481772623
+    second: Executive_28
+  - first:
+      213: 5412524233106414155
+    second: Executive_29
+  - first:
+      213: 5258413180066765236
+    second: Executive_30
+  - first:
+      213: 5799467184832758764
+    second: Executive_31
+  - first:
+      213: -5129921798387043726
+    second: Executive_32
+  - first:
+      213: -7473038298099492301
+    second: Executive_33
+  - first:
+      213: 1908071657755736452
+    second: Executive_34
+  - first:
+      213: 7510177405755180570
+    second: Executive_35
+  - first:
+      213: -1815702775678841250
+    second: Executive_36
+  - first:
+      213: 3195081672391480740
+    second: Executive_37
+  - first:
+      213: 2574216188869011125
+    second: Executive_38
+  - first:
+      213: -8215591951353814625
+    second: Executive_39
+  - first:
+      213: 4738248912761635153
+    second: Executive_40
+  - first:
+      213: 5604739427460732809
+    second: Executive_41
+  - first:
+      213: -4821606509037834991
+    second: Executive_42
+  - first:
+      213: -4204381722224062740
+    second: Executive_43
+  - first:
+      213: 5613479884810619379
+    second: Executive_44
+  - first:
+      213: 3123790568584111220
+    second: Executive_45
+  - first:
+      213: -5466924553496520157
+    second: Executive_46
+  - first:
+      213: 2061623881463241354
+    second: Executive_47
+  - first:
+      213: -6731052094542624247
+    second: Executive_48
+  - first:
+      213: 635255337338174503
+    second: Executive_49
+  - first:
+      213: -3156649850986422610
+    second: Executive_50
+  - first:
+      213: 6244520990740573935
+    second: Executive_51
+  - first:
+      213: -4174212020575950226
+    second: Executive_52
+  - first:
+      213: 6984785414097366447
+    second: Executive_53
+  - first:
+      213: -6740499568702566913
+    second: Executive_54
+  - first:
+      213: -8567500394329316048
+    second: Executive_55
+  - first:
+      213: -5512284083094838545
+    second: Executive_56
+  - first:
+      213: 1063567399887599509
+    second: Executive_57
+  - first:
+      213: -5983566188674944949
+    second: Executive_58
+  - first:
+      213: 8488399606747811246
+    second: Executive_59
+  - first:
+      213: 1837402631723566020
+    second: Executive_60
+  - first:
+      213: 5798484413216186186
+    second: Executive_61
+  - first:
+      213: -6888048439361733794
+    second: Executive_62
+  - first:
+      213: -7742498250540903761
+    second: Executive_63
+  - first:
+      213: -1610474785494997908
+    second: Executive_64
+  - first:
+      213: -3585301929905244348
+    second: Executive_65
+  - first:
+      213: -2563007627312420663
+    second: Executive_66
+  - first:
+      213: 5352716188355726415
+    second: Executive_67
+  - first:
+      213: 6005890704391851483
+    second: Executive_68
+  - first:
+      213: -5930939899756305048
+    second: Executive_69
+  - first:
+      213: -1478689760315135476
+    second: Executive_70
+  - first:
+      213: -2757653546342444138
+    second: Executive_71
+  - first:
+      213: 2243877746578924225
+    second: Executive_72
+  - first:
+      213: -8724759846936275272
+    second: Executive_73
+  - first:
+      213: 8983026371957553231
+    second: Executive_74
+  - first:
+      213: -8482168675030235936
+    second: Executive_75
+  - first:
+      213: 4747591798437025397
+    second: Executive_76
+  - first:
+      213: -2469620437826940379
+    second: Executive_77
+  - first:
+      213: -7596605266071443770
+    second: Executive_78
+  - first:
+      213: -5093807430162588113
+    second: Executive_79
+  - first:
+      213: 6263864893247533232
+    second: Executive_80
+  - first:
+      213: -8138902637615245090
+    second: Executive_81
+  - first:
+      213: 3956023002236613707
+    second: Executive_82
+  - first:
+      213: -8488891378353330255
+    second: Executive_83
+  - first:
+      213: 6846168034608239207
+    second: Executive_84
+  - first:
+      213: 4034413143586149787
+    second: Executive_85
+  - first:
+      213: 7551516760097917281
+    second: Executive_86
+  - first:
+      213: 4322807455779239424
+    second: Executive_87
+  - first:
+      213: 9159637420152188825
+    second: Executive_88
+  - first:
+      213: 9168459037416402403
+    second: Executive_89
+  - first:
+      213: 8470543013554246695
+    second: Executive_90
+  - first:
+      213: 6448755636734306445
+    second: Executive_91
+  - first:
+      213: 4574405991627384928
+    second: Executive_92
+  - first:
+      213: 6344766299782206891
+    second: Executive_93
+  - first:
+      213: -7272431108668346233
+    second: Executive_94
+  - first:
+      213: -4522333143725837748
+    second: Executive_95
+  - first:
+      213: 6044749541165034796
+    second: Executive_96
+  - first:
+      213: 1352528591930126639
+    second: Executive_97
+  - first:
+      213: 5005970862471478927
+    second: Executive_98
+  - first:
+      213: 7200601095565684426
+    second: Executive_99
+  - first:
+      213: 8392786158013387209
+    second: Executive_100
+  - first:
+      213: 7341167027577361573
+    second: Executive_101
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Executive_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 347
+        width: 491
+        height: 677
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c503f20667bc261d0800000000000000
+      internalID: -3358898662784683940
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Executive_1
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1011
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f3b76677da9195a0800000000000000
+      internalID: -6516256935633243145
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Executive_2
+      rect:
+        serializedVersion: 2
+        x: 440
+        y: 0
+        width: 601
+        height: 1024
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bbe363b42f12c6810800000000000000
+      internalID: 1759818878922669755
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Executive_3
+      rect:
+        serializedVersion: 2
+        x: 454
+        y: 893
+        width: 107
+        height: 123
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f369de9f850b23930800000000000000
+      internalID: 4121550505194133055
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Executive_4
+      rect:
+        serializedVersion: 2
+        x: 1014
+        y: 391
+        width: 520
+        height: 633
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 25b49b55c9327df00800000000000000
+      internalID: 1141420184921787218
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Executive_5
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 983
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 641b7ce1d88d403a0800000000000000
+      internalID: -6699992245002063546
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Executive_6
+      rect:
+        serializedVersion: 2
+        x: 982
+        y: 949
+        width: 59
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6842fba34021d1540800000000000000
+      internalID: 4980156572316411014
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Executive_7
+      rect:
+        serializedVersion: 2
+        x: 494
+        y: 942
+        width: 11
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dcf0e051ca5edfec0800000000000000
+      internalID: -3531414005538222131
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Executive_8
+      rect:
+        serializedVersion: 2
+        x: 568
+        y: 933
+        width: 17
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 314f41b15a51d2d80800000000000000
+      internalID: -8273933141541587949
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Executive_9
+      rect:
+        serializedVersion: 2
+        x: 1030
+        y: 909
+        width: 29
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e5494dbc7d79cf940800000000000000
+      internalID: 5331303011993293918
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Executive_10
+      rect:
+        serializedVersion: 2
+        x: 1044
+        y: 933
+        width: 13
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a66a8d6acdab41b80800000000000000
+      internalID: -8424903546048567702
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Executive_11
+      rect:
+        serializedVersion: 2
+        x: 996
+        y: 901
+        width: 17
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d9712577297066f0800000000000000
+      internalID: -693421132239242793
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Executive_12
+      rect:
+        serializedVersion: 2
+        x: 1006
+        y: 783
+        width: 61
+        height: 143
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3db38c5cc06befe90800000000000000
+      internalID: -6989949405658334253
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Executive_13
+      rect:
+        serializedVersion: 2
+        x: 1012
+        y: 917
+        width: 27
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8edcabdd9299edad0800000000000000
+      internalID: -2675532723518779928
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Executive_14
+      rect:
+        serializedVersion: 2
+        x: 1016
+        y: 911
+        width: 7
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 05514d273836fcb80800000000000000
+      internalID: -8372363766040095408
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Executive_15
+      rect:
+        serializedVersion: 2
+        x: 466
+        y: 867
+        width: 31
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7624e2322e1c7f90800000000000000
+      internalID: -6954650592335354246
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Executive_16
+      rect:
+        serializedVersion: 2
+        x: 998
+        y: 885
+        width: 13
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e3ec91f9365a3a7c0800000000000000
+      internalID: -4061220591668441538
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Executive_17
+      rect:
+        serializedVersion: 2
+        x: 1012
+        y: 895
+        width: 11
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e1938c985879a1830800000000000000
+      internalID: 4042710215316486430
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Executive_18
+      rect:
+        serializedVersion: 2
+        x: 504
+        y: 859
+        width: 41
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1795aa10f04e65160800000000000000
+      internalID: 7014044222779709809
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Executive_19
+      rect:
+        serializedVersion: 2
+        x: 968
+        y: 877
+        width: 27
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b523a48c6b018ed30800000000000000
+      internalID: 4460833808140874331
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Executive_20
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 836
+        width: 15
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32e663d47be9c8e10800000000000000
+      internalID: 2201308827988946467
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Executive_21
+      rect:
+        serializedVersion: 2
+        x: 484
+        y: 763
+        width: 37
+        height: 87
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef0a171cc5db24c90800000000000000
+      internalID: -7186973849249799938
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Executive_22
+      rect:
+        serializedVersion: 2
+        x: 968
+        y: 791
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 111fcb19ca64dac10800000000000000
+      internalID: 2066385511026323729
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Executive_23
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 703
+        width: 33
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 36bec32bd8b9d55c0800000000000000
+      internalID: -4225049842520626333
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Executive_24
+      rect:
+        serializedVersion: 2
+        x: 508
+        y: 733
+        width: 21
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f05db3e778c5e430800000000000000
+      internalID: 3811673076886491377
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Executive_25
+      rect:
+        serializedVersion: 2
+        x: 510
+        y: 703
+        width: 19
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2cfb16bb851768770800000000000000
+      internalID: 8612695963307458498
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Executive_26
+      rect:
+        serializedVersion: 2
+        x: 538
+        y: 702
+        width: 26
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 472eb7075f451d6a0800000000000000
+      internalID: -6426261780150099340
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Executive_27
+      rect:
+        serializedVersion: 2
+        x: 1046
+        y: 709
+        width: 11
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c20c64017da6a56a0800000000000000
+      internalID: -6459733243585970132
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Executive_28
+      rect:
+        serializedVersion: 2
+        x: 490
+        y: 659
+        width: 31
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b757b47bab5d21c0800000000000000
+      internalID: -4526861258481772623
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Executive_29
+      rect:
+        serializedVersion: 2
+        x: 1018
+        y: 615
+        width: 31
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4a508cfc162d1b40800000000000000
+      internalID: 5412524233106414155
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Executive_30
+      rect:
+        serializedVersion: 2
+        x: 525
+        y: 621
+        width: 14
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b99c105de2a9f840800000000000000
+      internalID: 5258413180066765236
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Executive_31
+      rect:
+        serializedVersion: 2
+        x: 1046
+        y: 617
+        width: 9
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce3cd7e7da8db7050800000000000000
+      internalID: 5799467184832758764
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Executive_32
+      rect:
+        serializedVersion: 2
+        x: 1050
+        y: 627
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2727b99cd4bdec8b0800000000000000
+      internalID: -5129921798387043726
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Executive_33
+      rect:
+        serializedVersion: 2
+        x: 488
+        y: 595
+        width: 13
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33ad3e0034f6a4890800000000000000
+      internalID: -7473038298099492301
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Executive_34
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 605
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48975863015da7a10800000000000000
+      internalID: 1908071657755736452
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Executive_35
+      rect:
+        serializedVersion: 2
+        x: 998
+        y: 559
+        width: 25
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a16c3365f82893860800000000000000
+      internalID: 7510177405755180570
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Executive_36
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 545
+        width: 65
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e5ec8fd02f35dc6e0800000000000000
+      internalID: -1815702775678841250
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Executive_37
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 583
+        width: 6
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a5514f4ad5375c20800000000000000
+      internalID: 3195081672391480740
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Executive_38
+      rect:
+        serializedVersion: 2
+        x: 484
+        y: 572
+        width: 19
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b6e8982cf379b320800000000000000
+      internalID: 2574216188869011125
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Executive_39
+      rect:
+        serializedVersion: 2
+        x: 498
+        y: 547
+        width: 15
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f916ff7f5aa5cfd80800000000000000
+      internalID: -8215591951353814625
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Executive_40
+      rect:
+        serializedVersion: 2
+        x: 579
+        y: 561
+        width: 28
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 151c9862844a1c140800000000000000
+      internalID: 4738248912761635153
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Executive_41
+      rect:
+        serializedVersion: 2
+        x: 280
+        y: 489
+        width: 71
+        height: 71
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9875c6860d808cd40800000000000000
+      internalID: 5604739427460732809
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Executive_42
+      rect:
+        serializedVersion: 2
+        x: 380
+        y: 537
+        width: 19
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11da61e0d66361db0800000000000000
+      internalID: -4821606509037834991
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Executive_43
+      rect:
+        serializedVersion: 2
+        x: 470
+        y: 543
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cee80b2791907a5c0800000000000000
+      internalID: -4204381722224062740
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Executive_44
+      rect:
+        serializedVersion: 2
+        x: 980
+        y: 551
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f900f7b63617ed40800000000000000
+      internalID: 5613479884810619379
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Executive_45
+      rect:
+        serializedVersion: 2
+        x: 360
+        y: 530
+        width: 11
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 474eb29b8fee95b20800000000000000
+      internalID: 3123790568584111220
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Executive_46
+      rect:
+        serializedVersion: 2
+        x: 474
+        y: 475
+        width: 33
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32a9af665159124b0800000000000000
+      internalID: -5466924553496520157
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Executive_47
+      rect:
+        serializedVersion: 2
+        x: 584
+        y: 529
+        width: 11
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a8a141b4ffb5c9c10800000000000000
+      internalID: 2061623881463241354
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Executive_48
+      rect:
+        serializedVersion: 2
+        x: 594
+        y: 517
+        width: 15
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 90a432c58cf7692a0800000000000000
+      internalID: -6731052094542624247
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Executive_49
+      rect:
+        serializedVersion: 2
+        x: 1136
+        y: 519
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 72c76b31d51e0d800800000000000000
+      internalID: 635255337338174503
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Executive_50
+      rect:
+        serializedVersion: 2
+        x: 1364
+        y: 501
+        width: 75
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eae1aa76fa35134d0800000000000000
+      internalID: -3156649850986422610
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Executive_51
+      rect:
+        serializedVersion: 2
+        x: 82
+        y: 0
+        width: 351
+        height: 518
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: feeef8591cef8a650800000000000000
+      internalID: 6244520990740573935
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Executive_52
+      rect:
+        serializedVersion: 2
+        x: 84
+        y: 511
+        width: 19
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e6aa76088483216c0800000000000000
+      internalID: -4174212020575950226
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Executive_53
+      rect:
+        serializedVersion: 2
+        x: 602
+        y: 0
+        width: 335
+        height: 514
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fad6a9fb351fee060800000000000000
+      internalID: 6984785414097366447
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Executive_54
+      rect:
+        serializedVersion: 2
+        x: 846
+        y: 491
+        width: 61
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ffd4fceda5fe472a0800000000000000
+      internalID: -6740499568702566913
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Executive_55
+      rect:
+        serializedVersion: 2
+        x: 1052
+        y: 0
+        width: 461
+        height: 513
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0356bfea8cf1a1980800000000000000
+      internalID: -8567500394329316048
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Executive_56
+      rect:
+        serializedVersion: 2
+        x: 1098
+        y: 495
+        width: 45
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe2a71ee4de6083b0800000000000000
+      internalID: -5512284083094838545
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Executive_57
+      rect:
+        serializedVersion: 2
+        x: 1438
+        y: 475
+        width: 37
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5977cf84aec82ce00800000000000000
+      internalID: 1063567399887599509
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Executive_58
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 465
+        width: 19
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b40fdf1f04a16fca0800000000000000
+      internalID: -5983566188674944949
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Executive_59
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 475
+        width: 19
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eadc4c7087adcc570800000000000000
+      internalID: 8488399606747811246
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Executive_60
+      rect:
+        serializedVersion: 2
+        x: 602
+        y: 478
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c3404565f3cf7910800000000000000
+      internalID: 1837402631723566020
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Executive_61
+      rect:
+        serializedVersion: 2
+        x: 922
+        y: 439
+        width: 37
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a4fd3652ada587050800000000000000
+      internalID: 5798484413216186186
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Executive_62
+      rect:
+        serializedVersion: 2
+        x: 1082
+        y: 471
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e5bf828507cb860a0800000000000000
+      internalID: -6888048439361733794
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Executive_63
+      rect:
+        serializedVersion: 2
+        x: 1468
+        y: 479
+        width: 11
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa21d66dcde1d8490800000000000000
+      internalID: -7742498250540903761
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Executive_64
+      rect:
+        serializedVersion: 2
+        x: 84
+        y: 443
+        width: 45
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c64e8da17b176a9e0800000000000000
+      internalID: -1610474785494997908
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Executive_65
+      rect:
+        serializedVersion: 2
+        x: 478
+        y: 423
+        width: 33
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 447b977f3e27e3ec0800000000000000
+      internalID: -3585301929905244348
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Executive_66
+      rect:
+        serializedVersion: 2
+        x: 488
+        y: 447
+        width: 10
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c82d61742e5e6cd0800000000000000
+      internalID: -2563007627312420663
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Executive_67
+      rect:
+        serializedVersion: 2
+        x: 70
+        y: 407
+        width: 25
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4c0d6e630ba84a40800000000000000
+      internalID: 5352716188355726415
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Executive_68
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 431
+        width: 11
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bddc81b66c5395350800000000000000
+      internalID: 6005890704391851483
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Executive_69
+      rect:
+        serializedVersion: 2
+        x: 1030
+        y: 415
+        width: 9
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 865a5daa59111bda0800000000000000
+      internalID: -5930939899756305048
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Executive_70
+      rect:
+        serializedVersion: 2
+        x: 415
+        y: 394
+        width: 32
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c0aa8675f73aa7be0800000000000000
+      internalID: -1478689760315135476
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Executive_71
+      rect:
+        serializedVersion: 2
+        x: 1486
+        y: 399
+        width: 21
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69399a4d5b8dab9d0800000000000000
+      internalID: -2757653546342444138
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Executive_72
+      rect:
+        serializedVersion: 2
+        x: 420
+        y: 375
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c2ad340cead32f10800000000000000
+      internalID: 2243877746578924225
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Executive_73
+      rect:
+        serializedVersion: 2
+        x: 464
+        y: 313
+        width: 59
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b695cc152d6be680800000000000000
+      internalID: -8724759846936275272
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Executive_74
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 350
+        width: 17
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f48fe7424ee1aac70800000000000000
+      internalID: 8983026371957553231
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Executive_75
+      rect:
+        serializedVersion: 2
+        x: 518
+        y: 339
+        width: 15
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e480efc788494a80800000000000000
+      internalID: -8482168675030235936
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Executive_76
+      rect:
+        serializedVersion: 2
+        x: 1046
+        y: 317
+        width: 45
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 576956c3695d2e140800000000000000
+      internalID: 4747591798437025397
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Executive_77
+      rect:
+        serializedVersion: 2
+        x: 1072
+        y: 325
+        width: 19
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 522d741eb452abdd0800000000000000
+      internalID: -2469620437826940379
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Executive_78
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 198
+        width: 135
+        height: 146
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c623f052cf639690800000000000000
+      internalID: -7596605266071443770
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Executive_79
+      rect:
+        serializedVersion: 2
+        x: 968
+        y: 279
+        width: 19
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f2ed9e261292f49b0800000000000000
+      internalID: -5093807430162588113
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Executive_80
+      rect:
+        serializedVersion: 2
+        x: 1040
+        y: 255
+        width: 31
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b03f0bdee7bde650800000000000000
+      internalID: 6263864893247533232
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Executive_81
+      rect:
+        serializedVersion: 2
+        x: 1470
+        y: 295
+        width: 53
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed8147f3c2fcc0f80800000000000000
+      internalID: -8138902637615245090
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Executive_82
+      rect:
+        serializedVersion: 2
+        x: 36
+        y: 187
+        width: 73
+        height: 81
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b44769be5fd96e630800000000000000
+      internalID: 3956023002236613707
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Executive_83
+      rect:
+        serializedVersion: 2
+        x: 934
+        y: 243
+        width: 25
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b7af587446613a80800000000000000
+      internalID: -8488891378353330255
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Executive_84
+      rect:
+        serializedVersion: 2
+        x: 1022
+        y: 232
+        width: 15
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 762557f0e89720f50800000000000000
+      internalID: 6846168034608239207
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Executive_85
+      rect:
+        serializedVersion: 2
+        x: 1030
+        y: 221
+        width: 19
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b959e9cf06d1df730800000000000000
+      internalID: 4034413143586149787
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Executive_86
+      rect:
+        serializedVersion: 2
+        x: 38
+        y: 199
+        width: 15
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1698b01db706cc860800000000000000
+      internalID: 7551516760097917281
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Executive_87
+      rect:
+        serializedVersion: 2
+        x: 982
+        y: 191
+        width: 27
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 006b1225a72bdfb30800000000000000
+      internalID: 4322807455779239424
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Executive_88
+      rect:
+        serializedVersion: 2
+        x: 1022
+        y: 195
+        width: 27
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99feb8b24b19d1f70800000000000000
+      internalID: 9159637420152188825
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Executive_89
+      rect:
+        serializedVersion: 2
+        x: 502
+        y: 179
+        width: 13
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3edaceefae8ec3f70800000000000000
+      internalID: 9168459037416402403
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Executive_90
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 50
+        width: 51
+        height: 112
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7245191fdf96d8570800000000000000
+      internalID: 8470543013554246695
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Executive_91
+      rect:
+        serializedVersion: 2
+        x: 46
+        y: 158
+        width: 35
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d88a8daa5159e7950800000000000000
+      internalID: 6448755636734306445
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Executive_92
+      rect:
+        serializedVersion: 2
+        x: 990
+        y: 143
+        width: 21
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0686e5d530e8b7f30800000000000000
+      internalID: 4574405991627384928
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Executive_93
+      rect:
+        serializedVersion: 2
+        x: 60
+        y: 101
+        width: 45
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba5536965532d0850800000000000000
+      internalID: 6344766299782206891
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Executive_94
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 131
+        width: 29
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 780b25a0072231b90800000000000000
+      internalID: -7272431108668346233
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Executive_95
+      rect:
+        serializedVersion: 2
+        x: 566
+        y: 127
+        width: 11
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c42fe3457f17d31c0800000000000000
+      internalID: -4522333143725837748
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Executive_96
+      rect:
+        serializedVersion: 2
+        x: 119
+        y: 117
+        width: 8
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c2de8556ea343e350800000000000000
+      internalID: 6044749541165034796
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Executive_97
+      rect:
+        serializedVersion: 2
+        x: 578
+        y: 101
+        width: 9
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f21fd8e969525c210800000000000000
+      internalID: 1352528591930126639
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Executive_98
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 65
+        width: 13
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f8e71950af7c87540800000000000000
+      internalID: 5005970862471478927
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Executive_99
+      rect:
+        serializedVersion: 2
+        x: 76
+        y: 76
+        width: 26
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ace2b76cb8cade360800000000000000
+      internalID: 7200601095565684426
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Executive_100
+      rect:
+        serializedVersion: 2
+        x: 998
+        y: 69
+        width: 11
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c114383b8a297470800000000000000
+      internalID: 8392786158013387209
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Executive_101
+      rect:
+        serializedVersion: 2
+        x: 54
+        y: 35
+        width: 17
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a41f83348011e560800000000000000
+      internalID: 7341167027577361573
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    customData:
+    physicsShape: []
+    bones: []
+    spriteID:
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Executive_0: -3358898662784683940
+      Executive_1: -6516256935633243145
+      Executive_10: -8424903546048567702
+      Executive_100: 8392786158013387209
+      Executive_101: 7341167027577361573
+      Executive_11: -693421132239242793
+      Executive_12: -6989949405658334253
+      Executive_13: -2675532723518779928
+      Executive_14: -8372363766040095408
+      Executive_15: -6954650592335354246
+      Executive_16: -4061220591668441538
+      Executive_17: 4042710215316486430
+      Executive_18: 7014044222779709809
+      Executive_19: 4460833808140874331
+      Executive_2: 1759818878922669755
+      Executive_20: 2201308827988946467
+      Executive_21: -7186973849249799938
+      Executive_22: 2066385511026323729
+      Executive_23: -4225049842520626333
+      Executive_24: 3811673076886491377
+      Executive_25: 8612695963307458498
+      Executive_26: -6426261780150099340
+      Executive_27: -6459733243585970132
+      Executive_28: -4526861258481772623
+      Executive_29: 5412524233106414155
+      Executive_3: 4121550505194133055
+      Executive_30: 5258413180066765236
+      Executive_31: 5799467184832758764
+      Executive_32: -5129921798387043726
+      Executive_33: -7473038298099492301
+      Executive_34: 1908071657755736452
+      Executive_35: 7510177405755180570
+      Executive_36: -1815702775678841250
+      Executive_37: 3195081672391480740
+      Executive_38: 2574216188869011125
+      Executive_39: -8215591951353814625
+      Executive_4: 1141420184921787218
+      Executive_40: 4738248912761635153
+      Executive_41: 5604739427460732809
+      Executive_42: -4821606509037834991
+      Executive_43: -4204381722224062740
+      Executive_44: 5613479884810619379
+      Executive_45: 3123790568584111220
+      Executive_46: -5466924553496520157
+      Executive_47: 2061623881463241354
+      Executive_48: -6731052094542624247
+      Executive_49: 635255337338174503
+      Executive_5: -6699992245002063546
+      Executive_50: -3156649850986422610
+      Executive_51: 6244520990740573935
+      Executive_52: -4174212020575950226
+      Executive_53: 6984785414097366447
+      Executive_54: -6740499568702566913
+      Executive_55: -8567500394329316048
+      Executive_56: -5512284083094838545
+      Executive_57: 1063567399887599509
+      Executive_58: -5983566188674944949
+      Executive_59: 8488399606747811246
+      Executive_6: 4980156572316411014
+      Executive_60: 1837402631723566020
+      Executive_61: 5798484413216186186
+      Executive_62: -6888048439361733794
+      Executive_63: -7742498250540903761
+      Executive_64: -1610474785494997908
+      Executive_65: -3585301929905244348
+      Executive_66: -2563007627312420663
+      Executive_67: 5352716188355726415
+      Executive_68: 6005890704391851483
+      Executive_69: -5930939899756305048
+      Executive_7: -3531414005538222131
+      Executive_70: -1478689760315135476
+      Executive_71: -2757653546342444138
+      Executive_72: 2243877746578924225
+      Executive_73: -8724759846936275272
+      Executive_74: 8983026371957553231
+      Executive_75: -8482168675030235936
+      Executive_76: 4747591798437025397
+      Executive_77: -2469620437826940379
+      Executive_78: -7596605266071443770
+      Executive_79: -5093807430162588113
+      Executive_8: -8273933141541587949
+      Executive_80: 6263864893247533232
+      Executive_81: -8138902637615245090
+      Executive_82: 3956023002236613707
+      Executive_83: -8488891378353330255
+      Executive_84: 6846168034608239207
+      Executive_85: 4034413143586149787
+      Executive_86: 7551516760097917281
+      Executive_87: 4322807455779239424
+      Executive_88: 9159637420152188825
+      Executive_89: 9168459037416402403
+      Executive_9: 5331303011993293918
+      Executive_90: 8470543013554246695
+      Executive_91: 6448755636734306445
+      Executive_92: 4574405991627384928
+      Executive_93: 6344766299782206891
+      Executive_94: -7272431108668346233
+      Executive_95: -4522333143725837748
+      Executive_96: 6044749541165034796
+      Executive_97: 1352528591930126639
+      Executive_98: 5005970862471478927
+      Executive_99: 7200601095565684426
+  mipmapLimitGroupName:
+  pSDRemoveMatte: 0
+  userData:
+  assetBundleName:
+  assetBundleVariant:

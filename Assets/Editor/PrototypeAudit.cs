@@ -106,7 +106,7 @@ namespace ClockOut.Editor
                         // Warm the target with ordinary gameplay commands. Keep setup out of the timed samples.
                         for (int bay = 0; bay <= target; bay++)
                         {
-                            float desk = game.Section == OfficeEncounter.Area.PrintRoom ? .08f :
+                            float desk = !game.Engineering ? OfficeEncounter.Station(1) :
                                 OfficeEncounter.Desk + bay * OfficeEncounter.Span;
                             for (int j = 0; j < 700 && Mathf.Abs(desk - game.Player) > .07f; j++)
                                 room.Advance(dt, new OfficeHud.Commands { Move = desk > game.Player ? 1 : -1 });

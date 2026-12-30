@@ -8,7 +8,8 @@ namespace ClockOut
     sealed partial class AccessDisplay
     {
         Texture2D liftParts;
-        readonly Sprite[] parts=new Sprite[9];
+        readonly Sprite[] parts=new Sprite[10];
+        SpriteRenderer bank,basementKey;
         readonly float[] levers=new float[9];
         SpriteRenderer stairs,entry,hall,interior,basement,leftDoor,rightDoor,button;
         int lastHits,lastButtons;
@@ -25,7 +26,7 @@ namespace ClockOut
             }
             return parts[i];
         }
-        void ReleaseLift(){if(officePlate)Object.Destroy(officePlate);foreach(var p in parts)if(p)Object.Destroy(p);}
+        void ReleaseLift(){ReleaseEast();foreach(var p in parts)if(p)Object.Destroy(p);}
         void PrepareLift(OfficeEncounter g)
         {
             ResetParking();
@@ -55,6 +56,21 @@ namespace ClockOut
                 entry=Make("Office return door",parts[8],-6.58f,-.68f,43);
                 entry.transform.localScale=new Vector3(1,10.9f/parts[8].bounds.size.y,1);
                 interior=Make("Lift interior",Plate("Cabin",6),0,-.65f,59);
+                // Reuse the brass column from the reverse angle, inside the left jamb.
+                var cabin=interior.sprite.texture;
+                parts[9]=Sprite.Create(cabin,new Rect(cabin.width*.272f,cabin.height*.37f,
+                    cabin.width*.049f,cabin.height*.395f),Vector2.one*.5f,cabin.width/7.9f,0,SpriteMeshType.FullRect);
+                bank=Make("Cabin controls",parts[9],BankX,ButtonY+.48f,49);
+                basementKey=Make("Basement key",art[9],BankX,ButtonY,50);
+                basementKey.transform.localScale=new Vector3(5.6f,5.6f,1);
+                var mark=new GameObject("B").AddComponent<TextMesh>();
+                mark.transform.SetParent(bank.transform,false);
+                mark.transform.localPosition=new Vector3(0,-.48f,0);
+                mark.font=Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+                mark.anchor=TextAnchor.MiddleCenter;mark.fontStyle=FontStyle.Bold;
+                mark.text="B";mark.fontSize=48;mark.characterSize=.049f;mark.color=ink;
+                var face=mark.GetComponent<MeshRenderer>();
+                face.sharedMaterial=mark.font.material;face.sortingOrder=51;
                 basement=Make("Basement threshold",Plate("BasementThreshold",5),0,-.95f,80);
                 leftDoor=Make("Lift L",PartSprite(1),4,-1.34f,54);
                 rightDoor=Make("Lift R",PartSprite(1),5,-1.34f,54);
@@ -69,6 +85,10 @@ namespace ClockOut
         }
         public void LiftSort(OfficeEncounter g,CharacterMotion player,CharacterMotion walker)
         {
+            bool showBank=g.Parking==null && g.Floor==null && g.Phase>=LiftPhase.Enter && g.Phase<=LiftPhase.Closing;
+            if(bank.gameObject.activeSelf!=showBank)bank.gameObject.SetActive(showBank);
+            basementKey.enabled=showBank;
+            basementKey.color=g.Buttons>0?Color.Lerp(amber,new Color(1,.53f,.12f),g.Strike):paper;
             if(g.Parking!=null){GarageSort(g,player,walker);return;}
             if(g.Floor!=null){interior.enabled=basement.enabled=false;EastSort(g,player,walker);return;}
             if(east && east.activeSelf && !(g.Phase==LiftPhase.Descend && !g.Returned && g.Age>13))east.SetActive(false);
@@ -90,8 +110,9 @@ namespace ClockOut
                     east.SetActive(true);
                     interior.enabled=false;
                     leftDoor.sortingOrder=rightDoor.sortingOrder=69;
-                    player.transform.localScale=Vector3.one;
-                    player.transform.position=new Vector3(0,-3.335f,0);
+                    float landing=SmoothStep(0,1,InverseLerp(.48f,1,g.Doors));
+                    player.transform.localScale=Vector3.one*Lerp(.934f,1,landing);
+                    player.transform.position=new Vector3(0,Lerp(-2.91f,-3.335f,landing),0);
                 }
                 else
                 {
@@ -100,7 +121,7 @@ namespace ClockOut
                     player.transform.position=new Vector3(5.48f-frame,-4.03f,0);
                 }
             }
-            if(!cabin)player.transform.position=new Vector3(g.Player,-3.115f+(g.Inside?.18f:0),0);
+            if(!cabin)player.transform.position=new Vector3(g.Player,g.LiftFeet,0);
             for(int i=0;i<5;i++)
             {
                 var w=i==0?walker:extra[i-1];
@@ -116,12 +137,20 @@ namespace ClockOut
         }
         void LiftAudio(OfficeEncounter g)
         {
+            if(bell && bell.isPlaying)bell.Stop();
             if(g.Outcome!=Result.Playing)return;
             if(g.Parking!=null){ParkingAudio(g.Parking);return;}
             if(g.Floor!=null)
             {
                 var f=g.Floor;
-                if(f.Cue!=0){fx.PlayOneShot(f.Cue switch{1=>roller,2=>bell.clip,3=>glass,4=>bell.clip,_=>latch},.48f);f.Cue=0;}
+                if(f.Cue!=0)
+                {
+                    if(f.Cue==6 && g.Elapsed>=nextSound)
+                    {fx.PlayOneShot(growl,.21f);nextSound=g.Elapsed+2.7f;}
+                    fx.PlayOneShot(f.Cue switch{1=>roller,2=>bell.clip,3=>glass,4=>click,6=>clang,_=>latch},
+                        f.Cue switch{3=>.22f,6=>.32f,7=>.16f,_=>.48f});
+                    f.Cue=0;
+                }
                 return;
             }
             if(g.Phase==LiftPhase.Descend && !g.Returned && g.Age>=5 && lastButtons!=-1){fx.PlayOneShot(clang);lastButtons=-1;}
@@ -132,9 +161,9 @@ namespace ClockOut
                 {
                     case LiftPhase.Fault:fx.PlayOneShot(Resources.Load<AudioClip>("Workday/Disconnect"));break;
                     case LiftPhase.Ready:fx.PlayOneShot(click);break;
-                    case LiftPhase.Enter:fx.PlayOneShot(Resources.Load<AudioClip>("Workday/Buzz"));fx.PlayOneShot(roller);break;
-                    case LiftPhase.Closing:fx.PlayOneShot(latch);fx.PlayOneShot(clang);break;
-                    case LiftPhase.Descend:fx.PlayOneShot(fall);fx.PlayOneShot(breath);fx.PlayOneShot(roller);break;
+                    case LiftPhase.Enter:fx.PlayOneShot(roller,.3f);break;
+                    case LiftPhase.Closing:fx.PlayOneShot(latch,.45f);break;
+                    case LiftPhase.Descend:fx.PlayOneShot(fall);fx.PlayOneShot(breath);fx.PlayOneShot(roller,.25f);break;
                     default:fx.PlayOneShot(click);break;
                 }
             }
@@ -150,13 +179,14 @@ namespace ClockOut
         public static Rect RelayRect(int i)=>i==10?new Rect(252,621,196,81):i==9?new Rect(469,621,212,81):new Rect(80+201*(i%3),112+166*(i/3),191,157);
         void RelayPanel(OfficeEncounter g)
         {
-            int count=0;
+            int count=0,footprint=g.Relays.HintFootprint;
             for(int i=0;i<9;i++)
             {
                 var r=RelayRect(i);
                 bool on=(g.Relays.Bits&(1<<i))!=0;
                 if(on)count++;
                 levers[i]=MoveTowards(levers[i],on?1:0,Time.unscaledDeltaTime*7);
+                if((footprint&(1<<i))!=0)Fill(new Rect(r.x-4,r.y-4,r.width+8,r.height+8),amber,10);
                 Fill(r,steel,8);
                 GUI.DrawTextureWithTexCoords(new Rect(r.x+8,r.y+10,128,134),liftParts,PartUV(2));
                 Fill(new Rect(r.x+40,r.y+87-52*levers[i],65,23),Color.gray,4);
@@ -185,16 +215,6 @@ namespace ClockOut
                 Fill(dial,ink,6);
                 TextAt(dial,floor==0?"B — BASEMENT":floor.ToString("00"),27,amber);
                 if(g.Phase==LiftPhase.Descend && !g.Returned && g.Age>=5){var fault=new Rect(310,120,426,74);Fill(fault,ink,7);TextAt(fault,"02 — SYSTEM FAULT",33,red);}
-                if(g.Phase==LiftPhase.BasementButton)
-                {
-                    Fill(new Rect(54,200,298,340),steel,12);
-                    for(int i=0;i<6;i++)
-                    {
-                        var r=new Rect(75+i%2*136,219+i/2*104,114,91);
-                        Fill(r,i==5 && g.Buttons>0?amber:ink,36);
-                        TextAt(r,i==5?"B":(12-i).ToString(),37,i==5 && g.Buttons>0?ink:paper);
-                    }
-                }
                 if(g.Phase==LiftPhase.Fault && g.Panel==View.Closed)
                 {
                     Fill(new Rect(352,291,321,60),ink,8);
@@ -211,7 +231,8 @@ namespace ClockOut
             {
                 var c=GUI.color;
                 GUI.color=new Color(1,1,1,g.Opacity);
-                var sub=new Rect(277,g.Lobby?184:578,886,86);
+                bool crossing=g.Floor==null && g.InLiftArea && g.Phase<=LiftPhase.BasementButton;
+                var sub=new Rect(277,g.Lobby?184:crossing?207:578,886,86);
                 if(g.Floor!=null)sub=g.Floor.Modal?new Rect(312,553,816,73):new Rect(354,657,732,67);
                 if(g.Panel!=View.Closed)sub=new Rect(OnLeft(g)?778:21,510,641,126);
                 Fill(sub,new Color(.012f,.018f,.024f,.83f),10);

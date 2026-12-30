@@ -51,6 +51,50 @@ namespace ClockOut
             Menu = new ShiftMenu(this, runtime.transform, profile, sound);
         }
 
+        // Keep the resume preference separate from the tuning used by a live challenge.
+        bool queuedDifficulty;
+        internal bool CanRetune
+        {
+            get
+            {
+                if(Finale!=null)return true;
+                if(Home!=null)return Home.State is HomeRun.Beat.Blackout or HomeRun.Beat.Memory or
+                    HomeRun.Beat.Wake or HomeRun.Beat.Wreck or HomeRun.Beat.Exit or HomeRun.Beat.Gate or HomeRun.Beat.Walk or HomeRun.Beat.Outside;
+                if(Rescue!=null)return Rescue.State is RescueRun.Beat.GlassRoom or RescueRun.Beat.Rescue or
+                    RescueRun.Beat.Briefing or RescueRun.Beat.Goodbye || Rescue.State==RescueRun.Beat.Escort && Rescue.BothLow;
+                if(Game==null || Game.Road!=null || Game.Outcome!=OfficeEncounter.Result.Playing ||
+                    Game.Panel!=OfficeEncounter.View.Closed || Game.Busy || Game.Chase)return false;
+                if(Game.Parking!=null)return Game.Parking.Free && Game.Parking.InCover;
+                if(Game.Floor!=null)return !Game.Floor.Modal && Game.Floor.Cover;
+                if(Game.InLiftArea)return Game.Phase is OfficeEncounter.LiftPhase.Landing or OfficeEncounter.LiftPhase.Ready;
+                return !Game.Timed && Game.Turn==0 && !Game.Gripping && (Game.Broken || Game.Pushes==0) && !Game.Ringing && !Game.Luring;
+            }
+        }
+
+        internal void RequestDifficulty(GameDifficulty mode)
+        {
+            profile.difficulty=mode.ToString();
+            profile.Save();
+            queuedDifficulty=mode!=Difficulty.Mode;
+            ApplyWhenSafe();
+        }
+
+        void ApplyWhenSafe()
+        {
+            if(!queuedDifficulty || !CanRetune)return;
+            ApplyQueuedDifficulty();
+            if(Home!=null && Home.Metres>=HomeRun.Length)Home.Index=HomeRun.RowCount;
+            if(Finale==null && Home==null && Rescue==null)
+                Game.RetuneUnstarted(circuitSeconds,trolleyPresses);
+        }
+
+        void ApplyQueuedDifficulty()
+        {
+            if(!queuedDifficulty)return;
+            Difficulty.Use(profile.Mode);
+            queuedDifficulty=false;
+        }
+
         public void ApplySettings()
         {
             hud.Apply(profile);
@@ -72,6 +116,7 @@ namespace ClockOut
 
         public void LoadCheckpoint(int index)
         {
+            queuedDifficulty=false;
             Difficulty.Use(profile.Mode);
             saving = true;
             if(index>=Campaign.House){BeginFinale(index);return;}
@@ -91,6 +136,7 @@ namespace ClockOut
 
         internal void BeginMorning()
         {
+            queuedDifficulty=false;
             saving=false;
             Restart();
         }
@@ -123,6 +169,7 @@ namespace ClockOut
 
         void StartSection(OfficeEncounter.Area section, bool checkpoint,bool retryBox=false,int detour=0)
         {
+            ApplyQueuedDifficulty();
             ReleaseFinale();ReleaseRescue();ReleaseHome();
             ReleaseRoad();
             Game = new OfficeEncounter(section, checkpoint,profile,retryBox){Limit=circuitSeconds*Tuning.TimeBudget,RequiredPushes=Tuning.Trolley(trolleyPresses)};
@@ -134,6 +181,7 @@ namespace ClockOut
             if (saving) profile.Reach(detour>0?detour:Game.InLiftArea?(checkpoint?7:6):Game.Engineering ? (checkpoint ? 2 : 1) : (int)section + 2);
             wings.Enter(Game);
             floor.Enter(Game);
+            door.SelectView(Game);
             endAge = 0;
             door.Present(0);
             Present(0);
@@ -157,6 +205,7 @@ namespace ClockOut
         public void BeginReview(bool poster = false)
         {
             saving = false;
+            queuedDifficulty=false;
             profile = poster ? ShiftProfile.ReadReview() : new ShiftProfile();
             Difficulty.Use(profile.Mode);
             ApplySettings();
@@ -182,6 +231,7 @@ namespace ClockOut
 #endif
             if (Menu.Visible) { Menu.Update(); return; }
             if (Time.deltaTime <= 0) return;
+            ApplyWhenSafe();
             if(Finale!=null){FinaleFrame(Time.deltaTime,finalePanel.Read(Finale));return;}
             if(Rescue!=null){RescueFrame(Time.deltaTime,rescuePanel.Read(Rescue));return;}
             if(Home!=null){HomeFrame(Time.deltaTime,homePanel.Read(Home));return;}
@@ -280,9 +330,11 @@ namespace ClockOut
             {
                 var patrol = Game.Patrols[i];
                 var actor = (Game.Lobby || Game.InLiftArea) && i>0 ? access.LobbyActor(i,walker,wings.SecondWalker) : i == 0 ? walker : Game.Engineering ? floor.WalkerAt(i) : wings.SecondWalker;
+                actor.Role=WalkerCast.Office(Game,i);
                 float gap = Mathf.Abs(Game.Player - patrol.X);
                 // Offscreen AI stays live. Warm up the rig before it enters the camera.
-                if (Game.Engineering && i > 0 && gap > 13)
+                if (Game.Engineering && i > 0 && gap > 13 ||
+                    Game.Parking!=null && i>0 && Mathf.Abs(patrol.X-Game.Parking.CameraX)>13)
                 {
                     if (actor.gameObject.activeSelf) actor.gameObject.SetActive(false);
                     continue;
@@ -294,7 +346,7 @@ namespace ClockOut
                     volume = Mathf.Max(volume, Mathf.Lerp(.56f, 0, gap / 10));
             }
             if(Game.InLiftArea)access.LiftSort(Game,player,walker);
-            if(Game.Lobby)access.DepthSort(Game,player,walker);
+            if(Game.Lobby)access.DepthSort(Game,player,walker,age);
             return volume;
         }
 

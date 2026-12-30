@@ -8,12 +8,13 @@ namespace ClockOut
         RoadCity city;
         RoadCockpit cockpit;
         AudioSource driveFX;
-        AudioClip roadImpact,window,grip,shatter,breath;
+        AudioClip roadImpact,window,grip,shatter,breath,skid;
         double balance;
         string halfway;
         int renderedFrame;
         void BeginRoad(int checkpoint)
         {
+            ApplyQueuedDifficulty();
             ReleaseRescue();ReleaseHome();
             var run=new RoadRun();
             if(checkpoint==15 && !string.IsNullOrEmpty(halfway))
@@ -37,6 +38,7 @@ namespace ClockOut
                 grip=Resources.Load<AudioClip>("Workday/Growl");
                 shatter=Resources.Load<AudioClip>("Workday/Glass");
                 breath=Resources.Load<AudioClip>("Workday/Breath");
+                skid=BrakeSlip();
             }
             driveFX.Stop();
             if(saving)profile.Reach(run.Checkpoint);
@@ -48,6 +50,30 @@ namespace ClockOut
             if(city==null)return;
             city.Dispose();city=null;cockpit=null;
             if(driveFX)Destroy(driveFX);
+            if(skid)Destroy(skid);
+        }
+
+        // Wet tyre chatter between brake application and the glass impact.
+        // Synthesize once, outside the fixed-step driving loop.
+        static AudioClip BrakeSlip()
+        {
+            const int hz=22050;
+            var samples=new float[hz*7/10];
+            float phase=0,residue=0;
+            var random=new System.Random(34);
+            for(int i=0;i<samples.Length;i++)
+            {
+                float t=(float)i/hz;
+                float hiss=(float)random.NextDouble()*2-1;
+                residue+=.17f*(hiss-residue);
+                float load=SmoothStep(0,1,t*18)*(1-SmoothStep(0,1,(t-.26f)/.43f));
+                phase+=2*PI*(703+119*load-155*t+23*Sin(71*t)+84*residue)/hz;
+                samples[i]=load*(.58f*residue+.06f*hiss+
+                    (.14f+.06f*Sin(t*92))*(Sin(phase)+.38f*Sin(phase*2.13f)));
+            }
+            var clip=AudioClip.Create("Canal Road • brake slip",samples.Length,1,hz,false);
+            clip.SetData(samples,0);
+            return clip;
         }
         void RoadSound(RoadRun r)
         {
@@ -58,6 +84,7 @@ namespace ClockOut
                 RoadRun.Sound.Grab=>grip,RoadRun.Sound.Brakes=>breath,_=>roadImpact
             };
             if(clip)driveFX.PlayOneShot(clip,.068f*profile.effects);
+            if(r.Cue==RoadRun.Sound.Brakes)driveFX.PlayOneShot(skid,.052f*profile.effects);
             if((r.Cue==RoadRun.Sound.Smash || r.Cue==RoadRun.Sound.Grab) && shatter)
                 driveFX.PlayOneShot(shatter,.065f*profile.effects);
             r.Cue=RoadRun.Sound.Silent;

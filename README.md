@@ -2,13 +2,11 @@
 
 **An offline survival horror game for Android by DEADBOLT**
 
-## [Download CLOCK OUT v25 for Android (APK · 342 MB)](https://github.com/RIZWANNAVEED/CLOCK-OUT-Public/releases/download/v25/CLOCK-OUT-Overtime-v25-final.apk)
+## [Download v29 for Android](https://github.com/RIZWANNAVEED/CLOCK-OUT-Public/releases/download/v29/CLOCK-OUT-Overtime-v29.apk)
 
-Requires Android 7.1 or newer and an ARM64 device. [Release notes and SHA-256 checksum](https://github.com/RIZWANNAVEED/CLOCK-OUT-Public/releases/tag/v25)
+Android 7.1 or newer · ARM64 · landscape · [Release notes and checksum](https://github.com/RIZWANNAVEED/CLOCK-OUT-Public/releases/tag/v29)
 
-1. Tap the download link on your phone and open the APK from **Downloads**.
-2. If Android asks, allow this browser or file manager to install the APK. Tap **Install** or **Update**.
-3. Open **CLOCK OUT**, turn your phone to landscape and select **New Game** or **Continue**. You can play offline.
+Open the APK in **Downloads** and choose **Install** or **Update**. To keep progress, install over your existing copy. If Android reports a signing conflict, keep the existing installation until you have checked the certificate.
 
 ## Story
 
@@ -20,7 +18,7 @@ Ayaan Malik promised his family he would be home early. By the time he leaves hi
 
 Watch where the infected look and listen for their footsteps. Crouch behind furniture, create distractions and decide when to run. In the office, you can ask Sana to hide or wait while you move into position to operate two switches together. Later, the view shifts to the driver's seat and then behind Ayaan for the sprint home.
 
-Choose **Easy**, **Medium** or **Hard** when starting a new story. Medium preserves the original balance. Continue restores your checkpoint and difficulty. The campaign has 24 playable checkpoints and a separate completion record.
+Choose **Easy**, **Medium** or **Hard** when starting a new story. Medium is the default. You can change difficulty from Pause when the current challenge allows it. Continue restores your checkpoint and difficulty. The campaign has 24 playable checkpoints and a separate completion record.
 
 | Office escape | The road home | Inside the house |
 | --- | --- | --- |
@@ -36,15 +34,21 @@ Choose **Easy**, **Medium** or **Hard** when starting a new story. Medium preser
 | 04 | The Rescue | 09 | The Run Home |
 | 05 | The Lobby | 10 | The Broken Promise |
 
-## What's new in v25
+## What's new in v29
+
+- Search the bag and scattered belongings for a wire and a security ID. The parking booth now fits Ayaan's height.
+- The lift uses quieter mechanical sounds. The opening phone buzzes and lightning strikes are gone. Rain and intentional distractions remain.
+- The workday poses, pursuit and bedroom entrance have been revised. The third solid obstacle impact ends a street run.
+
+## Earlier house improvements
 
 - The TV lounge connects two separate hallways. The left door leads to the drawing room and kitchen. The right door leads to the bathroom, guest bedroom and stairs.
 - Room cameras stop at the walls. Each room has a return door, and the kitchen aisle is clear.
 - The letter has no reading timer. Skip it immediately or read at your own pace. The ending song, *Sang Banay Jahan*, starts when you dismiss the letter.
 
-**Android 1.0.25 · version code 25 · ARM64 · landscape**
+**Android 1.0.29 · version code 29 · ARM64 · landscape**
 
-The release APK passed signature verification with the same certificate as v24. Physical device testing is pending.
+This is a debug-signed test build. Physical device testing is pending. APKs are kept outside Git.
 
 ## Run in Unity
 
@@ -63,7 +67,7 @@ git lfs pull
 
 ## Project guide
 
-- [Project status](Docs/PROJECT_STATUS.md)
+- [Current status and team handoff](Docs/PROJECT_STATUS.md)
 - [Game design](Docs/GAME_DESIGN.md) and [visual direction](Docs/VISUAL_DESIGN.md)
 - [Difficulty and save compatibility](Docs/DIFFICULTY_SYSTEM.md)
 - [Play Mode results](Docs/TEST_REPORT.md) and [known issues](Docs/KNOWN_ISSUES.md)

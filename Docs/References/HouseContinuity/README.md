@@ -1,5 +1,9 @@
 # Chapter 10 · Play Mode comparison
 
+**[v29](../../PROJECT_STATUS.md)**
+
+Use these as historical comparisons. Verify the letter outside the bedroom and the revised step through the final doorway.
+
 **Ending spoilers.** Captured in OvertimePrototype. Each link opens a full Unity Game view capture. “Before” refers to the local game before this revision. The first frame in the right column shows Chapter 09's approach. Read across each row to compare staging, then follow the right column down for the new story order.
 
 | Scene | Before | After |

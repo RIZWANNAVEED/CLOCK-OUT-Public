@@ -51,11 +51,13 @@ namespace ClockOut
         }
         static float DownAngle(Vector2 delta) => Atan2(delta.x, -delta.y) * Rad2Deg;
 
+        internal WalkerRole Role;
         public bool Pose(OfficeEncounter game, float travelled, float dt, float endAge = 0,
             OfficeEncounter.Patrol actor = null)
         {
             actor ??= walker ? game.Lead : game.Nearest;
             rig ??= new OfficeRig(walker, pieces, turnArt, body, reflection, castShadow);
+            if(walker)rig.Dress(Role);
             if (nearTread == null && tile && water)
             {
                 var ground = transform.Find("Floor Contact").GetComponent<SpriteRenderer>();
@@ -82,6 +84,12 @@ namespace ClockOut
             bool grapple = game.Captor != null && (!walker || actor == game.Captor);
             if (grapple && endAge > 0)
             {
+                if(game.Engineering || game.Records || game.Power)
+                {
+                    var root=transform.position;
+                    root.y=MoveTowards(root.y,-3.115f,dt*1.4f);
+                    transform.position=root;
+                }
                 Grapple(game, dt, endAge);
                 return false;
             }
@@ -94,8 +102,6 @@ namespace ClockOut
             bool cabin=!walker && game.Phase==OfficeEncounter.LiftPhase.Descend;
             if(cabin){cover=0;moving=false;chase=false;}
             if(!walker && game.Parking!=null)cover=.78f*game.Parking.Sit;
-            if(walker && game.InLiftArea)transform.localRotation=Quaternion.Euler(0,0,-actor.Stumble*33);
-            if(!walker && game.Phase==OfficeEncounter.LiftPhase.Defend)x-=.10f*game.Strike;
             float danger = 1 - InverseLerp(.65f, 5.5f, Abs(game.Player - actor.X));
             float targetFear = chase || game.Lobby && game.HasKey && game.SpillAge<2.6f ? 1 : .31f + .62f * danger;
             if(cabin)targetFear=game.Returned?.27f:game.Age<5?.35f:.70f;
@@ -112,7 +118,17 @@ namespace ClockOut
                 StepCount = 0;
                 Impacts = 0;
             }
-            transform.position = new Vector3(x, -3.115f, 0);
+            // Push a hiding player into the desk recess, leaving the patrol on the aisle plane.
+            float recess=0;
+            if(game.Engineering || game.Records || game.Power)
+            {
+                // The open knee space ends behind the front legs. Passing patrols
+                // take the near aisle. Keep gameplay X and witnessed entry intact.
+                if(!walker)recess=cover*.21f;
+                else if(!chase)
+                    recess=-.24f*Ease(game.Cover)*Ease(1-InverseLerp(.8f,2.6f,Abs(x-game.Player)));
+            }
+            transform.position = new Vector3(x, -3.115f+recess, 0);
             clock += dt;
             alertAge = chase && !wasChased ? 0 : alertAge + dt;
             wasChased = chase;
@@ -121,7 +137,7 @@ namespace ClockOut
             float close = 1 - InverseLerp(.86f, 2.6f, Abs(actor.X - game.Player));
             float brace = !walker && game.Hidden && !chase ? Ease(close) : 0;
             HoldBreath = MoveTowards(HoldBreath, brace, dt * (brace > HoldBreath ? 3.7f : 1.23f));
-            Flinch = cabin || walker || chase ? 0 : OfficeStorm.Startle(game.Elapsed) * (1 - HoldBreath);
+            Flinch = 0;
             breath += dt * (2.55f + 3.35f * Fear + .22f * Sin(clock * 2.1f)) * (1 - HoldBreath);
             Inhale = .5f - .5f * Cos(breath);
             if (oldFacing != facing)
@@ -130,7 +146,7 @@ namespace ClockOut
                 wasMoving = false;
             }
             oldFacing = facing;
-            pivot.Advance(facing, walker ? (chase ? .24f : .42f) : (cover > 0 || running ? .19f : .25f), dt, moving);
+            pivot.Advance(facing, walker ? (chase ? .24f : .42f) : (game.Inside?.118f:cover > 0 || running ? .19f : .25f), dt, moving);
             stop.Advance(wasMoving && !moving, !wasMoving && moving, sprint, pivot, dt);
             travel = MoveTowards(travel, moving ? 1 : 0, dt / (moving ? .13f : .18f));
             sprint = MoveTowards(sprint, running && moving ? 1 : 0, dt / .19f);
@@ -138,7 +154,8 @@ namespace ClockOut
             if (moving)
             {
                 lastStride = walker ? Lerp(1.44f, 2.42f, sprint) : Lerp(1.62f, 2.64f, sprint);
-                if(!walker)lastStride=Lerp(lastStride,1.04f,game.Crouch);
+                if(walker)lastStride*=WalkerCast.Stride(Role);
+                else lastStride=Lerp(lastStride,1.04f,game.Crouch);
                 if (!wasMoving) phase = stop.Lead > 0 ? .115f : .615f;
                 float next = phase + Abs(travelled) / lastStride;
                 footfall = phase < .5f && next >= .5f || next >= 1;
@@ -179,6 +196,9 @@ namespace ClockOut
             if(cabin)y=1.145f;
             y -= .045f * Flinch;
             if(!walker)y-=.41f*game.Crouch*(1-cover);
+            // Keep both feet planted as weight shifts into each shove.
+            if(!walker && game.Phase==OfficeEncounter.LiftPhase.Defend)
+                y-=(game.Hits%2==0?.044f:.023f)*game.Strike;
             float hipX = (-.043f * (1 - weight) - .06f * shock) * (1 - square);
             Vector2 hip = Vector2.Lerp(new Vector2(hipX, y), new Vector2(-.215f, .264f), cover);
             float length = walker ? .555f : .538f;
@@ -192,8 +212,6 @@ namespace ClockOut
             float fold = Ease((cover - .58f) / .42f);
             float shift = walker ? 0 : .062f * twist * (1 - weight) * (1 - square) * (1 - cover);
             var spread = Vector2.right * (.105f * square * pivot.HipSide - shift);
-            bool kick=!walker && game.Phase==OfficeEncounter.LiftPhase.Defend && game.Hits%4==2;
-            if(kick)near.ankle=Vector2.Lerp(near.ankle,new Vector2(.88f,.86f),game.Strike);
             Leg(hip + spread, near.ankle, near.pitch, length, true, fold);
             Leg(hip - spread, far.ankle, far.pitch, length, false, fold);
             UpperBody(game, actor, hip, drive, weight, cover, chase, dt);
@@ -251,6 +269,7 @@ namespace ClockOut
         void UpperBody(OfficeEncounter game, OfficeEncounter.Patrol actor, Vector2 hip, float drive, float weight, float cover, bool chase, float dt)
         {
             float shiver = Sin(clock * 23) * .57f + Sin(clock * 31) * .43f;
+            float caution=!walker && game.Engineering ? weight*(1-sprint)*(1-cover)*(1-game.Crouch):0;
             float tension = Fear * Fear;
             float check = Repeat(clock, 4.2f);
             float glance = Ease((check - .74f) / .17f) * Ease((1.88f - check) / .24f);
@@ -261,7 +280,7 @@ namespace ClockOut
             glanceTime = behind && chase ? glanceTime + dt : 0;
             bool cabin=!walker && game.Phase==OfficeEncounter.LiftPhase.Descend;
             float rest=cabin?Ease(game.Age/.86f)*(game.Returned?1:1-Ease((game.Age-5)/.59f)):0;
-            bool look = !cabin && !walker && behind && cover < .05f && (chase ? Repeat(glanceTime, 1.95f) < .59f : glance > .48f);
+            bool look = !game.Inside && !game.Gripping && !walker && behind && cover < .05f && (chase ? Repeat(glanceTime, 1.95f) < .59f : glance > .48f);
             float square = pivot.Frontal;
             // A look uses eyes, neck and ribcage together. The head can lead the
             // shirt by one illustrated angle. Never show the opposite profile.
@@ -287,10 +306,13 @@ namespace ClockOut
                 ? 23 + 5 * drive + 8 * sprint - 13 * SearchTurn - 9 * Listen +
                     7 * Inspect + 2 * Sin(clock * 2.6f)
                 : Lerp(11 + 9 * Fear + 10 * sprint - 13 * shock + sway * 1.9f - 3 * Inhale, 51 - 1.7f * Inhale, cover);
-            if(!walker)lean+=20*game.Crouch*(1-cover)+game.Strike*(game.Hits%4==2?-14:12);
+            if(!walker)lean+=5*caution+20*game.Crouch*(1-cover)+game.Strike*(game.Phase==OfficeEncounter.LiftPhase.BasementButton?3:12);
             if(!walker && game.Gripping)lean+=game.Depth*(9+9*game.Effort);
+            if(!walker && game.Parking!=null)lean+=game.Parking.PickReach*29;
+            if(walker)lean+=WalkerCast.Posture(Role,phase,weight)*(1-square);
+            if(walker)lean+=actor.Pound*18-actor.Windup*10-actor.Stumble*22;
             lean += 4 * Flinch + 6 * HoldBreath * cover;
-            if (chase && !behind)
+            if (chase && !behind && !game.Inside)
             {
                 float contact = 1 - InverseLerp(.85f, 1.6f, Abs(actor.X - game.Player));
                 lean -= (walker ? 7 : 29) * Ease(contact) * (1 - cover);
@@ -352,6 +374,34 @@ namespace ClockOut
                     lower += (near ? 41 : 10) * SearchTurn + 7 * attention.Tilt;
                     upper = Lerp(upper, 58 - 22 * side * drive, lift);
                     lower = Lerp(lower, 86 - 13 * side * shoulderLag + 4 * drag, lift);
+                    WalkerCast.Arms(Role,near,drive,ref upper,ref lower);
+                    if(game.Lobby && actor.GrabWindup>0)
+                    {
+                        upper=Lerp(upper,79,actor.GrabWindup);
+                        lower=Lerp(lower,96,actor.GrabWindup);
+                    }
+                    if(game.Phase==OfficeEncounter.LiftPhase.Defend || game.Phase==OfficeEncounter.LiftPhase.Closing)
+                    {
+                        float pressure=Sin(clock*3.8f+actor.X*3.1f+side);
+                        float brace=actor==game.Lead?.81f:.48f+.2f*pressure;
+                        upper=LerpAngle(upper,52+17*pressure,brace);
+                        lower=LerpAngle(lower,81+12*pressure,brace);
+                    }
+                    if(actor.Stumble>0)
+                    {
+                        upper=LerpAngle(upper,near?14:35,actor.Stumble);
+                        lower=LerpAngle(lower,near?67:115,actor.Stumble);
+                    }
+                    if(actor.Windup>0)
+                    {
+                        upper=LerpAngle(upper,near?6:34,actor.Windup);
+                        lower=LerpAngle(lower,near?129:121,actor.Windup);
+                    }
+                    if(actor.Pound>0)
+                    {
+                        upper=Lerp(upper,near?73:50,actor.Pound);
+                        lower=Lerp(lower,near?94:112,actor.Pound);
+                    }
                     if (near && lift < .5f) forearm = Piece.Action;
                 }
                 else
@@ -361,6 +411,8 @@ namespace ClockOut
                     float swing = -drive * side;
                     upper = Lerp(near ? -21 : 13, -9, weight) + 33 * swing + 17 * shock - 4 * Inhale;
                     lower = (near ? 65 : 78) - 32 * shoulderLag * side + 20 * tension + 22 * shock + 4 * Inhale + 2.3f * tremor;
+                    upper=Lerp(upper,11+16*swing,caution*.65f);
+                    lower=Lerp(lower,94-16*shoulderLag*side,caution*.6f);
                     upper = Lerp(upper, -11 + 49 * swing, sprint);
                     lower = Lerp(lower, 79 - 53 * shoulderLag * side, sprint);
                     if (near)
@@ -390,22 +442,45 @@ namespace ClockOut
                         upper=LerpAngle(upper,near?3:13,.64f+.36f*rest);
                         lower=LerpAngle(lower,(near?12:24)+3*Inhale,.64f+.36f*rest);
                     }
-                    float action=game.Strike;
-                    if(game.Phase==OfficeEncounter.LiftPhase.BasementButton)action*=near?1:0;
-                    else if(game.Hits%4==3 && !near)action=0;
-                    upper=LerpAngle(upper,game.Hits%4==1?73:89,action);
-                    lower=LerpAngle(lower,game.Hits%4==3?105:90,action);
+                    if(game.Phase==OfficeEncounter.LiftPhase.BasementButton && game.Look<0 && near)
+                        Reach(game.Player-OfficeEncounter.BankX,OfficeEncounter.ButtonY-game.LiftFeet,
+                            (.56f+.44f*game.Strike)*(1-square));
+                    if(game.Phase==OfficeEncounter.LiftPhase.Defend || game.Phase==OfficeEncounter.LiftPhase.Closing)
+                        Reach(game.Lead.X-game.Player-.33f,near?1.49f:1.36f,Min(1,game.Strike*1.15f)*(1-square));
                 }
                 if(game.Parking!=null)
                 {
                     float reach=walker?game.Parking.Strike(actor):game.Parking.Door;
                     upper=LerpAngle(upper,walker?76:near?38:23,reach);
                     lower=LerpAngle(lower,walker?96:near?78:104,reach);
+                    if(!walker && near)
+                    {
+                        var park=game.Parking;
+                        if(park.PickReach>0)Reach(park.TrimReach,.27f,park.PickReach);
+                        float t=park.ThrowTime;
+                        if(t>=0)
+                        {
+                            float swing=SmoothStep(0,1,(t-.24f)/.25f);
+                            float strength=SmoothStep(0,1,t/.24f)*(1-SmoothStep(0,1,(t-.51f)/.27f));
+                            upper=LerpAngle(upper,Lerp(-48,79,swing),strength);
+                            lower=LerpAngle(lower,Lerp(21,107,swing),strength);
+                        }
+                    }
                 }
                 if(!walker && game.Gripping)
+                    Reach(game.Player-game.CartX-OfficeEncounter.HandleX,OfficeEncounter.HandleHeight+(near?0:-.05f),
+                        game.Depth*(1-InverseLerp(.84f,1.02f,game.Player-game.CartX-OfficeEncounter.HandleX)));
+                // Targets are in facing space, measured from the planted feet.
+                // Solve the sleeve and forearm without scaling either sprite.
+                void Reach(float x,float y,float mix)
                 {
-                    upper=LerpAngle(upper,44+16*game.Effort,game.Depth);
-                    lower=LerpAngle(lower,88-11*game.Effort,game.Depth);
+                    Vector2 delta=new Vector2(x,y)-shoulder;
+                    const float a=.419f,b=.406f;
+                    float d=Clamp(delta.magnitude,.02f,a+b);
+                    float bend=Acos(Clamp((d*d-a*a-b*b)/(2*a*b),-1,1))*Rad2Deg;
+                    float aim=DownAngle(delta)-Acos(Clamp((d*d+a*a-b*b)/(2*d*a),-1,1))*Rad2Deg;
+                    upper=LerpAngle(upper,aim,mix);
+                    lower=LerpAngle(lower,aim+bend,mix);
                 }
                 if(!walker && game.Panel==OfficeEncounter.View.Gate)
                 {

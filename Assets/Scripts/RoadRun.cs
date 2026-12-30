@@ -28,6 +28,7 @@ namespace ClockOut
         [Serializable] public struct Hazard
         {
             public Kind kind;
+            public int look;
             public float x,z,slide,hitAge;
             public bool struck;
             public float Radius=>kind switch
@@ -66,7 +67,7 @@ namespace ClockOut
         // Never save a retry one frame from a grab or an unavoidable collision.
         bool ClearToSave()
         {
-            if(Near || FallingAway || retreat>0 || Speed<=RiskSpeed)return false;
+            if(Near || FallingAway || FrontHit>0 || retreat>0 || Speed<=RiskSpeed)return false;
             foreach(var h in Items)
                 if(h.z-Z>-.2f && h.z-Z<Speed/3.6f+.9f && Abs(h.x-X)<.98f+h.Radius)return false;
             return true;
@@ -82,8 +83,9 @@ namespace ClockOut
             {
                 if(State==Beat.Overrun)return "[Engine stalled • Overrun]";
                 if(State==Beat.Wrecked)return "[Vehicle impact]";
-                if(State==Beat.Blockade)return Age<StrikeAt?"[Infected on the road]":
-                    Age<2.48f?"[Windshield struck]":Age<3.55f?"I can't see!":Age<4.25f?"What the—!":"Oh no!";
+                if(State==Beat.Blockade)return Age<RevealAt?"":Age<StrikeAt?"[Infected on the road]":
+                    Age<2.43f?"[Windshield struck]":
+                    Age<3.27f?"I can't see!":Age<4.12f?"What the—!":"Oh no!";
                 if(State==Beat.Crash)return Age<1?"[Impact • Tree]":Age>4.15f && Age<6.98f?"No...":"";
                 if(warningTime>0)return warning;
                 if(Riders==4)return "[Engine stalling]";
@@ -112,7 +114,7 @@ namespace ClockOut
         public static int Gap(int row)=>corridor[row%corridor.Length];
         void Place(Kind k,int lane,float z,float cross=0)
         {
-            Items[nextSlot]=new Hazard{kind=k,x=lane*Lane,z=z,slide=cross};
+            Items[nextSlot]=new Hazard{kind=k,x=lane*Lane,z=z,slide=cross,look=(Row*3+2)%4};
             nextSlot=(nextSlot+1)%Items.Length;
         }
         void Populate()
@@ -199,9 +201,36 @@ namespace ClockOut
             }
         }
         void Tell(string message,float duration){warning=message;warningTime=duration;}
-        void Crack(int level)
+        // The same atlas cell follows the actor from the street onto the glass.
+        // Keep physical impact locations in normalized glass space across a reload.
+        public int FrontLook;
+        public float FrontX;
+        public Vector2[] Fractures=new Vector2[4];
+        // Vary successive pavement actors on either side as well as the four
+        // nearest runners during a low-speed stall. Never change on attachment.
+        static readonly int[] faces={0,1,2,3,1,2,3,0,3,0,1,2};
+        public static int Appearance(int index)=>faces[index%faces.Length];
+        public static float GripX(int index)=>index switch{0=>.32f,1=>.71f,2=>.145f,_=>.54f};
+        public static float StrikeX(float offset)=>.5f+.225f*Clamp(offset,-1,1);
+        void WindshieldHit(int look,float offset,float duration)
         {
-            Glass=Clamp(level,1,5);GlassHit=1;Cue=Sound.Crack;
+            FrontLook=look;FrontX=StrikeX(offset);FrontHit=duration;
+        }
+        public Vector2 Fracture(int i)
+        {
+            if(Fractures?.Length==4 && Fractures[i].x>0)return Fractures[i];
+            // Older Midtown snapshots stored only the count.
+            return new Vector2(GripX(i),i%2==0?.49f:.31f);
+        }
+        void Crack(int level,float x,float y)
+        {
+            if(Fractures?.Length!=4)Fractures=new Vector2[4];
+            int next=Clamp(level,1,5);
+            for(int i=Glass-1;i<next-1;i++)
+            {
+                Fractures[i]=new Vector2(x,y);
+            }
+            Glass=next;GlassHit=1;Cue=Sound.Crack;
         }
         void Collision(ref Hazard h,float dx)
         {
@@ -209,12 +238,12 @@ namespace ClockOut
             float mass=h.kind switch {Kind.Crossing=>.24f,Kind.Scrap=>.3f,Kind.Bike=>.41f,
                 Kind.Barrier=>.55f,Kind.Lorry=>1.28f,_=>1};
             float damage=Tuning.Damage*mass*direct*(5+Speed*Speed*.0095f)*(1+(100-Body)*.004f);
-            if(h.kind==Kind.Crossing && Speed>RiskSpeed)FrontHit=.62f;
+            if(h.kind==Kind.Crossing && Speed>RiskSpeed)WindshieldHit(h.look,-dx,.62f);
             h.struck=true;Impacts++;Hit=Clamp(.21f+damage*.014f,.24f,1);
             Body=Max(0,Body-damage);
             Cue=Sound.Hit;
             if(Speed>49 && (h.kind==Kind.Crossing || damage>=12))
-                Crack(Glass+(damage>60?2:1));
+                Crack(Glass+(damage>60?2:1),StrikeX(-dx),h.kind==Kind.Crossing?.46f:.57f);
             Speed*=1-Clamp(mass*.48f,.12f,.85f);
             if(Body<=0){State=Beat.Wrecked;Age=0;Speed=0;return;}
             Tell(Body<27?"[Severe vehicle damage]":GlassHit>0?"[Windshield damaged]":"[Vehicle impact]",1.65f);
@@ -275,16 +304,17 @@ namespace ClockOut
                 // A runner on the pavement veers onto the asphalt in the headlights.
                 // Stagger their runs. A fast car passes between reaching runners.
                 // Only a pursuer that can keep up may claim a place on the hood.
-                float approach=SmoothStep(0,1,(41-dz)/36)*SmoothStep(0,1,(dz+9)/10);
-                float lane=Max(i%3==0?4.66f:2.23f,sign*X+2.3f);
-                float targetX=sign*Lerp(7.48f,lane,approach);
-                float stride=targetX-w.x;
-                w.sprinting=Abs(stride)>.035f;
-                // Even at a slow approach continue running as the gap narrows.
-                if(dz>3 && approach>.02f){w.sprinting=true;w.headingLeft=sign>0;}
-                else if(w.sprinting)w.headingLeft=stride<0;
-                w.x=MoveTowards(w.x,targetX,dt*4.22f);
-                w.z+=w.sprinting && dz>5?-dt*1.6f:Sin(Seconds*1.45f+i)*dt*.57f;
+                // Aim for the near flank, never turn back toward the pavement.
+                // Only the selected hood attacker closes the last gap.
+                w.sprinting=dz<39+i%4*2 && dz>0;
+                if(w.sprinting)
+                {
+                    float offset=1.65f+.65f*(i%3);
+                    float target=X+sign*offset;
+                    if(sign*(w.x-target)>0)w.x=MoveTowards(w.x,target,dt*(3.35f+.29f*(i%4)));
+                    w.headingLeft=w.x>X;
+                    w.z-=dt*(2.15f+.22f*(i%3));
+                }
                 float dx=w.x-X;
                 float d=dx*dx+dz*dz;
                 // Favour a runner in front of a moving car over one falling behind it.
@@ -311,7 +341,7 @@ namespace ClockOut
                 {
                     runner.slot=++Riders;
                     Foe=-1;nextGrab=0;Hit=.58f;knock=Grip+.75f;
-                    Contacts++;Crack(Max(Glass,Riders+1));
+                    Contacts++;Crack(Max(Glass,Riders+1),GripX(Riders-1),.48f-.066f*(Riders%3));
                     Tell(Riders==1?"They're on the windshield!":Riders==4?"[Engine stalling]":"Another one! Speed up!",1.16f);
                 }
             }
@@ -328,19 +358,25 @@ namespace ClockOut
             Stalled=true;State=Beat.Overrun;Age=0;Speed=0;Cue=Sound.Grab;
         }
 
-        // The same shot plays even on a perfect run. A runner crosses from the
-        // shoulder, hits the glass, falls away and reveals the blocked carriageway.
-        public const float StrikeAt=1.55f,BrakeAt=3.12f,TreeAt=5.04f;
+        // A late crossing forces a left correction before the glancing strike.
+        // All distances below are integrals of the same piecewise speed curve.
+        public const float RevealAt=.49f,BrakeAt=1.10f,StrikeAt=1.55f,SkidAt=2.50f,TreeAt=5.04f;
         public const float TreeX=-9.7f;
+        public const int StoryLook=3;
         public float StrikeZ;
         public bool FrontStrike;
         float approachSpeed,approachX,approachZ;
+        const float Approach=76,Contact=67,Slide=55,FinalSpeed=21;
+        public float CrossingX=>Lerp(5.18f,.23f,InverseLerp(RevealAt,StrikeAt,Age));
+        static float Distance(float initial,float end,float seconds)=>seconds*(initial+end)/7.2f;
+        float BrakeZ=>approachZ+Distance(approachSpeed,Approach,BrakeAt);
+        float SkidZ=>StrikeZ+Distance(Contact,Slide,SkidAt-StrikeAt);
         void BeginBlockade()
         {
             State=Beat.Blockade;Age=0;ShakeFree();
             approachSpeed=Speed;approachZ=Z;approachX=X;
-            StrikeZ=Z+(Speed+66)*StrikeAt/7.2f;
-            CrashZ=StrikeZ+((BrakeAt-StrikeAt)*59+(TreeAt-BrakeAt)*40)/3.6f+2.36f;
+            StrikeZ=BrakeZ+Distance(Approach,Contact,StrikeAt-BrakeAt);
+            CrashZ=SkidZ+Distance(Slide,FinalSpeed,TreeAt-SkidAt)+2.36f;
             BlockZ=CrashZ+6.45f;
         }
         void Story()
@@ -352,32 +388,45 @@ namespace ClockOut
             if(Failed)return;
             if(State==Beat.Blockade)
             {
+                float p=Clamp01(Age/StrikeAt);
+                float avoid=SmoothStep(0,1,InverseLerp(BrakeAt,StrikeAt+.24f,Age));
+                float skid=InverseLerp(SkidAt,TreeAt,Age);
+                float turn=SmoothStep(0,1,skid*1.52f);
+                float pull=InverseLerp(BrakeAt,SkidAt,Age);
+                X=SmoothStep(approachX,0,p)-1.52f*pull*pull+(TreeX+2.70f)*skid*(.8f+.2f*skid);
+                Wheel=MoveTowards(Wheel,-approachX*.14f*Sin(p*PI)-avoid*(1-.62f*pull)-turn*(2.46f-.74f*skid),dt*5);
+                Roll=Lerp(Roll,-Wheel*1.76f+turn,.14f);Lateral*=.9f;
+                Skid=4*avoid+turn*(19+8*skid);
+                if(Age<BrakeAt)
+                {
+                    Speed=Lerp(approachSpeed,Approach,Age/BrakeAt);
+                    Z=approachZ+Distance(approachSpeed,Speed,Age);
+                    return;
+                }
+                if(!bumped){bumped=true;Cue=Sound.Brakes;}
                 if(Age<StrikeAt)
                 {
-                    float p=Age/StrikeAt;
-                    Speed=Lerp(approachSpeed,66,p);
-                    Z=approachZ+(approachSpeed+Speed)*Age/7.2f;
-                    X=SmoothStep(approachX,0,p);
-                    Wheel=MoveTowards(Wheel,-approachX*.14f*Sin(p*PI),dt*4);
-                    Roll=Lerp(Roll,-Wheel*1.5f,.14f);Lateral*=.9f;
+                    Speed=Lerp(Approach,Contact,InverseLerp(BrakeAt,StrikeAt,Age));
+                    Z=BrakeZ+Distance(Approach,Speed,Age-BrakeAt);
                     return;
                 }
                 if(!FrontStrike)
                 {
-                    FrontStrike=true;Hit=.93f;Crack(5);FrontHit=1.55f;
+                    FrontStrike=true;Hit=.93f;
+                    WindshieldHit(StoryLook,CrossingX-X,1.23f);
+                    Crack(5,FrontX,.46f);
                 }
-                float braking=Clamp01((Age-BrakeAt)/(TreeAt-BrakeAt));
-                if(Age>=BrakeAt && !bumped){bumped=true;Cue=Sound.Brakes;}
-                Speed=Lerp(59,21,braking);
-                Z=StrikeZ+(59*Min(Age-StrikeAt,BrakeAt-StrikeAt)+(59+Speed)*.5f*braking*(TreeAt-BrakeAt))/3.6f;
-                float turn=SmoothStep(0,1,braking*1.62f);
-                Wheel=-turn*(2.76f-.74f*braking);
-                Roll=turn*(5.8f-2*braking);
-                Skid=turn*(23+8*braking);
-                X=(TreeX+1.18f)*Pow(braking,1.54f);
+                if(Age<SkidAt)
+                {
+                    Speed=Lerp(Contact,Slide,InverseLerp(StrikeAt,SkidAt,Age));
+                    Z=StrikeZ+Distance(Contact,Speed,Age-StrikeAt);
+                    return;
+                }
+                Speed=Lerp(Slide,FinalSpeed,skid);
+                Z=SkidZ+Distance(Slide,Speed,skid*(TreeAt-SkidAt));
                 if(Age>=TreeAt)
                 {
-                    Age=0;State=Beat.Crash;Speed=0;Hit=1;Body=0;Crack(5);Cue=Sound.Smash;
+                    Age=0;State=Beat.Crash;Speed=0;Hit=1;Body=0;GlassHit=1;Cue=Sound.Smash;
                 }
             }
             else if(State==Beat.Crash)

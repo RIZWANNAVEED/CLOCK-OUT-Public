@@ -14,6 +14,8 @@ namespace ClockOut
             public bool ToggleDown, Down, Basement, Push, Up, Inspect, Run, Use, Call, Retry, Pause, Title;
         }
 
+        // Ringing ends at three seconds. Reuse labels instead of formatting every frame.
+        static readonly string[] CallLabels = { "CALL", "CALL  1", "CALL  2", "CALL  3" };
         static readonly Color Paper = new(.93f, .91f, .83f);
         static readonly Color Amber = new(1f, .74f, .35f);
         static readonly Color Ice = new(.59f, .85f, .93f);
@@ -172,12 +174,10 @@ namespace ClockOut
             input.Use |= Hit(use, point);
             input.Push |= input.Use && use.text=="PUSH";
             input.Basement |= input.Use && use.text=="B";
-            if(use.text=="B")
+            if(use.isActiveAndEnabled && use.text=="B")
             {
-                Rect a=Screen.safeArea;
-                float scale=Mathf.Min(a.width/1440,a.height/800);
-                var local=(point-a.center)/scale;
-                input.Basement |= new Rect(-509,-118,114,91).Contains(local);
+                Vector2 key=Camera.main.WorldToScreenPoint(new Vector3(OfficeEncounter.BankX,OfficeEncounter.ButtonY,0));
+                input.Basement |= Vector2.Distance(point,key)<=Screen.safeArea.height*.06f;
             }
             input.Call |= call.isActiveAndEnabled && Hit(call, point);
             input.Retry |= retry.isActiveAndEnabled && Hit(retry, point);
@@ -220,7 +220,19 @@ namespace ClockOut
             return input;
         }
 
-        static readonly string[] RecordTips={"","Inspect Hamza’s operations desk.","Inspect Bilal’s accounts desk.","Inspect Sara’s records desk."};
+        static readonly string[] RecordNames={"REGISTER","HAMZA","BILAL","SARA"};
+        static readonly string[] RecordTips={"","Hamza · Operations — lift the keyboard.","Bilal · Accounts — move the mug.","Sara · Records — open the folder."};
+        static string RecordsObjective(OfficeEncounter game)
+        {
+            if(!game.Locked)return "Access granted. Walk to the exit.";
+            if(game.File.found)return game.AtDoor?"Enter the four-digit access code.":"Return to the keypad.";
+            if(game.ByFurniture)return "Storage only. Move left to the desk.";
+            if(game.AtDesk && game.DeskIndex==0 && !game.RegisterRead)return "Open the register to identify the slip holder.";
+            if(game.AtDesk && !game.RegisterRead && !Tuning.Guided)
+                return "Check this desk or trace the slip in the register.";
+            if(Tuning.Guided || game.RegisterRead && !Tuning.Minimal)return RecordTips[game.File.slip];
+            return game.RegisterRead?"Find the slip holder named in the register.":"Trace the access slip in the supervisor’s register.";
+        }
         static readonly string[] GateTips={"","Search administration for the key.","Search technical support for the key.",
             "Search maintenance for the key.","Search the supervisor’s desk for the key."};
 
@@ -251,7 +263,8 @@ namespace ClockOut
                 return;
             }
             inspect.transform.parent.gameObject.SetActive(game.CanInspect || game.ByCart || game.Gripping);
-            inspect.text="INSPECT";
+            inspect.text=game.Records && game.AtDesk?RecordNames[game.DeskIndex]:
+                game.Records && game.ByFurniture?"STORAGE":"INSPECT";
             bool assist=Tuning.Guided && game.AtDesk && (game.SearchingKey && game.DeskIndex+1==game.File.keyDesk ||
                 game.Records && !game.File.found && game.DeskIndex==game.File.slip);
             inspect.color=assist?Amber:Paper;
@@ -267,6 +280,8 @@ namespace ClockOut
                 game.AtRelease ? "Restore power at the panel." :
                 game.AtDoor ? game.Locked ? "Restore power at the panel." : "Open the exit door." :
                 game.Hidden ? clear ? "The way is clear. Leave cover." :
+                    game.LongRound ? "Let it pass the desk, or call to draw it away." :
+                    game.HardwareRound ? "Wait for the patrol or call the phone." :
                     !lure && !game.Ringing && game.Cooldown == 0 ? "Call the desk phone on the left." :
                     game.Local.X < game.Player || lure ? game.Second != null ? "Wait for both Walkers to pass." :
                     "Stay low. Let it pass." : "Call the desk phone on the left." :
@@ -291,8 +306,7 @@ namespace ClockOut
                 objective.text="Wait until it is safe to move.";
             }
             if(game.Records && !chase)
-                objective.text=!game.Locked?"Access granted. Walk to the exit.":game.AtDoor?"Access denied. Four-digit security code required.":
-                    game.File.found?"Return to the keypad.":Tuning.Guided?RecordTips[game.File.slip]:game.Searched?"Search the office for the security code.":"Inspect the supervisor’s register.";
+                objective.text=RecordsObjective(game);
             if(game.Engineering && game.Locked && (game.AtDoor||game.NearBox))
                 objective.text="Door locked. Restore power through the electrical panel.";
             if(game.Timed)objective.text="Power panel   /   "+Mathf.CeilToInt(game.TimeLeft)+" s remaining";
@@ -307,6 +321,8 @@ namespace ClockOut
                 inspectKey.Display(Amber,input.Up || input.Inspect,(float)game.Pushes/game.RequiredPushes);
             }
             if(game.EmptyNotice>0 && !chase)objective.text="Nothing to inspect here.";
+            if((game.Power || game.Records) && game.Hidden && !chase && lure)
+                objective.text=clear?"Clear to leave cover.":game.Power?"Stay hidden. Let both Walkers pass.":"Stay hidden until the Walker passes.";
             objective.resizeTextForBestFit=true;
             objective.resizeTextMinSize=17;
             objective.resizeTextMaxSize=30;
@@ -327,12 +343,12 @@ namespace ClockOut
             if(game.Lobby)
             {
                 use.text=game.Hidden?"LEAVE":game.AtDoor?(!game.Locked?"MOVE →":game.HasKey && game.AlarmUsed?"UNLOCK":"SCAN"):
-                    game.ByBell?"WIND":game.ByDrawer?"DRAWER":"HIDE";
-                if(game.Delay>0)alert.text="BELL   "+Mathf.CeilToInt(game.Delay);
+                    game.ByBell?"WIND":game.ByDrawer && game.ClearDesk?(game.KeyStaged?"TAKE KEY":"DRAWER"):"HIDE";
+                if(game.Nearest.GrabWindup>0)alert.text="MOVE!";
+                else if(game.Delay>0)alert.text="BELL   "+Mathf.CeilToInt(game.Delay);
                 else if(game.Ring>0)alert.text="RINGING   "+Mathf.CeilToInt(game.Ring);
             }
-            call.text = game.Ringing ? "RINGING" : game.Cooldown > 0 ?
-                "CALL  " + Mathf.CeilToInt(game.Cooldown) : "CALL";
+            call.text = game.Ringing ? "RINGING" : CallLabels[Mathf.CeilToInt(game.Cooldown)];
             call.color = game.Ringing || game.Cooldown <= 0 ? Amber : Muted;
             if(game.Lobby){call.text=game.LowMode?"STAND":"DOWN";call.color=game.Crouch>.5f?Ice:Paper;}
             foreach(var key in motionKeys)key.gameObject.SetActive(!game.Inside);
@@ -344,7 +360,8 @@ namespace ClockOut
                 use.color=Amber;
                 alert.text=game.Phase==OfficeEncounter.LiftPhase.Defend?game.Hits+" / "+Tuning.Defence:
                     game.Inside && game.Phase==OfficeEncounter.LiftPhase.BasementButton && Tuning.ShowBasementCount?"B   "+Mathf.Min(game.Buttons,Tuning.Basement)+" / "+Tuning.Basement:game.Inside?"":game.Phase==OfficeEncounter.LiftPhase.Fault?"CALL CIRCUIT FAULT":"";
-                useKey.gameObject.SetActive(game.Phase<OfficeEncounter.LiftPhase.Closing);
+                useKey.gameObject.SetActive(game.Phase<OfficeEncounter.LiftPhase.Closing &&
+                    (game.Phase!=OfficeEncounter.LiftPhase.BasementButton || game.Buttons<Tuning.Basement));
             }
             else useKey.gameObject.SetActive(true);
             if(game.Floor!=null)

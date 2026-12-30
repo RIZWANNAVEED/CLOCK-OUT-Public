@@ -151,11 +151,11 @@ namespace ClockOut
                     break;
 
                 case Beat.Reunion:Plate(grief,InOut(a,4.33f),0,1);break;
-                case Beat.Reveal:Plate(reveal,InOut(a,4.65f),1,1,.066f);break;
+                case Beat.Reveal:Plate(reveal,InOut(a,3.55f),1,1,.066f);break;
                 case Beat.Letter:Note(a,r.Page);break;
                 case Beat.Grief:if(a<.49f)Note(.49f-a,r.Page);break;
                 case Beat.Reach:
-                    Plate(reveal,InOut(a,4.6f,.95f),1,1+.005f*a,.066f);
+                    // Stay on the animated reach after the first close-up.
                     break;
                 case Beat.Memory:
                     int i=Min(4,(int)(a/1.9f));float f=a%1.9f;
@@ -216,6 +216,7 @@ namespace ClockOut
                     }
                 }
                 if(r.State==Beat.Hall || r.State==Beat.Room){Key(0,"<");Key(1,">");}
+                if(r.State==Beat.Hall && r.Upstairs && r.UpperDone && r.X<=45.37f)Centre("Master bedroom to the right   >",151,24,Paper);
                 if(r.State==Beat.Hall && r.GroundDone && !r.Upstairs)Centre(r.LeftWing?"Through the lounge to the stairs   >":"Stairs to the right   >",151,24,Paper);
                 if(r.State==Beat.Room && r.Room!=Site.Living && !r.AtItem && !r.AtExit)Centre(r.Visited((int)r.Room)?"Return to the door on the left":r.Room==Site.Kitchen && r.X>r.InteriorX?"<   Check the broken cup":"Look around to the right",151,24,Paper);
             }
@@ -230,9 +231,11 @@ namespace ClockOut
             var line=r.Line;
             if(line!=null)
             {
-                Fill(new Rect(338,647,761,119),Ink,9);
-                if(line[0]!='[')Text(new Rect(344,652,750,32),"AYAAN",21,Gold);
-                Text(new Rect(345,line[0]=='['?656:680,746,line[0]=='['?92:80),line,30,line[0]=='['?Ice:Paper);
+                // Leave the steps and the crossing visible during the arrival.
+                float top=r.State==Beat.Enter?23:647;
+                Fill(new Rect(338,top,761,119),Ink,9);
+                if(line[0]!='[')Text(new Rect(344,top+5,750,32),"AYAAN",21,Gold);
+                Text(new Rect(345,top+(line[0]=='['?9:33),746,line[0]=='['?92:80),line,30,line[0]=='['?Ice:Paper);
             }
         }
         void PauseCorner(FinaleRun r)

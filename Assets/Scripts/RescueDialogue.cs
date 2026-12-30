@@ -20,8 +20,8 @@ namespace ClockOut
         static Line S(string text,float t=0)=>new("SANA",text,t);
         static Line Cue(string text,float t=2)=>new("",text,t);
         static readonly Line[] Glass={
-            Cue("[Infected approaching]"),S("Ayaan? Is that you?"),S("Thank God! You're alive!"),
-            A("Sana? What are you doing in there?"),S("I locked myself inside when everything started."),
+            Cue("[Infected approaching]"),Cue("[Sana raises a hand behind the glass]"),
+            S("Ayaan…"),A("Sana?"),S("I locked myself in when it started."),
             S("They've been outside for hours."),A("Stay quiet. I'll find a way to get you out."),
             A("The door's completely blocked."),A("There must be another way inside."),
             A("If I move that cabinet, I should be able to reach the vent.")};
@@ -30,11 +30,11 @@ namespace ClockOut
             S("No. I think I'm okay."),S("What's happening out there?"),A("I don't know. Everyone's turning."),
             A("We need to get out of this building."),S("Have you spoken to your family?"),
             A("No. I couldn't reach them."),A("I have to get home."),S("Then let's get out of here.")};
-        static readonly Line[] Plan={A("This shutter needs two people to open it."),S("Tell me what to do."),
-            A("Go to that switch. Wait for my signal.")};
+        static readonly Line[] Plan={A("Two releases. We have to press them together."),S("Tell me what to do."),
+            A("Take the first switch. Wait for my signal.")};
         static readonly Line[] Count={A("On three.",1.3f),A("One...",.84f),A("Two...",.84f),A("Three!",.72f)};
         static readonly Line[] Opened={Cue("[Security shutter opening]",1.65f),S("It's opening!"),A("Come on. Let's go.")};
-        static readonly Line[] Noise={Cue("[Chair crashing onto the floor]",1.65f),S("Oh no!",1.18f),S("I'm sorry!",1.4f),A("Forget it. We need to move!",2.15f)};
+        static readonly Line[] Noise={Cue("[Chair crashing onto the floor]",.93f),S("Oh no!",.77f),S("I'm sorry!",.9f)};
         static readonly Line[] Safe={S("Thank you!",1.3f),A("Run!",1.05f)};
         static readonly Line[] Farewell={
             S("Wait. I know that staircase."),S("It connects to the building next door."),
@@ -47,6 +47,7 @@ namespace ClockOut
         Line speech;
         float speechAge;
         public Line Caption=>speech;
+        public float Gesture=>speech.Text==null?0:Mathf.Sin(Mathf.PI*Mathf.Clamp01(speechAge/speech.Duration));
         public float Opacity=>Mathf.Clamp01(Mathf.Min(speechAge,speech.Duration-speechAge)*5.5f);
         public int Sentence{get;private set;}
         void Say(Line line)

@@ -12,6 +12,14 @@ namespace ClockOut
         {
             ClearLines();Floor=null;Phase=LiftPhase.Landing;Age=0;
             LowMode=Running=Walking=false;Crouch=0;
+            // Add only the basement patrols. The lobby and floor 02 still have five.
+            if(Patrols.Length!=Garage.WalkerCount)
+            {
+                var guards=new Patrol[Garage.WalkerCount];
+                System.Array.Copy(Patrols,guards,Patrols.Length);
+                for(int i=Patrols.Length;i<guards.Length;i++)guards[i]=new Patrol(0,0,Garage.Gate);
+                Patrols=guards;
+            }
             Parking=new Garage(this,checkpoint);
         }
         public enum GarageBeat
@@ -19,12 +27,12 @@ namespace ClockOut
             Arrival, Search, EnterCar, Dashboard, Started, LeaveCar, ToBooth,
             Booth, Opening, Return, Besieged, Drive, Street, Next
         }
-        public sealed class Garage
+        public sealed partial class Garage
         {
             readonly OfficeEncounter g;
             public const float Car=69, Handle=Car+.23f, Booth=96.30f, Gate=101.8f;
             public const int Bays=15, Capacity=100;
-        public static int Ignition=>Tuning.Ignition;
+            public static int Ignition=>Tuning.Ignition;
             public static readonly int[] Watts={20,30,15,10};
             public readonly ParkingLock Bolt=new();
             public int Save {get;private set;}
@@ -44,10 +52,15 @@ namespace ClockOut
             public bool AtWindow=>State==Beat.Besieged && siege>0;
             public float Impact=>AtWindow?Pow(Max(0,Sin(siege*7)),5):0;
             public bool Jammed,Pause,Reduce;
-            public float Strike(Patrol p)=>State==Beat.Besieged && Abs(p.X-Car)<2.2f?
+            public float Strike(Patrol p)=>(State==Beat.Besieged || State==Beat.Started && Motor) && Abs(p.X-Car)<2.2f?
                 Pow(Max(0,Sin(Time*7+p.X*2)),3):0;
             public bool Final=>Save==13;
-            public bool Free=>State==Beat.Search || State==Beat.ToBooth || State==Beat.Return;
+            public const int WalkerCount=7;
+            const int Driver=WalkerCount-2,Responders=Driver-1;
+            public bool Motor=>State==Beat.Started && Age<8.3f || State==Beat.Besieged || State==Beat.Drive;
+            public bool Headlights=>Motor && ((Accessories&1)!=0 || Final);
+            public bool Locked=>Final && (State==Beat.EnterCar && Age>=1.8f || InCar);
+            public float EngineAge {get;private set;}
             public bool InCar=>State==Beat.Dashboard || State==Beat.Started || State==Beat.Besieged || State==Beat.Drive;
             public bool AtCar=>Abs(g.Player-Handle)<1.52f;
             public bool AtBooth=>Abs(g.Player-Booth)<1.16f;
@@ -71,17 +84,41 @@ namespace ClockOut
                 Clamp(g.Player+(Free?g.Look*1.28f:0),0,98);
             public string Objective=>State switch
             {
-                Beat.Search=>AtCar?"ENTER YOUR CAR":Tuning.Guided?"FIND YOUR CAR   /   B-12   →":"FIND YOUR CAR",
+                Beat.Search=>HasWire?AtCar?"OPEN THE CAR LOCK":"RETURN TO B-12   →":
+                    Missing?AtBag?"INSPECT THE BAG":g.Player>Bag?"LOOK FOR SOMETHING USEFUL   ←":"LOOK FOR SOMETHING USEFUL   →":
+                    AtCar?"CHECK YOUR CAR":Tuning.Guided?"FIND YOUR CAR   /   B-12   →":"FIND YOUR CAR",
                 Beat.Return=>AtCar?"ENTER YOUR CAR":"RETURN TO YOUR CAR",
-                Beat.ToBooth=>AtBooth?"ENTER SECURITY BOOTH":"OPEN THE PARKING EXIT GATE",
+                Beat.ToBooth=>HasPass?AtBooth?"USE THE ACCESS CARD":"RETURN TO THE BOOTH   →":
+                    NeedPass?AtPass?"INSPECT THE BELONGINGS":g.Player>PassX?"LOOK FOR AN ACCESS CARD   ←":"LOOK FOR AN ACCESS CARD   →":
+                    AtBooth?"CHECK THE BOOTH DOOR":"OPEN THE PARKING EXIT GATE",
                 _=>""
             };
-            public string Action=>State==Beat.ToBooth?(AtBooth?"BOOTH":"") : AtCar?"ENTER CAR":"";
-            public string Warning=>g.Chase?"INFECTED  /  RUN":InCover?"IN COVER":g.Nearest.State==Guard.Investigate?"INVESTIGATING":"";
-            public enum Sound { None,Door,Fail,Start,Stop,Step,Jam,Motor,Strike,Drive }
+            public string Action=>AtPass || AtBag?"INSPECT":
+                State==Beat.ToBooth && AtBooth?(HasPass?"SWIPE ID":"CHECK"):
+                AtCar && State!=Beat.ToBooth?(Final?"ENTER CAR":HasWire?"USE WIRE":!Missing?"CHECK":""):
+                Carrying?"AIM":NearbyTrim>=0?"PICK UP":"";
+            public string Warning
+            {
+                get
+                {
+                    if(g.Chase && !InCover)return "INFECTED  /  RUN";
+                    bool search=false,investigate=false;
+                    for(int i=0;i<WalkerCount;i++)
+                    {
+                        if(Abs(g.Patrols[i].X-g.Player)>10)continue;
+                        search|=g.Patrols[i].State==Guard.Search;
+                        investigate|=g.Patrols[i].State==Guard.Investigate;
+                    }
+                    if(search)return InCover?"IN COVER  /  SEARCHING":"SEARCHING";
+                    if(investigate)return InCover?"IN COVER  /  INVESTIGATING":"INVESTIGATING";
+                    return InCover?"IN COVER":"";
+                }
+            }
+            public enum Sound { None,Door,Fail,Start,Stop,Step,Jam,Motor,Strike,Drive,Clatter }
             public Sound Cue;
-            readonly float[] home={12,29,47,63,81};
-            readonly float[] alarm=new float[5],memory=new float[5],contact=new float[5];
+            static readonly float[] home={10,22,34,46,55,64,81};
+            readonly float[] alarm=new float[WalkerCount],memory=new float[WalkerCount],contact=new float[WalkerCount];
+            readonly float[] lure=new float[WalkerCount],bait=new float[WalkerCount];
             float from,velocity;
             bool found,remembered,panic,almost,unsafeWarning;
             readonly string[] captions=new string[12];
@@ -112,14 +149,14 @@ namespace ClockOut
                 g.Player=checkpoint==11?-6.05f:Final?Booth:Handle;
                 if(checkpoint>11)
                 {
-                    Accessories=0;found=remembered=true;
+                    Accessories=0;found=remembered=Missing=HasWire=CarOpen=Linked=true;HasPass=Final;
                     g.Crouch=1;g.LowMode=true;
                 }
-                for(int i=0;i<5;i++)
+                for(int i=0;i<WalkerCount;i++)
                 {
                     float x=home[i];
-                    if(checkpoint==12 && i>=2)x=i==2?56:i==3?67:74;
-                    if(Final && i>=2)x=i==2?70:i==3?79:87;
+                    if(checkpoint==12 && i>=Responders)x=i==Responders?56:i==Driver?67:74;
+                    if(Final && i>=Responders)x=i==Responders?70:i==Driver?79:87;
                     g.Patrols[i].PlaceFloor(x);
                 }
                 if(checkpoint==11)
@@ -141,6 +178,7 @@ namespace ClockOut
             public void Power(int button)
             {
                 if(!PowerVisible || Failed>0)return;
+                if(Routing && button!=4)return;
                 if(button>=0 && button<4 && !Final){Accessories^=1<<button;Cue=Sound.Step;return;}
                 if(button!=4)return;
                 if(Available<Ignition && !Final)
@@ -149,7 +187,14 @@ namespace ClockOut
                     Lines("[Ignition failed]   Only "+Available+" units available.");
                     return;
                 }
-                Cue=Sound.Start;
+                if(!Final && !Linked)
+                {
+                    if(!Routing){Routing=true;Cue=Sound.Step;Lines("I need to match the ignition signals.");return;}
+                    if(!Aligned){Failed=.65f;Cue=Sound.Fail;Lines("The channels don't match.");return;}
+                    Linked=true;Routing=false;
+                }
+                EngineAge=0;Cue=Sound.Start;
+                System.Array.Clear(lure,0,lure.Length);
                 if(Final)
                 {
                     Switch(Beat.Besieged);
@@ -163,33 +208,59 @@ namespace ClockOut
             }
             public void ClosePanel()
             {
+                if(Inspecting){Inspection=SearchSite.None;return;}
+                if(PickingLock){PickingLock=false;return;}
+                if(Aiming){Aiming=false;return;}
+                if(Routing){Routing=false;Failed=0;return;}
                 if(State!=Beat.Booth || Bolt.Released)return;
                 Switch(Beat.ToBooth);g.LowMode=true;Cue=Sound.Door;
             }
             void Enter()
             {
+                if(AtBag){Inspect(SearchSite.Bag);return;}
+                if(AtPass){Inspect(SearchSite.Belongings);return;}
                 if(State==Beat.ToBooth && AtBooth)
                 {
+                    if(!HasPass)
+                    {
+                        NeedPass=true;Cue=Sound.Jam;
+                        Lines("Locked. I should look for an access card nearby.");
+                        return;
+                    }
                     from=g.Player;Switch(Beat.Booth);g.Look=1;Cue=Sound.Jam;
                     if(!Jammed)Lines("The gate won't open.","Something's jammed the locking mechanism.","There must be a manual release.");
                     Jammed=true;unsafeWarning=false;
                 }
                 else if(State!=Beat.ToBooth && AtCar)
                 {
-                    from=g.Player;Switch(Beat.EnterCar);
-                    g.Look=1;g.LowMode=false;Cue=Sound.Door;
-                    Lines(Final?"[Driver's door locking]":"There it is.");
+                    if(!HasWire)
+                    {
+                        Missing=true;Cue=Sound.Jam;
+                        Lines("My key... I must have dropped it.","I need to look around for something I can use.");
+                        return;
+                    }
+                    if(CarOpen)OpenDriverDoor();
+                    else {PickingLock=true;wire[0]=14;velocity=0;g.LowMode=true;Lines("");}
                 }
+                else Distraction();
             }
 
             public void Tick(float dt,int dir,bool run,bool use,bool low)
             {
                 Time+=dt;Age+=dt;Failed=Max(0,Failed-dt);
                 if(next<last && (hold+=dt)>3.25f){next++;hold=0;}
+                if(Inspecting || PickingLock){g.Crouch=MoveTowards(g.Crouch,1,dt*4.2f);g.Walking=g.Running=false;return;}
+                if(Motor)EngineAge+=dt;
+                UpdateThrow(dt);
                 bool inside=State==Beat.Booth || State==Beat.Opening && Age<3;
                 BoothDepth=MoveTowards(BoothDepth,inside?1:0,dt*1.23f);
                 g.Running=g.Walking=false;
-                if(Free)
+                if(OnFoot && !Free)
+                {
+                    velocity=0;
+                    if(pick>=0)g.Crouch=MoveTowards(g.Crouch,1,dt*4.2f);
+                }
+                else if(Free)
                 {
                     g.Crouch=MoveTowards(g.Crouch,low?1:0,4.2f*dt);
                     if(dir!=0)g.Look=dir;
@@ -211,17 +282,18 @@ namespace ClockOut
                         if(Age>=3.2f)Switch(Beat.Search);
                         break;
                     case Beat.EnterCar:
+                        if(Final && Locked && Age-dt<1.8f){Cue=Sound.Door;Lines("[Driver's door locks]");}
                         g.Player=SmoothStep(from,Handle,Age/.6f);
                         g.Crouch=MoveTowards(g.Crouch,0,dt*3);
                         if(Age>=1.95f)
                         {
                             Switch(Beat.Dashboard);
                             if(!Final){Lines("Come on...","Please don't do this now.","The battery's weak. I need to switch everything unnecessary off.");Cue=Sound.Fail;}
-                            else Cue=Sound.Door;
                         }
                         break;
                     case Beat.Started:
-                        if(Age>=9.65f){Switch(Beat.LeaveCar);Cue=Sound.Stop;}
+                        if(Age>=8.3f && Age-dt<8.3f)Cue=Sound.Stop;
+                        if(Age>=9.65f)Switch(Beat.LeaveCar);
                         break;
                     case Beat.LeaveCar:
                         if(Age>=1.95f)
@@ -234,7 +306,7 @@ namespace ClockOut
                         g.Player=SmoothStep(from,Booth,Age/.5f);
                         g.Crouch=MoveTowards(g.Crouch,0,dt*3);
                         if(BoothDepth>.5f)g.Look=-1;
-                        if(!unsafeWarning && Age>10 && g.Patrols[4].X>87){unsafeWarning=true;Lines("[Infected approaching]","[Movement outside the security booth]");}
+                        if(!unsafeWarning && Age>10 && g.Patrols[WalkerCount-1].X>87){unsafeWarning=true;Lines("[Infected approaching]","[Movement outside the security booth]");}
                         if(Bolt.Released){Switch(Beat.Opening);Cue=Sound.Motor;Lines("[Parking gate opening]","That's it! The gate's open!","Now I just need to get back to the car.");}
                         break;
                     case Beat.Opening:
@@ -246,7 +318,7 @@ namespace ClockOut
                         }
                         break;
                     case Beat.Besieged:
-                        if(siege==0 && Abs(g.Patrols[3].X-Car)<1.4f){Lines("[Infected surrounding the vehicle]","Get away from me!");siege=dt;}
+                        if(siege==0 && Abs(g.Patrols[Driver].X-Car)<1.4f){Lines("[Infected surrounding the vehicle]","Get away from me!");siege=dt;}
                         else if(siege>0)siege+=dt;
                         if(siege>=4.7f){Switch(Beat.Drive);Cue=Sound.Drive;}
                         break;
@@ -260,65 +332,80 @@ namespace ClockOut
                         if(Age>=4.3f)g.Outcome=Result.Escaped;
                         break;
                 }
-                for(int i=0;i<5;i++)MoveWalker(i,dt);
+                for(int i=0;i<WalkerCount;i++)MoveWalker(i,dt);
             }
 
             void MoveWalker(int i,float dt)
             {
                 var p=g.Patrols[i];
                 float dx=g.Player-p.X,dist=Abs(dx);
-                bool hidden=InCover || !Free;
-                bool loud=g.Running && dist<5.1f*Tuning.Hearing;
+                bool hidden=InCover || !OnFoot;
+                bool loud=g.Running && dist<(Final?9.4f:5.1f)*Tuning.Hearing;
                 bool sees=!hidden && (dx*p.Facing>=0 && dist<(g.Crouch>.63f?1.55f:3.8f)*Tuning.Sight || dist<.72f);
                 float target=home[i]+Sin(Time*.36f+i*1.65f)*5.25f;
-                float speed=.84f*Tuning.Patrol;
+                // Different patrol cadences, with the same spacing and alert overrides.
+                float speed=(.84f+.085f*Sin(Time*1.52f+i*2.19f))*Tuning.Patrol;
                 Guard state=Guard.Patrol;
-                if(State==Beat.Started || State==Beat.Besieged || State==Beat.Drive || State==Beat.LeaveCar)
+                if(i>=Responders && (State==Beat.Started || State==Beat.Besieged || State==Beat.Drive || State==Beat.LeaveCar))
                 {
-                    if(i>=2)
+                    // A crank is a sound at a fixed bay. Stagger responses, then
+                    // search around the stopped engine. The getaway is a visible chase.
+                    bool attack=State==Beat.Besieged || State==Beat.Drive;
+                    float response=(.12f+Abs(home[i]-Car)*.023f)*Tuning.Reaction;
+                    if(EngineAge>=response)
                     {
-                        bool attack=State==Beat.Besieged || State==Beat.Drive;
-                        target=CarX+(i-3)*(attack?1.16f:1.55f);
-                        speed=attack?4.08f:1.63f;
-                        state=attack?Guard.Chase:Guard.Investigate;
+                        float point=CarX+(i-Driver)*(attack?1.16f:1.55f);
+                        bool close=Abs(p.X-point)<.55f;
+                        target=attack?point:Patrol.Sweep(point,EngineAge+i,.28f);
+                        speed=attack?4.08f:close?.83f:2.86f*Tuning.Chase;
+                        state=attack?Guard.Chase:!Motor || close?Guard.Search:Guard.Investigate;
                     }
                 }
-                else if(State==Beat.Booth && i>=3)
+                else if(State==Beat.Booth && i>=Driver)
                 {
-                    target=Booth-.8f-(4-i)*4.5f+Sin(Time*.66f)*1.1f;speed=1.55f;state=Guard.Investigate;
+                    target=Booth-.8f-(WalkerCount-1-i)*4.5f+Sin(Time*.66f)*1.1f;speed=1.55f;state=Guard.Investigate;
                 }
-                else if((State==Beat.Opening || Final && Age<13) && i>=2)
+                else if((State==Beat.Opening || Final && Age<13) && i>=Responders)
                 {
-                    target=Gate-2-(4-i)*1.63f;state=Guard.Investigate;speed=1.96f;
+                    target=Gate-2-(WalkerCount-1-i)*1.63f;state=Guard.Investigate;speed=1.96f;
                 }
-                else if(Save==12 && i>=2 && Age<11)
+                else if(Save==12 && i>=Responders && Age<11)
                 {
-                    target=Car-3+(i-3)*1.7f;state=Guard.Investigate;speed=1.24f;
+                    target=Car-3+(i-Driver)*1.7f;state=Guard.Search;speed=1.24f;
                 }
-                if(Final && Free && g.Running && g.Player<83 && i>=2 && p.X>g.Player && dist<11)
+                if(!OnFoot)alarm[i]=lure[i]=0;
+                bool spotted=OnFoot && p.Notices(sees,dt);
+                if(spotted || loud)
                 {
-                    target=g.Player;speed=3.52f;state=Guard.Chase;
-                }
-                if(!Free)alarm[i]=0;
-                if(Free && (p.Notices(sees,dt) || loud))
-                {
+                    lure[i]=0;
                     memory[i]=g.Player;alarm[i]=1.9f*Tuning.Search;
                 }
-                if(Free && alarm[i]>0)
+                if(lure[i]>0)
+                {
+                    lure[i]=Max(0,lure[i]-dt);
+                    float age=5.6f*Tuning.PhoneSearch-lure[i];
+                    bool close=Abs(p.X-bait[i])<1;
+                    target=close?Patrol.Sweep(bait[i],age,.54f):bait[i];
+                    state=close?Guard.Search:Guard.Investigate;
+                    speed=(close?1.05f:2.96f)*Tuning.Chase;
+                }
+                else if(alarm[i]>0)
                 {
                     alarm[i]=Max(0,alarm[i]-dt);
-                    target=memory[i];speed=Min(3.79f,(Final?3.68f:3.48f)*Tuning.Chase);
-                    state=hidden?Guard.Search:Guard.Chase;
+                    float age=1.9f*Tuning.Search-alarm[i];
+                    target=spotted?memory[i]:Patrol.Sweep(memory[i],age,.38f);
+                    speed=Min(3.79f,(Final?3.68f:3.48f)*Tuning.Chase);
+                    state=spotted?Guard.Chase:loud?Guard.Investigate:Guard.Search;
                 }
                 // Front and rear lanes only connect in exposed gaps.
                 if(i>0)target=Max(target,g.Patrols[i-1].X+.83f);
-                if(i<4)target=Min(target,g.Patrols[i+1].X-.83f);
+                if(i<WalkerCount-1)target=Min(target,g.Patrols[i+1].X-.83f);
                 p.FloorMove(target,dt*speed,state);
-                if(State==Beat.Besieged && Abs(p.X-Car)<2.2f)p.FloorMove(Car,0,state);
-                bool reach=Free && !Solid(p.X) && !Solid(g.Player) && Abs(p.X-g.Player)<.65f;
+                if(Motor && State!=Beat.Drive && Abs(p.X-Car)<2.2f)p.FloorMove(Car,0,state);
+                bool reach=OnFoot && !Solid(p.X) && !Solid(g.Player) && Abs(p.X-g.Player)<.65f;
                 contact[i]=reach?contact[i]+dt:0;
                 if(g.Captor==null && contact[i]>=(g.Crouch>.63f?.56f: .105f)*Tuning.Attack)
-                {g.Captor=p;g.Outcome=Result.Caught;}
+                {Aiming=false;g.Captor=p;g.Outcome=Result.Caught;}
             }
         }
     }

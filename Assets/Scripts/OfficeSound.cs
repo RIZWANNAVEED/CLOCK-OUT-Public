@@ -10,10 +10,9 @@ namespace ClockOut
         readonly AudioSource ring, room, steps, heart, music;
         public bool HasMusic => music.clip != null;
         float level = 1;
-        readonly AudioClip shoe, drag, latch, thunder;
+        readonly AudioClip shoe, drag, latch;
         readonly AudioClip snarl, grab, bite, fall;
         bool chasing;
-        float previousStormAge;
 
         public OfficeSound(GameObject owner)
         {
@@ -67,16 +66,6 @@ namespace ClockOut
                 float spring = .12f * Wave(189 - 45*u, u) * Mathf.Sin(Mathf.Min(1, u/OfficeDoor.SwingTime)*Mathf.PI);
                 return knock + spring + .58f * Thump(u - OfficeDoor.SwingTime, 76);
             });
-            float rumble = 0, air = 0;
-            thunder = Clip("Distant thunder", 3.2f, t =>
-            {
-                rumble += .038f * (Noise() - rumble);
-                air += .09f * (rumble - air);
-                float tail = Mathf.Clamp01(3.2f - t);
-                float body = .65f + .35f * Mathf.Sin(9 * t + 2 * Mathf.Sin(4 * t));
-                return (1.9f * air + .48f * rumble) * Mathf.Min(1, t * 28) * body *
-                    Mathf.Exp(-.88f * t) * tail;
-            });
             // Rough, irregular vocal pulse under a rush of breath, followed by short
             // cloth and impact layers. Cue them from the animation clock.
             float phase = 0;
@@ -128,7 +117,6 @@ namespace ClockOut
             if(room)room.volume=Mathf.MoveTowards(room.volume,RainVolume*level*gain,dt*.077f);
         }
 
-        public void MenuThunder() => steps.PlayOneShot(thunder,.91f);
         public void DayStep(AudioSource source) => source.PlayOneShot(shoe,.105f);
 
         public void Morning(bool active)
@@ -156,11 +144,7 @@ namespace ClockOut
         public void Update(OfficeEncounter game, bool footfall, float scuff, float fear)
         {
             bool playing = game.Outcome == OfficeEncounter.Result.Playing;
-            float stormAge = OfficeStorm.SinceFlash(game.Elapsed);
             if (game.Elapsed == 0) steps.Stop();
-            else if (playing && stormAge >= OfficeStorm.Delay && previousStormAge < OfficeStorm.Delay)
-                steps.PlayOneShot(thunder, .67f);
-            previousStormAge = stormAge;
             float tension = Mathf.InverseLerp(.47f, 1, fear);
             heart.volume = playing ? .29f * tension * tension * level : 0;
             heart.pitch = Mathf.Lerp(.9f, 1.36f, tension);
@@ -191,7 +175,7 @@ namespace ClockOut
 
         public void Release()
         {
-            foreach (var clip in new[] {room.clip, ring.clip, heart.clip, shoe, drag, latch, thunder, snarl, grab, bite, fall})
+            foreach (var clip in new[] {room.clip, ring.clip, heart.clip, shoe, drag, latch, snarl, grab, bite, fall})
                 Object.Destroy(clip);
         }
     }

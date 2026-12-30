@@ -43,15 +43,60 @@ namespace ClockOut
             "Try row 1, column 1.","Try row 1, column 2.","Try row 1, column 3.",
             "Try row 2, column 1.","Try row 2, column 2.","Try row 2, column 3.",
             "Try row 3, column 1.","Try row 3, column 2.","Try row 3, column 3."};
+        // Patterns describe the actual clipped cross at each switch. Pick a shortest
+        // path first, then prefer a move which leaves fewer red lamps on screen.
+        static readonly string[] patterns={
+            "Top left L","Top edge T","Top right L",
+            "Left edge T","Centre cross","Right edge T",
+            "Bottom left L","Bottom edge T","Bottom right L"};
+        static int CountLamps(int mask)
+        {
+            int count=0;
+            while(mask!=0){mask&=mask-1;count++;}
+            return count;
+        }
+        public static int Recommend(int bits)
+        {
+            int best=-1,fewest=10;
+            for(int i=0;i<9;i++)
+            {
+                int next=Toggle(bits,i);
+                if(distance[next]>=distance[bits])continue;
+                int red=CountLamps(All^next);
+                if(red<fewest){fewest=red;best=i;}
+            }
+            return best;
+        }
+        int cachedBits=-1,recommended;
+        string pattern;
+        void RefreshHint()
+        {
+            if(cachedBits==Bits)return;
+            cachedBits=Bits;
+            recommended=Recommend(Bits);
+            if(recommended<0)return;
+            int mask=Toggle(0,recommended);
+            int red=CountLamps(mask & ~Bits);
+            int green=CountLamps(mask & Bits);
+            pattern=patterns[recommended]+" flips "+red+" red and "+green+" green.";
+        }
+        public int HintFootprint
+        {
+            get
+            {
+                if(!Hint || Solved || Tuning.Minimal)return 0;
+                RefreshHint();
+                return Tuning.Guided?1<<recommended:Toggle(0,recommended);
+            }
+        }
         public string Guidance
         {
             get
             {
-                if(Tuning.Minimal)return "A switch flips its direct neighbours.";
-                if(Tuning.Guided)
-                    for(int i=0;i<9;i++)
-                        if(distance[Toggle(Bits,i)]<distance[Bits])return steps[i];
-                return "Tap below each red light, starting at the top.";
+                if(Solved)return "CALL CIRCUIT RESTORED";
+                if(Tuning.Minimal)return "A switch flips itself and its direct neighbours.";
+                RefreshHint();
+                return Tuning.Guided?steps[recommended]:pattern;
             }
         }
         public RelayBoard(bool restored)
@@ -96,7 +141,9 @@ namespace ClockOut
         public bool AtPanel=>Abs(Player+3.58f)<.64f;
         public bool AtLift=>Abs(Player+2.28f)<.68f;
         public bool Inside=>InLiftArea && Phase>=LiftPhase.BasementButton;
-        public float Strike=>Inside?Sin(PI*Clamp01(PulseAge/.35f)):0;
+        internal const float LiftFloor=-3.115f,BankX=-1.16f,ButtonY=-1.64f;
+        internal float LiftFeet=>LiftFloor+.12f*SmoothStep(0,1,InverseLerp(-1.88f,-.42f,Player));
+        public float Strike=>Inside?Sin(PI*Clamp01(PulseAge/(Phase==LiftPhase.BasementButton?.21f:.35f))):0;
         public string LiftGoal=>Phase switch
         {
             LiftPhase.Landing=>"REACH THE ELEVATOR",
@@ -104,7 +151,7 @@ namespace ClockOut
             LiftPhase.Ready=>"CALL THE ELEVATOR",
             LiftPhase.Calling=>"Wait for the lift.",
             LiftPhase.Enter=>"GET INSIDE THE ELEVATOR",
-            LiftPhase.BasementButton=>"PRESS B REPEATEDLY!",
+            LiftPhase.BasementButton=>Buttons<Tuning.Basement?"PRESS B REPEATEDLY!":"BRACE FOR THE INFECTED",
             LiftPhase.Defend=>"KEEP THEM OUT!",
             _=>"B   /   BASEMENT"
         };
@@ -126,7 +173,7 @@ namespace ClockOut
             if(!Inside && dir!=0)
             {
                 Look=dir;
-                Player=Clamp(Player+dir*dt*(run?3.6f:1.58f),-5.7f,Phase==LiftPhase.Enter?-.26f:-2.03f);
+                Player=Clamp(Player+dir*dt*(run?3.6f:1.58f),-5.7f,Phase==LiftPhase.Enter && Doors>.76f?-.26f:-2.03f);
             }
             if(Phase==LiftPhase.Landing && AtLift && use){NextLift(LiftPhase.Fault);Say(14,2);}
             else if(Phase==LiftPhase.Fault)
@@ -147,11 +194,12 @@ namespace ClockOut
             else if(Phase==LiftPhase.Enter)
             {
                 Doors=SmoothStep(0,1,Age/.82f);
-                if(Player>=-.42f){Look=1;NextLift(LiftPhase.BasementButton);}
+                if(Player>=-.42f){Running=false;Look=-1;NextLift(LiftPhase.BasementButton);}
             }
             else if(Phase==LiftPhase.BasementButton)
             {
-                if(basement && PulseAge>=.21f){Buttons++;PulseAge=0;}
+                if(basement && Buttons<Tuning.Basement && PulseAge>=.21f){Buttons++;PulseAge=0;}
+                if(Buttons>=Tuning.Basement && PulseAge>.17f)Look=1;
                 if(Buttons>=Tuning.Basement)Doors=MoveTowards(Doors,.73f,dt*.34f);
                 if(Buttons>=Tuning.Basement && Age>=1.7f && Lead.X<=.97f)
                 {
@@ -163,7 +211,7 @@ namespace ClockOut
                 if(push && PulseAge>=.36f && Lead.X<=1.32f)
                 {
                     Hits++;PulseAge=0;
-                    foreach(var p in Patrols)p.Recoil();
+                    Lead.Recoil(1);
                     if(Hits==Tuning.Defence)NextLift(LiftPhase.Closing);
                 }
                 Doors=MoveTowards(Doors,.73f-Tuning.DoorStep*Hits,dt*.62f);

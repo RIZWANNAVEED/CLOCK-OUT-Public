@@ -259,7 +259,9 @@ namespace ClockOut
             Object.Destroy(lens);
             if (audio) Resources.UnloadAsset(audio);
             // These resources belong exclusively to the prologue.
-            foreach (var plate in plates.Values) if(plate) Resources.UnloadAsset(plate);
+            // The Engineering desk still renders the family frame after handoff.
+            foreach (var plate in plates)
+                if(plate.Key!="Keepsake" && plate.Value) Resources.UnloadAsset(plate.Value);
         }
     }
 }

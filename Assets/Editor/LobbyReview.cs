@@ -30,6 +30,7 @@ namespace ClockOut.Editor
             var old=settings.editorInputBehaviorInPlayMode;
             var bg=settings.backgroundBehavior;
             var touch=record?InputSystem.AddDevice<Touchscreen>("Lobby test"):null;
+            Keyboard detourKeys=null;
             if(record)
             {
                 settings.backgroundBehavior=InputSettings.BackgroundBehavior.IgnoreFocus;
@@ -80,6 +81,14 @@ namespace ClockOut.Editor
             {
                 Check(g.Lobby && g.Patrols.Length==5 && !g.Broken,"entry");
                 RelayReview.Verify();
+                var hero=GameObject.Find("Ayaan").GetComponent<CharacterMotion>();
+                void CheckReach(Vector2 target,string action)
+                {
+                    Vector2 hand=hero.PhonePosition;
+                    hand.x*=Mathf.Sign(hero.FacingAngle);
+                    float error=Vector2.Distance((Vector2)hero.transform.position+hand,target);
+                    Check(error<.11f,action+" hand error "+error);
+                }
                 if(record)
                 {
                     Step();yield return wait;
@@ -131,6 +140,9 @@ namespace ClockOut.Editor
                     yield return Shot("SofaShelter");
                     r.ReviewFrom(Area.Lobby);g=r.Game;
                     Walk(4.22f);
+                    Walk((Sofas[1]+Sofas[2])*.5f);
+                    Check(!g.Screened && g.CanReachAcrossLobby(g.Player),"visible gap between cushions");
+                    yield return Shot("Gap");
                 }
                 // Hard's patrol reaches the last sofa earlier. Let it clear both gaps.
                 if(Difficulty.Minimal){Walk(9.65f);Wait(70);}
@@ -144,12 +156,16 @@ namespace ClockOut.Editor
                 if(record){yield return Shot("Trolley");yield return Tap(up.TransformPoint(up.rect.center),true);}else Step(up:true);
                 Wait(36);
                 Check(g.Depth==1 && g.Pushes==0,"grab");
+                var cart=GameObject.Find("Trays").GetComponent<SpriteRenderer>();
+                Check(cart.sortingOrder>GameObject.Find("Waiting area").GetComponent<SpriteRenderer>().sortingOrder,"cart lane");
                 for(int i=0;i<g.RequiredPushes;i++)
                 {
                     if(record)yield return Tap(up.TransformPoint(up.rect.center),true);else Step(up:true);
                     Step(up:true);
                     Check(g.Pushes==i+1,"push "+i);
                     Wait(5);
+                    Check(Mathf.Abs(hero.transform.position.y+3.335f)<.002f,"grounded push");
+                    CheckReach((Vector2)cart.transform.position+new Vector2(.715f,.628f),"trolley");
                     if(record && i==8)yield return Shot("Push");
                     Wait(16);
                 }
@@ -161,14 +177,32 @@ namespace ClockOut.Editor
                 if(record){Wait(115);yield return Shot("Passing");}
                 for(int i=0;i<800 && g.Patrols[4].X>-3.90f;i++)Step();
                 Check(g.Hidden && g.ClearDesk && !g.Chase,"first cover");
+                if(record)
+                {
+                    Wait(330);
+                    Check(g.Hidden && g.ClearDesk && !g.Chase && g.Lead.State==Guard.Patrol,"incident settles without blocking reception");
+                }
                 Step(use:true);Wait(34);Walk(Reception);Step(use:true);
-                Check(g.Panel==View.Reception,"desk");
+                var tray=GameObject.Find("Reception keys").GetComponent<SpriteRenderer>();
+                Check(g.Panel==View.Reception && !tray.enabled,"desk before discovery");
                 if(record)yield return Tap(r.PanelPoint(new Vector2(333,340)));else g.Examine();
                 Wait(26);
                 Check(g.DrawerKey && !g.HasKey,"drawer");
                 if(record){yield return Shot("Key");yield return Tap(r.PanelPoint(new Vector2(365,339)));}else g.TakeKey();
                 Wait(26);
-                Check(g.HasKey && g.Luring,"spill");
+                Check(g.KeyStaged && tray.enabled && !g.HasKey && g.Panel==View.Closed && g.ByDrawer,"discovery before pickup");
+                g.TakeKey();
+                Check(!g.HasKey,"drawer input cannot also collect");
+                if(record)
+                {
+                    yield return Shot("Counter");
+                    var take=(RectTransform)GameObject.Find("Overtime HUD/Safe area/USE").transform;
+                    yield return Tap(take.TransformPoint(take.rect.center),true);
+                }
+                else Step(use:true);
+                Wait(26);
+                Check(!g.KeyStaged && g.HasKey && g.Luring,"spill");
+                Check(g.Subtitle.Contains("alarm") && g.Opacity>.8f,"alarm plan before panel");
                 if(record)yield return Shot("Spill");
                 Walk(4.1f);Step(use:true);Wait(35);
                 for(int i=0;i<570 && g.Lead.X<5.45f;i++)Step();
@@ -189,6 +223,8 @@ namespace ClockOut.Editor
                 Check(g.Hidden && g.Ring==0,"grace");
                 for(int j=0;j<260 && g.Ring<=0;j++)Step();
                 Check(g.Ring>17.9f && g.Luring,"bell");
+                if(record)foreach(var patrol in g.Patrols)
+                    Check(patrol.State==Guard.Investigate && patrol.GrabWindup==0,"bell redirects every Walker without contact through cover");
                 if(record)yield return Shot("Ringing");
                 for(int j=0;j<480 && g.Patrols[4].X>2.75f;j++)Step();
                 Step(use:true);Wait(34);
@@ -202,7 +238,16 @@ namespace ClockOut.Editor
                 if(record)yield return Shot("Escape");
                 for(int i=0;i<45 && !g.Departing;i++)Step(1);
                 Check(g.Outcome==Result.Crossing,"lobby crossing");
-                Wait(130);g=r.Game;
+                Wait(21);
+                if(record)yield return Shot("Entrance21");
+                Wait(23);
+                if(record)yield return Shot("Entrance44");
+                Wait(23);
+                var landing=GameObject.Find("Beyond the entrance").GetComponent<SpriteRenderer>();
+                Check(landing.enabled && landing.bounds.Contains(new Vector3(hero.transform.position.x,hero.transform.position.y,0)) &&
+                    hero.transform.position.y<landing.bounds.min.y+.72f,"feet over landing floor");
+                if(record)yield return Shot("Entrance67");
+                Wait(63);g=r.Game;
                 Check(g.InLiftArea && g.Phase==LiftPhase.Landing,"landing");
                 Wait(65);
                 if(record){yield return Shot("Stairs");Wait(297);}
@@ -249,15 +294,22 @@ namespace ClockOut.Editor
                 Check(g.Phase==LiftPhase.Enter && g.Doors>.98f,"lift arrived");
                 Check(g.Lead.X>3,"approach delay");
                 if(record)yield return Shot("Arrival");
+                Walk(-1.1f);
+                if(record)yield return Shot("Threshold");
                 Walk(-.37f);
                 Check(g.Inside,"enter lift");
+                var bank=GameObject.Find("Basement key").transform;
+                Vector2 bankTouch=Camera.main.WorldToScreenPoint(bank.position);
                 var use=(RectTransform)GameObject.Find("Overtime HUD/Safe area/USE").transform;
                 for(int j=0;j<Difficulty.Basement;j++)
                 {
-                    if(record)yield return Tap(use.TransformPoint(use.rect.center),true);
+                    if(record)yield return Tap(j==1?bankTouch:(Vector2)use.TransformPoint(use.rect.center),true);
                     else r.Advance(1/60f,new OfficeHud.Commands{Basement=true});
-                    Wait(15);
+                    Wait(5);
+                    Check(g.Buttons==j+1 && g.Look==-1,"facing the basement control");
+                    CheckReach(bank.position,"basement");
                     if(record && j==1)yield return Shot("BasementButton");
+                    Wait(10);
                 }
                 for(int i=0;i<210 && g.Phase!=LiftPhase.Defend;i++)Step();
                 Check(g.Phase==LiftPhase.Defend,"defense");
@@ -267,9 +319,17 @@ namespace ClockOut.Editor
                     else r.Advance(1/60f,new OfficeHud.Commands{Push=true});
                     r.Advance(1/60f,new OfficeHud.Commands{Push=true});
                     Check(g.Hits==j+1,"debounce "+j);
+                    if(j==0)Check(g.Lead.Stumble==0 && g.Patrols[1].Stumble==0,"no recoil before contact");
                     Wait(8);
+                    CheckReach(new Vector2(g.Lead.X-.33f,hero.transform.position.y+1.49f),"push");
                     if(record && j<4)yield return Shot("Defense"+j);
-                    Wait(22);
+                    Wait(3);
+                    Check(g.Lead.Stumble>.65f && g.Patrols[1].Stumble<.01f,"front contact first");
+                    if(record && j==1)yield return Shot("Recoil");
+                    Wait(7);
+                    if(record && j==1)yield return Shot("Reaction");
+                    Check(g.Patrols[4].Stumble==0,"no remote recoil");
+                    Wait(12);
                 }
                 Wait(210);
                 Check(g.Phase==LiftPhase.Descend && g.Doors==0,"closed");
@@ -295,7 +355,15 @@ namespace ClockOut.Editor
                     }
                     Check(seats==DetourFloor.Seats.Length,"all covers");
                 }
-                Walk(8);Step(use:true);
+                Walk(8);
+                if(record)
+                {
+                    var desk=GameObject.Find("Security").GetComponent<SpriteRenderer>();
+                    float top=desk.bounds.min.y+desk.bounds.size.y*.385f;
+                    Check(top-hero.transform.position.y is >1f and <1.36f,"security desk height");
+                    yield return Shot("Desk");
+                }
+                Step(use:true);
                 Check(f.Feed==0,"live cameras");
                 if(record)yield return Shot("CCTV");
                 Vector2 Point(float x,float y)
@@ -323,34 +391,188 @@ namespace ClockOut.Editor
                     var test=new OfficeEncounter(Area.Lift,true);
                     test.BeginFloor(9);
                     Check(test.Floor.Trapped && test.Floor.B==1 && test.Floor.Speaker==0,"restore shutters");
+                    var quiet=new OfficeEncounter(Area.Lift,true);
+                    quiet.BeginFloor(9);
+                    for(int i=0;i<650;i++)
+                    {
+                        quiet.Tick(1f/60,1,false,false,false,true);
+                        Check(quiet.Floor.Agitation==0 && quiet.Floor.Impact==0,"quiet storage crossing");
+                    }
+                    bool hit=false;
+                    for(int i=0;i<180;i++)
+                    {
+                        test.Tick(1f/60,1,true,false,false);
+                        hit|=test.Floor.Impact>.55f;
+                        Check(test.Floor.Trapped && test.Outcome==Result.Playing,"storage containment");
+                    }
+                    Check(hit,"noise provokes storage strikes");
+                    for(int i=0;i<360;i++)test.Tick(1f/60,0,false,false,false);
+                    Check(test.Floor.Agitation==0 && test.Floor.Impact==0,"storage settles");
                     for(int i=0;i<660 && test.Player<47;i++)test.Tick(1f/60,1,true,false,false);
                     Check(test.Floor.Noise>.8f && test.Floor.Alert>0 && test.Outcome==Result.Playing,"noise investigation");
                 }
-                Walk(15);if(record)yield return Shot("Trapped");
+                Walk(15);
+                if(record)
+                {
+                    yield return Shot("Trapped");
+                    bool struck=false;
+                    int hits=0;
+                    for(int i=0;i<110;i++)
+                    {
+                        Step();
+                        for(int j=0;j<4;j++)
+                        {
+                            var actor=g.Patrols[j];
+                            if(actor.Pound>.78f)hits|=1<<j;
+                            Check(actor.X>11 && actor.X<18,"contained behind grille");
+                        }
+                        if(!struck && f.Pounding && f.Impact>.93f)
+                        {
+                            yield return Shot("Pounding");
+                            struck=true;
+                        }
+                    }
+                    Check(struck && hits==15,"all four strike the shutter");
+                }
+                Walk(38);
+                if(record)yield return Shot("Service");
                 Walk(44);
                 for(int i=0;i<100;i++)r.Advance(1f/60,new OfficeHud.Commands{Move=1,Down=true});
                 Check(f.Noise<.2f && f.Alert==0,"quiet");
-                if(record)yield return Shot("Noise");
-                for(int i=0;i<560 && g.Player<54.96f;i++)r.Advance(1f/60,new OfficeHud.Commands{Move=1,Down=true});
-                Step(use:true);Check(f.Terminal && f.Save==10,"terminal");
-                if(record)yield return Shot("Terminal");
                 if(record)
                 {
-                    yield return Tap(Point(700,458));Wait(213);Check(f.Restored,"touch restart");
+                    yield return Shot("Noise");
+                    var shards=GameObject.Find("Broken safety glass").GetComponent<MeshFilter>();
+                    var glass=shards.sharedMesh;
+                    var bounds=shards.GetComponent<Renderer>().bounds;
+                    Check(bounds.min.x>=DetourFloor.GlassStart && bounds.max.x<=DetourFloor.GlassEnd &&
+                          bounds.max.y< -2.96f && bounds.min.y> -3.68f,"grounded glass field");
+                    for(int j=0;j<32;j++)r.Advance(1f/60,new OfficeHud.Commands{Move=-1,Down=true});
+                    Check(shards.sharedMesh==glass && shards.GetComponent<Renderer>().bounds==bounds &&
+                        f.OnGlass && f.Noise<.2f && f.Alert==0,"quiet reverse on fixed shards");
+                    yield return Shot("Reverse");
+                }
+                for(int i=0;i<560 && g.Player<54.96f;i++)
+                {
+                    var sentinel=g.Patrols[4];
+                    float start=sentinel.X;
+                    r.Advance(1f/60,new OfficeHud.Commands{Move=1,Down=true});
+                    if(Mathf.Abs(sentinel.X-start)>.00001f)
+                        Check((sentinel.X-start)*sentinel.Facing>0,"reset patrol faces movement");
+                }
+                if(record)yield return Shot("ResetGuard");
+                Step(use:true);Check(f.Terminal && f.Save==10,"terminal");
+                Check(!f.Levelled,"service reset needs calibration");
+                var fixture=new OfficeEncounter(Area.Lift,true);
+                fixture.BeginFloor(10);
+                var panel=fixture.Floor;
+                var visited=new System.Collections.Generic.HashSet<(int,int)>();
+                void Explore()
+                {
+                    var original=(panel.LeftLevel,panel.RightLevel);
+                    if(!visited.Add(original))return;
+                    for(int key=10;key<=13;key++)
+                    {
+                        panel.Command(key);
+                        if((panel.LeftLevel,panel.RightLevel)==original)continue;
+                        Check(Mathf.Abs(panel.LeftLevel)<=DetourFloor.RailLimit &&
+                            Mathf.Abs(panel.RightLevel)<=DetourFloor.RailLimit,"calibration stop");
+                        Explore();
+                        panel.Command(key^1);
+                        Check((panel.LeftLevel,panel.RightLevel)==original,"adjustment reverses");
+                    }
+                }
+                Explore();
+                int ticks=2*DetourFloor.RailLimit+1;
+                Check(visited.Contains((0,0)) && visited.Count==(ticks*ticks+1)/2,"all calibration states recoverable");
+                var leftStart=f.LeftLevel;
+                var rightStart=f.RightLevel;
+                if(record)yield return Shot("Terminal");
+                f.Command(8);Wait(390);
+                Check(f.Terminal && !f.Restored && f.Progress==0 && g.Outcome==Result.Playing,"cannot confirm out of level");
+                int Adjustment()
+                {
+                    // Correct the larger common/differential error first.
+                    int drive=f.LeftLevel+f.RightLevel,trim=f.LeftLevel-f.RightLevel;
+                    return Mathf.Abs(drive)>Mathf.Abs(trim)?drive>0?10:11:trim>0?12:13;
+                }
+                int first=Adjustment();
+                if(record)yield return Tap(Point(403+211*(first-10),385));else f.Command(first);
+                int l=f.LeftLevel,h=f.RightLevel;
+                Check(Mathf.Abs(l-leftStart)==1 && Mathf.Abs(h-rightStart)==1,"one calibration tick");
+                f.Command(4);Step(use:true);
+                Check(f.Terminal && l==f.LeftLevel && h==f.RightLevel,"panel close preserves adjustment");
+                for(int j=0;j<6 && !f.Levelled;j++)
+                {
+                    int move=Adjustment();
+                    if(record)yield return Tap(Point(403+211*(move-10),385));else f.Command(move);
+                }
+                Check(f.Levelled && !f.Restored && f.Progress==0,"level both sensors before restart");
+                if(record)
+                {
+                    yield return Shot("Levelled");
+                    yield return Tap(Point(700,476));Wait(86);
+                    Check(f.Progress>0,"touch restart starts");
+                    f.Command(4);f.Command(10);
+                    Check(f.Terminal && f.Levelled,"restart interlocked");
+                    yield return Shot("Restart");
+                    Wait(127);Check(f.Restored,"touch restart");
+                    yield return Shot("ResetLive");
                     Wait(230);Check(g.Outcome==Result.Caught,"idle chase capture");
                     Wait(175);r.Advance(1f/60,new OfficeHud.Commands{Retry=true});g=r.Game;f=g.Floor;
                     Check(f!=null && f.Save==10 && f.Terminal && f.Trapped && !f.Restored,"terminal retry");
                 }
-                f.Command(8);Wait(Mathf.CeilToInt(210*Difficulty.Interaction)+3);Check(f.Restored,"restart");
+                if(record)Check(leftStart==f.LeftLevel && rightStart==f.RightLevel,"retry restores calibration");
+                if(record)
+                {
+                    detourKeys=InputSystem.AddDevice<Keyboard>("Detour keys");
+                    IEnumerator Press(Key key)
+                    {
+                        InputSystem.QueueStateEvent(detourKeys,new KeyboardState(key));
+                        for(int j=0;j<4;j++){yield return wait;r.ReadDetour();Step();}
+                        InputSystem.QueueStateEvent(detourKeys,new KeyboardState());
+                        yield return wait;r.ReadDetour();Step();
+                    }
+                    yield return Press(Key.Enter);
+                    Check(!f.Restored && f.Progress==0,"keyboard interlock");
+                    yield return Press(Key.A);
+                    Check(f.LeftLevel==leftStart-1 && f.RightLevel==rightStart-1,"held key is one step");
+                    yield return Press(Key.D);
+                    yield return Press(Key.S);
+                    yield return Press(Key.W);
+                    Check(f.LeftLevel==leftStart && f.RightLevel==rightStart,"keyboard reversals");
+                    for(int j=0;j<6 && !f.Levelled;j++)
+                        yield return Press(Adjustment() switch{10=>Key.LeftArrow,11=>Key.RightArrow,12=>Key.DownArrow,_=>Key.UpArrow});
+                    yield return Press(Key.Enter);
+                    InputSystem.RemoveDevice(detourKeys);detourKeys=null;
+                }
+                else f.Command(8);
+                Wait(Mathf.CeilToInt(210*Difficulty.Interaction)+3);Check(f.Restored,"restart");
                 for(int i=0;i<990 && g.Player>.4f;i++)
                 {
                     r.Advance(1f/60,new OfficeHud.Commands{Move=-1,Run=true});
+                    if(record && i<=90 && i%15==0)yield return Shot("GuardChase"+i);
                     if(record && i==290)yield return Shot("DetourChase");
                 }
                 Check(f.ChaseTime>15 && f.ChaseTime<20 && g.Player<1,"chase");
                 Step(use:true);Check(f.Boarded,"board");
                 if(record)yield return Tap(Point(730,462));else f.Command(9);
-                Wait(440);
+                Wait(65);
+                if(record)yield return Shot("Closing02");
+                Wait(92);
+                Check(f.Closed==1 && f.CabinDepth==1 && g.Player==0,"fully boarded");
+                if(record)
+                {
+                    var doorL=GameObject.Find("Lift L").GetComponent<SpriteRenderer>();
+                    var doorR=GameObject.Find("Lift R").GetComponent<SpriteRenderer>();
+                    var a=doorL.bounds;var b=doorR.bounds;
+                    int layer=hero.GetComponent<UnityEngine.Rendering.SortingGroup>().sortingOrder;
+                    Check(a.max.x>=b.min.x && Mathf.Max(a.min.y,b.min.y)<hero.transform.position.y-.12f &&
+                        Mathf.Min(a.max.y,b.max.y)>hero.transform.position.y+2.1f &&
+                        Mathf.Min(doorL.sortingOrder,doorR.sortingOrder)>layer,"closed leaves cover feet and head");
+                    yield return Shot("Sealed");
+                }
+                Wait(283);
                 Check(g.Returned && g.Look==-1 && g.Crouch==0,"resting on return");
                 if(record)yield return Shot("ReturnRest");
                 Wait(465);
@@ -370,8 +592,21 @@ namespace ClockOut.Editor
                     Walk(g.ExitX);Step(use:true);Wait(155);g.Close();Walk(Cart+.94f);Step(up:true);Wait(35);
                     for(int j=0;j<g.RequiredPushes;j++){Step(up:true);Wait(22);}
                     Wait(65);
-                    for(int j=0;j<600 && g.Outcome==Result.Playing;j++)Step(1);
+                    bool reaching=false;
+                    for(int j=0;j<600 && g.Outcome==Result.Playing;j++)
+                    {
+                        Step(1);
+                        if(!reaching && g.Nearest.GrabWindup>.5f && g.Outcome==Result.Playing)
+                        {
+                            Check(g.CanReachAcrossLobby(g.Nearest.X),"clear path on approach");
+                            reaching=true;
+                            yield return Shot("Windup");
+                        }
+                    }
+                    Check(reaching,"warn before capture");
                     Check(g.Outcome==Result.Caught && !BehindSofa(g.Player) && g.CanReachAcrossLobby(g.Captor.X),"exposed capture");
+                    Check(Mathf.Abs(g.Captor.X-g.Player)>.48f,"separate bodies during an aisle catch");
+                    yield return Shot("Contact");
                     var root=GameObject.Find("Ayaan").transform;
                     for(int t=0;t<180;t++)
                     {
@@ -379,7 +614,7 @@ namespace ClockOut.Editor
                         Check(Mathf.Abs(root.position.y+3.335f)<.001f,"capture ground");
                     }
                     r.Advance(1f/60,new OfficeHud.Commands{Retry=true});g=r.Game;
-                    Check(g.Lobby && g.Locked && !g.ScannerOffline && !g.Broken && !g.HasKey && !g.AlarmUsed &&
+                    Check(g.Lobby && g.Locked && !g.ScannerOffline && !g.Broken && !g.KeyStaged && !g.HasKey && !g.AlarmUsed &&
                         g.Delay==0 && g.Ring==0 && g.Pushes==0 && g.CartX==Cart && g.Winds==0,"checkpoint reset");
                     var baseline=new OfficeEncounter(Area.Lobby);
                     for(int i=0;i<5;i++)Check(g.Patrols[i].X==baseline.Patrols[i].X,"patrol reset");
@@ -391,6 +626,7 @@ namespace ClockOut.Editor
                 if(record)
                 {
                     AudioListener.volume=volume;
+                    if(detourKeys!=null)InputSystem.RemoveDevice(detourKeys);
                     InputSystem.RemoveDevice(touch);
                     settings.editorInputBehaviorInPlayMode=old;
                     settings.backgroundBehavior=bg;

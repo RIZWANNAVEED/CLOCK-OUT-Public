@@ -1,5 +1,9 @@
 # Overtime atmospheric layers
 
+**[v29](../PROJECT_STATUS.md)**
+
+Historical reference. Keep the original brief with its milestone. Use the current handoff for the Android build, booth scale and audio changes.
+
 These are original source assets from the built-in image generator. The cloud bank renders between the existing skyline and rain, with a second pass for the tile reflection. The desk panel renders behind the actor. See [visual design](../VISUAL_DESIGN.md) for the separate in-engine evidence.
 
 ## Monsoon sky

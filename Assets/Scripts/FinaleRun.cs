@@ -48,7 +48,10 @@ namespace ClockOut
         public float LeftLimit=>Room==Site.Living?-LoungeDoor+.76f:Centre+.76f;
         public float RightLimit=>Room==Site.Living?LoungeDoor-.76f:InteriorX+(Room is Site.Drawing or Site.Study?1.48f:2.1f);
         public bool AtExit=>X<=LeftLimit+.6f || Room==Site.Living && X>=RightLimit-.6f;
-        public float Entry=>State==Beat.Enter?S((Age-1.01f)/1.24f):State<Beat.Enter?0:1;
+        // Cut on the stride across the sill.
+        public const float PorchContact=1.48f, ThresholdCut=2.34f;
+        public float Entry=>State==Beat.Enter?S(Age/ThresholdCut):State<Beat.Enter?0:1;
+        public float PorchSwing=>State==Beat.Enter?S((Age-PorchContact)/.66f):0;
         public float Opening=>State==Beat.Give?S(Age/1.27f):State>Beat.Give?1:0;
         public float StairIndex=>Steps*InverseLerp(Stair,Landing,X);
         int directionThrough;
@@ -98,21 +101,22 @@ namespace ClockOut
             Beat.Room when AtItem=>Visits[(int)Room],
             Beat.Room when AtExit=>"EXIT ROOM",
             Beat.Letter=>CanContinue?"CONTINUE":"NEXT",
-            Beat.Push when Ready=>"OPEN",
+            Beat.Push=>"OPEN",
             _=>null
         };
+        bool suggestedUpstairs;
         string remark,second;
         float until;
         public string Line=>State switch
         {
-            Beat.Arrival=>Age<2.6f?"Finally... I'm home.":Age<5.32f?"Why is the door open?":"Something's wrong.",
+            Beat.Arrival=>Age<2.6f?"I made it...":Age<5.32f?"Why is the door open?":"Something's wrong.",
             Beat.Enter=>Age<2.58f?"I'm home!":"Can anyone hear me?",
             Beat.Search when Room==Site.Children && Age<2.55f=>null,
             Beat.Search=>Replies[(int)Room],
             Beat.Knock=>Age<2.46f?"[Movement behind the bedroom door]":Age<4.8f?"Are you in there?":"It's me!",
-            Beat.Blocked=>Age<1.55f?"[The key turns. Something blocks the door.]":Age<4.82f?"Why have you locked yourselves in?":"Open the door... Please!",
+            Beat.Blocked=>Age<1.55f?"[The key turns. Something blocks the door.]":Age<4.82f?"No... You can still hear me, can't you?":"Open the door... Please!",
             Beat.Push when Attempts==0=>"[The door won't move]",
-            Beat.Give=>"[Furniture scraping across the floor]",
+            Beat.Give=>"[The door gives way]",
             Beat.Reunion=>Age<2.65f?"Thank God...":"I found you!",
             Beat.Reveal=>Age<2.36f?"No...":"No, no, no...",
             Beat.Embrace when Age>3.5f && Age<6.2f=>"[Ayaan gasps as they bite him.]",
@@ -200,7 +204,10 @@ namespace ClockOut
                 case Beat.Arrival:if(Age>=8)Begin(Beat.Outside);break;
                 case Beat.Outside:if(k.act)Begin(Beat.Enter);break;
                 case Beat.Enter:
-                    Travel(0,Age/2.08f,dt);
+                    float old=X;
+                    X=Lerp(start,-.405f,S(Age/1.38f))+.665f*S((Age-1.95f)/1.08f);
+                    Speed=(X-old)/dt;
+                    Stride+=Abs(X-old)/1.48f;
 
                     if(Age>=5.53f)Begin(Beat.Room);break;
                 case Beat.Hall:Hall(dt,k);break;
@@ -232,7 +239,11 @@ namespace ClockOut
                         bool entering=State==Beat.Unlock;
                         if(entering)Unlocked|=1<<(int)Room;
                         Begin(entering?Beat.Room:Beat.Hall);
-                        if(!entering && !Upstairs && GroundDone)Say("They're not down here.","Maybe they're upstairs.");
+                        if(!entering && !Upstairs && GroundDone && !suggestedUpstairs)
+                        {
+                            suggestedUpstairs=true;
+                            Say("They're not down here.","Maybe they're upstairs.");
+                        }
                     }
                     break;
                 case Beat.Room:

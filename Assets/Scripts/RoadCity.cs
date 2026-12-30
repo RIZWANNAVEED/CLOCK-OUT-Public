@@ -16,7 +16,8 @@ namespace ClockOut
         readonly Camera office,view;
         readonly Batch sky,street,walls,steel,traffic,infected,stride,closure,light,cloud,sign,trees,grass;
         readonly Batch[] all;
-        readonly bool oldEnabled;
+        readonly bool oldEnabled,driving;
+        readonly Batch people,reflections,wetCars,glints,rain;
         readonly Shader shader;
         static readonly Rect Whole=new(0,0,1,1);
         static readonly Color Cool=new(.39f,.69f,1,.48f), Amber=new(1,.31f,.053f,.7f), Red=new(1,.032f,.005f,.79f);
@@ -44,6 +45,8 @@ namespace ClockOut
                 var r=node.AddComponent<MeshRenderer>();
                 r.shadowCastingMode=ShadowCastingMode.Off;r.receiveShadows=false;
                 mat=new Material(city.shader);
+                mat.SetFloat("_Driving",city.driving?1:0);
+                if(type==9)mat.SetTexture("_Wet",Art("Tarmac"));
                 mat.SetFloat("_Layer",type);mat.SetFloat("_Z",soft?0:1);
                 mat.mainTexture=surface?surface:name=="Steel" || name=="Light"?Texture2D.whiteTexture:
                     name=="WalkerStride"?Resources.Load<Material>("RoadHome/WalkerStride").mainTexture:Art(name);
@@ -68,35 +71,53 @@ namespace ClockOut
         }
         public RoadCity(Camera stage=null)
         {
+            driving=stage==null;
             office=stage?stage:Camera.main;
             oldEnabled=office.enabled;
             shader=Resources.Load<Shader>("RoadHome/RoadLight");
-            root=new GameObject("07 • The Road Home");
+            root=new GameObject(driving?"08 • The Road Home":"09 • The Run Home");
             var eye=new GameObject("Driver eye");eye.transform.SetParent(root.transform,false);
             view=eye.AddComponent<Camera>();
             view.clearFlags=CameraClearFlags.SolidColor;view.backgroundColor=new Color(.068f,.1f,.13f);
             view.nearClipPlane=.075f;view.farClipPlane=340;view.cullingMask=1<<Layer;
             view.allowHDR=false;view.allowMSAA=false;view.useOcclusionCulling=false;
             sky=new Batch(this,"Horizon",0,0);
-            street=new Batch(this,"Tarmac",1,1);
+            street=new Batch(this,"Tarmac",1,1,driving);
             walls=new Batch(this,"Frontage",2,2);
             steel=new Batch(this,"Steel",4,3);
             sign=new Batch(this,"Wayfinding",4,4);
             traffic=new Batch(this,"Wrecks",3,6);
             infected=new Batch(this,"Pursuit",3,7);
-            stride=new Batch(this,"WalkerStride",3,7);
+            if(!driving)stride=new Batch(this,"WalkerStride",3,7);
             closure=new Batch(this,"Blockade",3,8);
             light=new Batch(this,"Light",5,11,true);
             cloud=new Batch(this,"Tarmac",6,12,true);
             trees=new Batch(this,"Sheesham",3,5);
             grass=new Batch(this,"Verge",7,2);
-            all=new[]{sky,street,walls,steel,sign,trees,grass,traffic,infected,stride,closure,light,cloud};
+            people=new Batch(this,"Swarm",3,8);
+            if(driving)
+            {
+                // Reflected surfaces below the road are drawn between the wet
+                // base and the raised pavement. No extra camera or render target.
+                reflections=new Batch(this,"Shop reflections",9,2,true,Art("Frontage"));
+                wetCars=new Batch(this,"Vehicle reflections",9,3,true,Art("Wrecks"));
+                glints=new Batch(this,"Light on asphalt",10,4,true,Art("Tarmac"));
+                rain=new Batch(this,"Rain on glass",11,14,true,Art("Tarmac"));
+                all=new[]{sky,street,walls,steel,sign,trees,grass,traffic,infected,closure,light,cloud,
+                    people,reflections,wetCars,glints,rain};
+            }
+            else all=new[]{sky,street,walls,steel,sign,trees,grass,traffic,infected,stride,closure,light,cloud,people};
             office.enabled=false;
         }
         public void Dispose()
         {
             if(office)office.enabled=oldEnabled;
-            root.SetActive(false);ReleaseChase();foreach(var b in all)b.Dispose();Object.Destroy(root);
+            // On Play Mode exit the scene root may already be gone. Still
+            // release the runtime meshes and materials owned by the batches.
+            if(root)root.SetActive(false);
+            ReleaseChase();
+            foreach(var b in all)b.Dispose();
+            if(root)Object.Destroy(root);
         }
         static float Curve(float z)=>5.1f*Sin(z*.026f)+2.7f*Sin(z*.041f);
         static Vector3 P(float x,float y,float z)=>new(x+Curve(z),y,z);
@@ -162,12 +183,14 @@ namespace ClockOut
                 var exterior=side<0?tile:new Rect(tile.xMax,tile.y,-tile.width,tile.height);
                 Wall(walls,x,z,20,h,exterior,Gray(.63f+.09f*(seed%5)));
                 Board(walls,x+side*6,0,z,12,h,tile,Gray(.54f));
+                if(driving)Frontage(x,z,h,side,style,exterior);
                 if(style!=0 && seed%2==0)Bloom(x-side*.3f,3,z+10,4,Amber);
                 Ground(street,side*10.48f,z,6.96f,20,new Rect(side*10.48f-3.48f,z,6.96f,20),Color.white,.14f);
                 for(int n=0;n<10;n++)Wall(steel,side*7,z+n*2,2,.18f,Whole,n%2==1?Gray(.22f):Gray(.021f));
             }
+            else if(driving)SideStreet(side,z);
             if(i%8!=7 && seed%5<=1)Tree(side*8.64f,z+3,4.64f+seed%3,.64f);
-            if(i%8==6)
+            if(i%8==6 && (driving || i!=30))
             {
                 Column(side*6.8f,z+14,.16f,5,Gray(.039f));
                 Board(steel,side*6.8f,3.4f,z+13.95f,.58f,1.62f,Whole,Gray(.008f));
@@ -208,9 +231,16 @@ namespace ClockOut
             bool warm=index%3==0 || night>.57f && side<0;
             Column(x,z,.124f,6.25f,Gray(.05f));
             Board(steel,side*5.52f,6.12f,z-.04f,2.8f,.11f,Whole,Gray(.08f));
+            if(driving && side>0)Cables(z,side);
             if((index+side*3)%11==0)return;
             Board(steel,side*4.07f,6.01f,z-.1f,1.04f,.125f,Whole,Color.white);
-            Bloom(side*4.07f,6.06f,z-.12f,5.8f,warm?Amber:Cool);
+            if(driving)
+            {
+                var lamp=warm?new Color(1,.51f,.21f,.63f):new Color(.48f,.87f,1,.6f);
+                Ground(glints,side*4.07f,z-21,4.12f,22,Whole,lamp,.029f);
+                Bloom(side*4.07f,6.06f,z-.12f,4.35f,lamp);
+            }
+            else Bloom(side*4.07f,6.06f,z-.12f,5.8f,warm?Amber:Cool);
             Bloom(side*4.07f,6.06f,z-.13f,1.1f,Color.white);
             var color=warm?new Color(.98f,.43f,.15f,.104f):new Color(.5f,.75f,.92f,.073f);
             Board(light,side*4.07f,-1.2f,z,7,9,Whole,color);
@@ -236,6 +266,11 @@ namespace ClockOut
             float h=height[k];
             if(hit && k>4){h*=Max(.06f,1-age*2.7f);x+=age*2;}
             Ground(light,x,z-2.4f,w*1.95f,4.51f,Whole,new Color(0,0,0,.96f));
+            if(driving)
+            {
+                Ground(light,x,z-.65f,w*1.38f,1.26f,Whole,new Color(0,0,0,.97f),.023f);
+                if(z-eyeZ<67)Board(wetCars,x,0,z,w,-h,uv[k],Color.white);
+            }
             Board(traffic,x,.01f,z,w,h,uv[k],Gray(.94f));
             if(k==0 || k==2 || k==3 || k==6)
             {
@@ -244,7 +279,8 @@ namespace ClockOut
                 for(int j=-1;j<=1;j+=2)
                 {
                     Bloom(x+j*w*.351f,y,z,1.64f,signal);
-                    Ground(light,x+j*w*.35f,z-4.6f,.89f,5,Whole,new Color(signal.r,signal.g,signal.b,.3f));
+                    if(driving)Ground(glints,x+j*w*.35f,z-7.4f,1.36f,7.44f,Whole,signal,.024f);
+                    else Ground(light,x+j*w*.35f,z-4.6f,.89f,5,Whole,new Color(signal.r,signal.g,signal.b,.3f));
                 }
             }
         }
@@ -259,19 +295,27 @@ namespace ClockOut
             float u=starts[i]/1536f,w=widths[i]/1536f;
             return new Rect(runRight?u+w:u,i<4?.515f:.015f,runRight?-w:w,.48f);
         }
-        void Runner(float x,float z,bool profile,bool turn,float fallen)
+        void Runner(float x,float z,bool profile,bool turn,float fallen,int variant=-1)
         {
-            float gait=Sin(time*13+z);
+            float cycle=variant<0?time:time*(.94f+.045f*(variant%4))+variant*.31f;
+            float gait=Sin(cycle*13+z);
+            float scale=variant<0?1:.94f+.035f*(variant%4);
+            Color tint=variant<0?Color.white:(variant%3) switch
+            {
+                0=>new Color(.72f,.84f,1),
+                1=>new Color(1,.69f,.55f),
+                _=>new Color(.75f,.89f,.73f)
+            };
             Rect src=profile?new Rect(.282f,.061f,.347f,.86f):new Rect(0,.003f,.278f,.993f);
             if(turn)src=new Rect(src.xMax,src.y,-src.width,src.height);
             float w=profile?1.35f:1.02f;
             Ground(light,x,z-.67f,1.63f,1.28f,Whole,new Color(0,0,0,.82f));
             if(profile)
             {
-                var step=Stride(time+z*.018f,!turn);
-                Board(stride,x,.026f+fallen*.33f,z,Abs(step.width)*5.63f,1.78f-fallen*1.39f,step,Gray(1.2f),fallen*.83f);
+                var step=Stride(cycle+z*.018f,!turn);
+                Board(stride,x,.026f+fallen*.33f,z,Abs(step.width)*5.63f*scale,(1.78f-fallen*1.39f)*scale,step,Gray(1.2f)*tint,fallen*.83f);
             }
-            else Board(infected,x+.028f*gait,.045f*Abs(gait)+fallen*.46f,z,w,1.79f-fallen*1.43f,src,Gray(.91f),fallen*.86f);
+            else Board(infected,x+.028f*gait,.045f*Abs(gait)+fallen*.46f,z,w*scale,(1.79f-fallen*1.43f)*scale,src,Gray(.91f)*tint,fallen*.86f);
         }
         void Roadblock(RoadRun r)
         {
@@ -290,10 +334,13 @@ namespace ClockOut
             }
 
             Tree(RoadRun.TreeX,r.CrashZ,8.4f,.86f);
-            if(r.State==Beat.Blockade && !r.FrontStrike)
+            // The runner emerges from the far side of a stalled delivery truck. Align its path
+            // to the front corner of the bonnet before switching to glass space.
+            if(r.State==Beat.Blockade)
             {
-                float u=r.Age/RoadRun.StrikeAt;
-                Runner(Lerp(-6.08f,-.08f,u),r.StrikeZ+1.94f,true,false,0);
+                Vehicle(2,5.11f,r.StrikeZ-.96f,false,0);
+                if(!r.FrontStrike)
+                    StreetRunner(r.CrossingX,r.StrikeZ+2.65f,RoadRun.StoryLook,r.Age*1.85f,-1,true);
             }
         }
 
@@ -345,17 +392,25 @@ namespace ClockOut
             foreach(var h in r.Items)
             {
                 if(h.z<eyeZ || h.z-eyeZ>132 || final && h.z>=r.StrikeZ-2)continue;
-                if(h.kind==Kind.Crossing)Runner(h.x,h.z,true,h.slide<0,Clamp01(h.hitAge*3));
+                if(h.kind==Kind.Crossing)
+                {
+                    if(!h.struck)StreetRunner(h.x,h.z,h.look,time*1.51f+h.look*.31f,Sign(h.slide),true);
+                }
                 else Vehicle((int)h.kind,h.x,h.z,h.struck,h.hitAge);
             }
             for(int i=0;i<r.Mob.Length;i++)
             {
                 var w=r.Mob[i];
                 if(!w.active || w.slot!=0 || w.z<eyeZ+.76f || w.z>eyeZ+88)continue;
-                if(final && w.x<0 && w.z>=r.StrikeZ-4)continue;
-                Runner(w.x,w.z,w.sprinting,w.sprinting?w.headingLeft:w.x>0,0);
+                if(final && w.z>=r.StrikeZ-10)continue;
+                bool fast=w.sprinting || i==r.Foe;
+                float direction=fast?(w.headingLeft?-1:1)*Clamp01(Abs(w.x-r.X)*.31f):0;
+                StreetRunner(w.x,w.z,RoadRun.Appearance(i),time*(fast?1.44f+i%4*.087f:.54f)+i*.27f,direction,fast);
             }
             if(final)Roadblock(r);
+            // Use the screen-facing surface only in the car. Glass damage
+            // and the cabin are drawn later in the same windshield space.
+            Board(rain,r.X,0,eyeZ+3,22,6,Whole,new Color(view.aspect,r.Speed01,0,1));
             var state=new Vector4(r.Z,time,night,.075f*r.Wheel);
             if(final)state.z=1+.46f*Clamp01(1-Abs(r.Age-1.9f)/1.62f);
             foreach(var b in all)b.Commit(state);

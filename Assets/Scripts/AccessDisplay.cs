@@ -62,7 +62,7 @@ namespace ClockOut
                 m.color=new Color(.62f,.76f,.84f);
             }
         }
-        public void Dispose(){ReleaseGarage();ReleaseLift();foreach(var sprite in objects)if(sprite)Object.Destroy(sprite);foreach(var sprite in tools)Object.Destroy(sprite);foreach(var sprite in art)Object.Destroy(sprite);}
+        public void Dispose(){ReleaseGarage();ReleaseLift();if(cutout)Object.Destroy(cutout);if(grounding)Object.Destroy(grounding);foreach(var sprite in objects)if(sprite)Object.Destroy(sprite);foreach(var sprite in tools)Object.Destroy(sprite);foreach(var sprite in art)Object.Destroy(sprite);}
         public void Reset(OfficeEncounter g)
         {
             ResetGate(g);
@@ -79,6 +79,7 @@ namespace ClockOut
         public void Pause(bool held)
         {
             if(bell){if(held)bell.Pause();else bell.UnPause();}
+            if(motor && motor.gameObject.activeInHierarchy){if(held)motor.Pause();else motor.UnPause();}
             if(held){heart.Pause();fx.Pause();}
             else {heart.UnPause();fx.UnPause();}
         }
@@ -137,6 +138,13 @@ namespace ClockOut
         public bool Read(OfficeEncounter g)
         {
             if(Keyboard.current?.escapeKey.wasPressedThisFrame==true)return true;
+            var keys=Keyboard.current;
+            if(g.Panel==View.Reception && keys!=null && (keys.eKey.wasPressedThisFrame || keys.spaceKey.wasPressedThisFrame))
+            {
+                if(g.DrawerKey)g.TakeKey();
+                else if(g.Lift==0)g.Examine();
+                return false;
+            }
             var t=Touchscreen.current?.primaryTouch;
             var m=Mouse.current;
             bool touch=t!=null && (t.press.isPressed||t.press.wasReleasedThisFrame||t.press.wasPressedThisFrame);
@@ -366,7 +374,7 @@ namespace ClockOut
                 obj.width=440-435*u;
             }
             Photo(obj,i);
-            TextAt(new Rect(34,641,680,62),u>.5f?"Tap again to put it back":verbs[i],25,paper);
+            TextAt(new Rect(34,641,680,62),u>.5f && i==0?"Check the named desk for the four-digit code.":u>.5f?"Tap again to put it back":verbs[i],25,paper);
         }
     }
 }

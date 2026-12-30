@@ -159,9 +159,8 @@ namespace ClockOut.Editor
                             if (age == 10) still = "Start";
                             if (age == 46) still = "Glance";
                             if (age == 79) still = "Flinch";
-                            lightning |= light.StormLevel > .8f && cloud.isVisible && reflection.isVisible &&
-                                cloud.color.a > .8f && reflection.sharedMaterial.IsKeywordEnabled("_TILE");
-                            startled |= lightning && pose.Flinch > .92f && light.StormLevel < .05f;
+                            lightning |= light.StormLevel > 0 || cloud.color.a > 0 || reflection.enabled;
+                            startled |= pose.Flinch > 0;
                             if (age >= 85) Next();
                             break;
                         case 1:
@@ -339,7 +338,7 @@ namespace ClockOut.Editor
                             CheckReset();
                             if (ShaderUtil.ShaderHasError(cloud.sharedMaterial.shader) || !cloud.sharedMaterial.shader.isSupported)
                                 throw new InvalidOperationException("Storm shader failed to render");
-                            if (!lightning || !startled || !guarded || !recovered || pose.HoldBreath > 0)
+                            if (lightning || startled || !guarded || !recovered || pose.HoldBreath > 0)
                                 throw new InvalidOperationException($"Storm {lightning}, flinch {startled}, brace {guarded}, release {recovered}");
                             if (observed.Count != OfficeEncounter.BayCount || engineeringFrames <= 0)
                                 throw new InvalidOperationException("One or more Engineering encounters missing");

@@ -57,6 +57,12 @@ Shader "ClockOut/GarageLight"
                     return col*_Shade;
                 }
                 float2 p=float2(uv.x,1-uv.y)*float2(1774,887);
+                if(_Mode==6)
+                {
+                    float2 d=p-float2(196,316);
+                    clip(49*49-dot(d,d));
+                    return SAMPLE_TEXTURE2D(_MainTex,sampler_MainTex,uv)*_Shade;
+                }
                 if(_Mode==4)
                 {
                     p=wheel(wheel(p,float2(196,316)),float2(716,316));

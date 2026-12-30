@@ -138,7 +138,7 @@ namespace ClockOut.Editor
                 Step();
                 Check(!g.Locked,"activation");
                 Wait(42);
-                Walk(g.ExitX);Step(use:true);Wait(132);
+                Walk(g.ExitX);yield return Shot("EngineeringExit");Step(use:true);Wait(132);
                 Check(r.Game.Records,"records");
                 g=r.Game;
                 int code=g.File.access,site=g.File.slip;
@@ -149,9 +149,10 @@ namespace ClockOut.Editor
                 Walk(Station(0));Step();yield return Shot("Supervisor");Step(inspect:true);
                 float x=g.Walker;
                 yield return Tap(233,376);Wait(28);
-                Check(g.Lift>.99f && g.Walker<x,"register and patrol");
+                Check(g.Lift>.99f && g.RegisterRead && g.Walker<x,"register and patrol");
                 yield return Shot("Register");
                 g.Close();
+                Step();yield return Shot("Assignment");
                 Walk(Station(1));Step(use:true);Wait(34);Step(call:true);Wait(420);
                 Check(g.Hidden&&!g.Chase,"second cover");
                 Step(use:true);Wait(35);
@@ -176,6 +177,7 @@ namespace ClockOut.Editor
                 yield return Tap(540,641);Wait(40);
                 Check(!g.Locked,"touch code "+g.Digits);
                 yield return Shot("Unlocked");
+                Wait(10);yield return Shot("RecordsExit");
                 Step(use:true);Wait(132);
                 Check(r.Game.Second!=null,"service patrol");
                 g=r.Game;
@@ -183,7 +185,19 @@ namespace ClockOut.Editor
                 Step(inspect:true);
                 Check(!g.CanInspect && g.Panel==View.Closed,"premature inspection");
                 Walk(Station(1));Step(use:true);Wait(35);Step(call:true);
-                for(int j=0;j<800 && (!g.SafeToLeave||g.Ringing);j++)Step();
+                yield return Shot("ServiceCover");
+                bool sawPass=false;
+                for(int j=0;j<800 && (!g.SafeToLeave||g.Ringing);j++)
+                {
+                    Step();
+                    if(!sawPass && Mathf.Abs(g.Walker-g.Player)<.2f)
+                    {
+                        Check(g.Hidden && g.Outcome==Result.Playing,"sheltered crossing");
+                        yield return Shot("ServicePass");
+                        sawPass=true;
+                    }
+                }
+                Check(sawPass,"Walker crossed service desk");
                 Check(g.SafeToLeave,"initial cover");
                 Step(use:true);Wait(34);
                 Walk(Station(2));Step(inspect:true);
@@ -220,7 +234,8 @@ namespace ClockOut.Editor
                 Step(use:true);Wait(80);yield return Shot("Turning");
                 yield return Tap(675,58);
                 Check(g.HasKey && g.Locked && g.Turn==0,"cancel");
-                Step(use:true);Wait(179);
+                Step(use:true);Wait(45);yield return Shot("KeyInsert");
+                Wait(105);yield return Shot("KeyDrop");Wait(29);
                 Check(g.Locked,"early release");
                 Wait(50);
                 Check(g.GateOpen && !g.Departing && !g.HasKey,"unlock");

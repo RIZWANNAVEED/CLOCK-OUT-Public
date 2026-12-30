@@ -1,5 +1,15 @@
 # CLOCK OUT — visual direction
 
+**[v29](PROJECT_STATUS.md)**
+
+The rainy title uses a soft reveal. The office no longer flashes. Parking actors scale together on the approach to the nearer booth plane.
+
+## Batch 14 · Infected
+
+Two original AI-generated transparent plates in `Assets/Art/Characters/Resources/Infected` add a female executive in a burgundy waistcoat and an older bearded service worker. Left to right, each row has profile, three-quarter and front views. Heads sit above torsos. `WalkerCast` defines the crops, pivots, posture, stride and arm offsets. Keep the 1536 × 1024 layout when replacing either plate, or update the registration data.
+
+Roles stay with their encounter slots through turns and retries. The two new roles use their own snarl in contact shots and share the articulated limbs of the original rigs. They do not yet have separate jaw frames. The driving sequence keeps its existing four portrait identities with different shoulder and arm motion.
+
 ## Current house presentation
 
 Match the colony doorway from Chapter 09. Keep the house on a shared ground and landing coordinate system. The hallway is the near plane, the searched rooms are behind it and the camera reveals them through a widening architectural cutaway. Preserve solid jambs, floor contact, near furniture, a separate stair rail and the same rig dimensions. Keep the family behind the closed master door through the reading and grief sequence. [Reviewed frames](References/HouseContinuity/README.md).

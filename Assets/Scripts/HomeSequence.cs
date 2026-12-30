@@ -5,9 +5,9 @@ namespace ClockOut
     public sealed partial class OfficeEncounter
     {
         // The street uses the same two-actor capture geometry as a frontal office encounter.
-        internal void StreetContact()
+        internal void StreetContact(bool fromWall)
         {
-            Player=0;Look=1;Cover=0;Captor=new Patrol(.775f,0,1);Outcome=Result.Caught;
+            Player=0;Look=1;Cover=0;Captor=new Patrol(fromWall?-.775f:.775f,0,1);Outcome=Result.Caught;
         }
     }
 
@@ -20,6 +20,7 @@ namespace ClockOut
         AudioClip[] streetCues;
         void BeginHome(int checkpoint)
         {
+            ApplyQueuedDifficulty();
             ReleaseFinale();ReleaseRescue();ReleaseRoad();
             Game.Drive(null);
             Home=new HomeRun(checkpoint);
@@ -27,7 +28,7 @@ namespace ClockOut
             sound.EndTitle();
             if(street==null)
             {
-                street=new HomeStage(player,walker);
+                street=new HomeStage(player,walker,wings.SecondWalker);
                 homePanel=new HomePanel();
                 homeAudio=runtime.AddComponent<AudioSource>();
                 AudioClip Clip(string path)=>Resources.Load<AudioClip>("Workday/"+path);
@@ -66,7 +67,7 @@ namespace ClockOut
                 if(Home.State!=HomeRun.Beat.Walk)input=default;
             }
             if(saving && previous!=Home.Save)profile.Reach(Home.Save);
-            if(Home.State==HomeRun.Beat.Capture && state!=Home.State)Game.StreetContact();
+            if(Home.State==HomeRun.Beat.Capture && state!=Home.State)Game.StreetContact(Home.FromGate);
             if(Home.Sound!=HomeRun.Cue.None)
             {
                 var clip=streetCues[(int)Home.Sound];
@@ -78,6 +79,7 @@ namespace ClockOut
             street.Render(Home,Game,dt,profile.reduceFlashes);
         }
 #if UNITY_EDITOR
+        public static bool ReviewFlatRunner {set=>RoadCity.UseFlatRunner=value;}
         public void ReviewHome(int checkpoint=16){saving=false;BeginHome(checkpoint);}
         public void RunStep(float dt,RunInput input)=>HomeFrame(dt,input);
         public Vector2 HomePoint(int i)=>homePanel.Point(i,Home);

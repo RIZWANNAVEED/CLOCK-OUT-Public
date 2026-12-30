@@ -320,11 +320,22 @@ namespace ClockOut.Editor
                             var eye=camera.transform.position;
                             float y=camera.orthographicSize,x=y*camera.aspect;
                             Check(Mathf.Abs(camera.aspect-w/(float)h)<.001f,"aspect");
-                            if(!hall.gameObject.activeSelf)
+                            var porch=root.Find("Number 27").GetComponent<SpriteRenderer>();
+                            Check(porch.enabled==(r.Entry<1),"porch cut "+r.State);
+                            if(r.Entry<1)
                             {
-                                if(r.Entry<1)return;
+                                var plate=porch.bounds;
+                                Check(!hall.gameObject.activeSelf && eye.x-x>=plate.min.x && eye.x+x<=plate.max.x &&
+                                    eye.y-y>=plate.min.y && eye.y+y<=plate.max.y,"porch bounds");
+                                Check(Mathf.Abs(plate.center.y-1.965f)<.001f,"fixed steps");
+                                Check(root.Find("Number 27 door").GetComponent<SpriteRenderer>().enabled==
+                                    (r.State==Beat.Enter && r.Age>=FinaleRun.PorchContact),"porch hinge");
+                            }
+                            else if(!hall.gameObject.activeSelf)
+                            {
                                 int id=(int)r.Room;
                                 string name=FinaleRun.Rooms[id];
+                                if(id!=7)Check(!root.Find("Folded letter").GetComponent<SpriteRenderer>().enabled,"letter leak "+name);
                                 var room=root.Find(id==7?name:name+" interior/"+name).GetComponent<SpriteRenderer>();
                                 var bounds=room.bounds;
                                 if(id!=7)
@@ -336,7 +347,16 @@ namespace ClockOut.Editor
                             }
                             else
                             {
-                                Check(r.Passage<1 && r.State<Beat.Reunion,"hall leak "+r.State);
+                                // During the scored letter insert the view deliberately returns to the landing.
+                                if(r.State==Beat.Embrace && r.Age>5)
+                                {
+                                    var letter=root.Find("Folded letter").GetComponent<SpriteRenderer>();
+                                    Check(r.Upstairs && letter.enabled && !root.Find(FinaleRun.Rooms[7]).GetComponent<SpriteRenderer>().enabled,
+                                        "isolated landing insert");
+                                    if(r.Age>7)Check(Mathf.Abs(eye.x-letter.bounds.center.x)<x && Mathf.Abs(eye.y-letter.bounds.center.y)<y,
+                                        "letter framed");
+                                }
+                                else Check(r.Passage<1 && r.State<Beat.Reunion,"hall leak "+r.State);
                                 var bounds=stairs.bounds;
                                 if(r.Entry>=1)
                                 {
@@ -417,8 +437,16 @@ namespace ClockOut.Editor
             }
             Check(r!=null && r.Save==23,"handoff");
             Wait(21);inspect?.Invoke("Arrival");if(record)yield return Shot("Arrival");
-            Reach(Beat.Outside);Step(press);Wait(11);if(record)yield return Shot("FrontDoor");
-            Wait(8);if(record)yield return Shot("Entrance");
+            Reach(Beat.Outside);Wait(6);Check(r.State==Beat.Outside,"wait for deliberate entry");
+            Step(press);Wait(10);if(record)yield return Shot("PorchSteps");
+            Wait(7);Check(r.PorchSwing==0 && r.X<0,"plant before pushing");
+            if(record)yield return Shot("FrontDoor");
+            Wait(5);Check(r.PorchSwing>0 && r.Entry<1,"push porch door");
+            if(record)yield return Shot("Entrance");
+            Wait(6);Check(r.PorchSwing==1 && r.Entry<1,"clear door before crossing");
+            if(record)yield return Shot("Sill");
+            Wait(3);Check(r.Entry==1 && r.Speed>0,"carry movement into lounge");
+            if(record)yield return Shot("Inside");
             Reach(Beat.Room);Wait(5);
             inspect?.Invoke("Living");
             if(record)yield return Shot("Living");
@@ -576,7 +604,13 @@ namespace ClockOut.Editor
                 while(r.State==Beat.Push && r.Attempts==n)Step(push);
             }
             Check(Mathf.Abs(r.SongTime-51.05f)<.09f,"first chorus");
-            Reach(Beat.Give);Wait(13);if(record)yield return Shot("Opening");
+            Reach(Beat.Give);
+            for(int frame=1;frame<=40;frame++)
+            {
+                Step();
+                if(record && frame==13)yield return Shot("Opening");
+                if(record && frame%4==0)yield return Shot("Threshold"+frame);
+            }
             Reach(Beat.Reunion);Wait(26);inspect?.Invoke("Family");if(record)yield return Shot("Found");
             Reach(Beat.Reveal);Wait(24);if(record)yield return Shot("Reveal");
 

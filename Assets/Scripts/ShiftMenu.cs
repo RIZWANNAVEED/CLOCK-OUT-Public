@@ -35,9 +35,8 @@ namespace ClockOut
         CanvasGroup headline;
         Rect lastSafe;
         int lastW, lastH, selected, tab;
-        float time, width, left, logoHeight, previousPulse;
+        float time, width, left, logoHeight;
         bool parked;
-        const float PulsePeriod = 13.6f;
         static readonly int Weather = Shader.PropertyToID("_Weather");
         static readonly int Crop = Shader.PropertyToID("_Crop");
 
@@ -139,18 +138,11 @@ namespace ClockOut
         {
             bool intro = ScreenPage == Page.Poster;
             time += dt;
-            float p = Repeat(time, PulsePeriod);
-            bool lightning = !profile.reduceFlashes && (intro || ScreenPage == Page.Main);
-            float strike = lightning ? SmoothStep(0,1, (p-Reveal)/.072f) * Exp(-3.35f*Max(0,p-Reveal-.08f)) : 0;
-            if ((intro || ScreenPage == Page.Main) && previousPulse < Reveal+.22f && p >= Reveal+.22f)
-                sound.MenuThunder();
-            previousPulse = p;
             float settle = intro ? SmoothStep(0,1,(time-2.36f)/1.34f) : 1;
-            float exposure = intro ? SmoothStep(0,1,(time-Reveal)/(profile.reduceFlashes ? 1.05f : .12f)) : 1;
+            float exposure = intro ? SmoothStep(0,1,(time-Reveal)/1.05f) : 1;
             bool front = ScreenPage == Page.Main || intro;
-            glass.SetVector(Weather,new Vector4(time, exposure * (front ? .74f : .16f),strike,settle));
+            glass.SetVector(Weather,new Vector4(time, exposure * (front ? .74f : .16f),0,settle));
             if (!front) return;
-            // Let the strike clear the centre of the frame before the crowd is exposed.
             float firstTitle = SmoothStep(0,1,time/.62f) * (1 - SmoothStep(0,1,(time-Reveal+.14f)/.16f));
             headline.alpha = intro ? firstTitle + SmoothStep(0,1,(time-2.76f)/.81f) : 1;
             float h = Lerp(Min(width*.72f/ShiftTitle.Aspect,295),logoHeight,settle);
@@ -253,13 +245,14 @@ namespace ClockOut
                     Foot("CLOCK OUT     /     LAHORE     /     FLOOR 12");
                     break;
                 case Page.DifficultySelect:
-                    Header("CHOOSE DIFFICULTY");
+                    Header(parked?"CHANGE DIFFICULTY":"CHOOSE DIFFICULTY");
                     ModeCard(GameDifficulty.Easy,0,"Focus on the story. Forgiving puzzles, slower infected and more time to survive.");
                     ModeCard(GameDifficulty.Medium,1,"The intended survival horror experience. A balance of tension, puzzles and danger.");
                     ModeCard(GameDifficulty.Hard,2,"Every mistake matters. Smarter infected, demanding puzzles and very little room for error.");
                     Button("Back","BACK",0,677,350,Back);
-                    Button("Confirm difficulty","CONFIRM",540,677,486,StartStory);
-                    Foot("Difficulty stays locked until you start another new game.");
+                    Button("Confirm difficulty","CONFIRM",540,677,486,ConfirmMode);
+                    Foot(!parked?"You can change difficulty from Pause.":pending==Difficulty.Mode?"Keep the current difficulty.":
+                        host.CanRetune?"Applies on resume. Your progress stays intact.":"Saved on confirm. Applies at the next safe point or reload.");
                     break;
                 case Page.Load:
                     Header("LOAD GAME");
@@ -287,10 +280,14 @@ namespace ClockOut
                     break;
                 case Page.Paused:
                     Header("PAUSED");
-                    if(profile.current>0)Label(sheet,Campaign.Label(profile.current)+"     /     "+profile.Mode.ToString().ToUpperInvariant(),0,205,900,65,29,Paper,true);
+                    string difficulty=Difficulty.Mode.ToString().ToUpperInvariant();
+                    if(profile.Mode!=Difficulty.Mode)difficulty+="   →   "+profile.Mode.ToString().ToUpperInvariant()+" PENDING";
+                    Label(sheet,difficulty,0,242,950,50,23,Red,true);
+                    if(profile.current>0)Label(sheet,Campaign.Label(profile.current),0,188,950,54,29,Paper,true);
                     Button("Resume","RESUME",0,303,539,Resume);
-                    Button("Settings","SETTINGS",0,396,539,Settings);
-                    Button("Main Menu","MAIN MENU",0,489,539,Title);
+                    Button("Difficulty","DIFFICULTY",0,396,539,ChangeMode);
+                    Button("Settings","SETTINGS",0,489,539,Settings);
+                    Button("Main Menu","MAIN MENU",0,582,539,Title);
                     Foot("Returning to the title keeps your last checkpoint.");
                     break;
                 case Page.Settings:
@@ -321,8 +318,21 @@ namespace ClockOut
                 on=mode==pending,press=()=>{pending=mode; Show(Page.DifficultySelect,index);}});
         }
 
-        void StartStory()
+        void ChangeMode()
         {
+            pending=profile.Mode;
+            Show(Page.DifficultySelect,DifficultyIndex(pending));
+        }
+        static int DifficultyIndex(GameDifficulty mode)=>mode==GameDifficulty.Easy?0:mode==GameDifficulty.Hard?2:1;
+
+        void ConfirmMode()
+        {
+            if(parked)
+            {
+                host.RequestDifficulty(pending);
+                Show(Page.Paused);
+                return;
+            }
             Difficulty.Use(pending);
             Show(Page.Story);
         }
@@ -362,7 +372,7 @@ namespace ClockOut
                 case 1:
                     Row("Frame limit",273,profile.batterySaver ? "30 FPS" : "60 FPS",_=>profile.batterySaver=!profile.batterySaver);
                     Row("Reduce flashes",382,profile.reduceFlashes ? "ON" : "OFF",_=>profile.reduceFlashes=!profile.reduceFlashes);
-                    Label(sheet,"Limits frame rate on Android. Reduce flashes softens the opening and office lightning.",
+                    Label(sheet,"Limits frame rate on Android. Reduce flashes softens bright effects.",
                         352,488,682,114,27,Pale);
                     break;
                 case 2:
@@ -395,6 +405,7 @@ namespace ClockOut
             {
                 case Page.Poster: Skip(); break;
                 case Page.Paused: Resume(); break;
+                case Page.DifficultySelect when parked: Show(Page.Paused,1); break;
                 case Page.Settings: Show(parent); break;
                 case Page.Main: Show(Page.Quit); break;
                 default: Show(Page.Main); break;
@@ -419,7 +430,7 @@ namespace ClockOut
 
         void Skip()
         {
-            time = previousPulse = Ready;
+            time = Ready;
             Show(Page.Main);
         }
 
@@ -490,7 +501,7 @@ namespace ClockOut
             if (parked) sound.Hold(false);
             parked = false;
             sound.EndTitle();
-            time = previousPulse = 0;
+            time = 0;
             Show(poster ? Page.Poster : Page.Playing);
             if (poster) Animate(0);
         }

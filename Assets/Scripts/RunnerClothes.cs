@@ -19,9 +19,10 @@ namespace ClockOut
             readonly List<Transform> bones=new();
             readonly Transform root;
             int joint;
-            public Tailor(Transform parent,CharacterMotion source)
+            readonly int pursuit;
+            public Tailor(Transform parent,CharacterMotion source,int pursuit)
             {
-                this.source=source;root=parent;
+                this.source=source;root=parent;this.pursuit=pursuit;
             }
             public Transform Joint(string name)
             {
@@ -53,6 +54,10 @@ namespace ClockOut
                 const int sides=16;
                 var sprite=source.RunningPart(art);
                 bool plain=color.a==0;
+                bool uniform=pursuit!=0 && color==Shirt;
+                bool flesh=pursuit!=0 && color==Skin;
+                if(uniform)color=pursuit<0?new Color(.028f,.039f,.043f,.91f):new Color(.07f,.025f,.024f,.9f);
+                if(flesh)color=new Color(.099f,.083f,.068f,.89f);
                 int sheet=plain?3:art>=Piece.BackAngle?1:art==Piece.HeadFront?2:0;
                 Rect rect=sprite.rect;
                 float invW=1f/sprite.texture.width,invH=1f/sprite.texture.height;
@@ -66,11 +71,21 @@ namespace ClockOut
                         float a=i*2*PI/sides;
                         float x=Sin(a),z=-Cos(a);
                         int j=vertices.Count;
-                        vertices.Add(new Vector3(ring.x+ring.xRadius*x,ring.y,ring.z+ring.zRadius*z));
-                        uv.Add(new Vector3((rect.x+rect.width*(.5f+(face?-x:x)*u))*invW,
+                        float hem=uniform && row<=1?(art==Piece.Sleeve?-.041f:-.062f)*Abs(Sin(7*a+pursuit)*Sin(3*a)):0;
+                        vertices.Add(new Vector3(ring.x+ring.xRadius*x,ring.y+hem,ring.z+ring.zRadius*z));
+                        if(uniform || flesh || pursuit!=0 && art==Piece.Nape)
+                            uv.Add(InfectedUV(art,h,x,z));
+                        else uv.Add(new Vector3((rect.x+rect.width*(.5f+(face?-x:x)*u))*invW,
                             (rect.y+rect.height*Lerp(bottom,top,h))*invH,sheet));
                         weights.Add(new BoneWeight{boneIndex0=joint,weight0=1});
-                        colors.Add(color);
+                        var vertex=color;
+                        if(uniform || flesh)
+                        {
+                            float worn=.48f+.47f*Abs(Sin(5*a+row*2+pursuit));
+                            if(worn<.61f)vertex=new Color(.078f,.009f,.006f,.17f);
+                            vertex.r*=worn;vertex.g*=worn;vertex.b*=worn;
+                        }
+                        colors.Add(vertex);
                         if(row==0)continue;
                         int k=i==sides-1?j-sides+1:j+1;
                         faces.Add(j-sides);faces.Add(j);faces.Add(k);
@@ -78,9 +93,27 @@ namespace ClockOut
                     }
                 }
             }
+            // The cast plates have profile heads above the uniform row. Map rear
+            // scalp to rear scalp and side to ear, never project a face onto the back.
+            Vector3 InfectedUV(Piece part,float h,float x,float z)
+            {
+                bool service=pursuit<0;
+                switch(part)
+                {
+                    case Piece.HeadFront:
+                        float arc=Sqrt(Max(0,1-Pow(2*h-1,2)));
+                        return new Vector3(.167f+z*arc*.092f,.61f+.35f*h,2);
+                    case Piece.Nape:return new Vector3(.145f+x*.035f,.806f+h*.121f,2);
+                    case Piece.Back:return service?new Vector3(.158f+x*.044f,.039f+.16f*h,2):
+                        new Vector3(.83f+x*.078f,.05f+.206f*h,2);
+                    case Piece.Sleeve:return new Vector3(.142f+x*.026f,.304f+.108f*h,2);
+                    default:return new Vector3(service?.144f+.039f*x:.202f+.022f*x,.583f+h*.059f,2);
+                }
+            }
             public void Solid(Color color,params Ring[] rings)
             {
-                color.a=0;Surface(color,Piece.Profile,0,0,0,rings);
+                if(pursuit==0 || color!=Skin)color.a=0;
+                Surface(color,Piece.Profile,0,0,0,rings);
             }
         }
         static readonly Color Shirt=new(.092f,.125f,.19f,.88f),Pants=new(.017f,.018f,.026f,.89f),
@@ -106,6 +139,17 @@ namespace ClockOut
             t.Surface(Skin,Piece.NearArm,.085f,.61f,.78f,new(.466f,.076f,.072f),new(.623f,.069f,.068f,.01f));
             t.Surface(Shirt,Piece.Back,.117f,.824f,.952f,new(.49f,.096f,.093f),new(.543f,.088f,.082f));
             head=t.Joint("Head");
+            if(pursuit!=0)
+            {
+                // One continuous skull, with a low knot on the executive.
+                t.Surface(Skin,Piece.HeadFront,0,0,1,new(-.017f,.039f,.048f,.054f),
+                    new(.02f,.068f,.091f,.024f),new(.061f,.079f,.101f),
+                    new(.116f,.093f,.119f,-.009f),new(.161f,.088f,.108f,-.012f),
+                    new(.198f,.068f,.087f,-.017f),new(.22f,.039f,.049f,-.021f),new(.226f,.001f,.001f,-.023f));
+                if(pursuit>0)t.Surface(Hair,Piece.Nape,0,0,1,new(-.012f,.016f,.012f,-.113f),
+                    new(.022f,.062f,.062f,-.116f),new(.071f,.069f,.062f,-.113f),new(.112f,.012f,.012f,-.097f));
+                return;
+            }
             t.Surface(Skin,Piece.HeadFront,.267f,.139f,.907f,
                 new(-.017f,.034f,.041f,.061f),new(.018f,.069f,.086f,.032f),
                 new(.08f,.091f,.116f,.012f),new(.137f,.093f,.106f,.013f),
@@ -162,7 +206,7 @@ namespace ClockOut
                 new(-.279f,.035f,.033f),new(-.234f,.036f,.035f),
                 new(-.103f,.048f,.043f),new(-.054f,.051f,.049f),new(.007f,.046f,.044f),
                 new(.037f,.02f,.02f));
-            if(i==0)
+            if(pursuit==0 && i==0)
             {
                 t.Solid(Belt,new(-.251f,.04f,.04f),new(-.223f,.041f,.041f));
                 t.Solid(new Color(.22f,.24f,.26f),new(-.258f,.007f,.004f,0,-.041f),
@@ -176,6 +220,14 @@ namespace ClockOut
             for(int j=0;j<4;j++)
             {
                 float z=(j-1.5f)*.022f,x=inward*.018f;
+                if(pursuit!=0)
+                {
+                    float tip=-.181f+.011f*Abs(j-1);
+                    t.Solid(Skin,new(tip+.012f,.004f,.004f,z*1.62f,x*2.2f),
+                        new(tip+.026f,.009f,.009f,z*1.56f,-x*.38f),new(-.119f,.012f,.011f,z*1.35f,-x*.69f),
+                        new(-.075f,.016f,.012f,z,0));
+                    continue;
+                }
                 t.Solid(Skin,new(-.119f+.005f*Abs(j-1),.009f,.008f,z,x),
                     new(-.102f,.024f,.012f,z,x),new(-.079f,.024f,.012f,z,x));
             }

@@ -21,16 +21,28 @@ namespace ClockOut
         readonly SpriteRenderer back,nape;
         readonly SpriteRenderer[] legs=new SpriteRenderer[2],calves=new SpriteRenderer[2],
             heels=new SpriteRenderer[2],sleeves=new SpriteRenderer[2],hands=new SpriteRenderer[2];
-        public RearStride(Transform parent,int layer,CharacterMotion source,Material material)
+        readonly int pursuit;
+        public void Visible(bool show)
         {
-            frame=new GameObject("Ayaan • rear stride").transform;
+            if(frame.gameObject.activeSelf!=show)frame.gameObject.SetActive(show);
+        }
+        public RearStride(Transform parent,int layer,CharacterMotion source,Material material,int pursuit=0)
+        {
+            this.pursuit=pursuit;
+            frame=new GameObject(pursuit==0?"Ayaan • rear stride":"Infected • rear pursuit "+pursuit).transform;
             frame.SetParent(parent,false);
+            var cast=pursuit==0?null:WalkerCast.Wardrobe(pursuit<0?WalkerRole.Service:WalkerRole.Executive);
             SpriteRenderer Make(OfficeRig.Piece piece,int order)
             {
                 var item=new GameObject(piece.ToString()){layer=layer};
                 item.transform.SetParent(frame,false);
                 var part=item.AddComponent<SpriteRenderer>();
                 part.sprite=source.RunningPart(piece);
+                if(cast!=null && piece==OfficeRig.Piece.Nape)
+                {
+                    part.sprite=cast[(int)OfficeRig.Piece.Profile];
+                    part.flipX=pursuit>0;
+                }
                 var sheet=part.sprite.texture;
                 if(!materials.TryGetValue(sheet,out var skin))
                 {
@@ -102,7 +114,8 @@ namespace ClockOut
         {
             frame.SetPositionAndRotation(origin,Quaternion.Euler(0,yaw,0));
             eye=frame.InverseTransformPoint(camera);
-            float turn=r.Bank, cycle=r.Stride*2*PI;
+            float stride=r.Stride+.24f*pursuit;
+            float turn=pursuit==0?r.Bank:pursuit*.23f, cycle=stride*2*PI;
             float pace=1-close;
             float weight=Cos(cycle-.82f)*pace;
             float step=Cos(cycle*2-1.75f)*pace;
@@ -113,24 +126,27 @@ namespace ClockOut
             float ripple=.043f*step;
             var hips=new Vector3(-.029f*weight,.974f-ripple-sag-.046f*Abs(turn),0);
             var lumbar=hips+new Vector3(0,.061f,.023f);
-            float bend=.209f+.105f*effort+.17f*r.Stumble+.12f*close*kick;
+            float bend=.209f+(1-close)*(.04f+.055f*(1-SmoothStep(0,1,r.Metres/12)))+.135f*effort+.17f*r.Stumble+.12f*close*kick;
             var neck=lumbar+new Vector3(-Sin(tilt*Deg2Rad)*.55f,.55f-bend*.29f+.008f*breath,bend);
             float lamp=.5f+.5f*Cos((r.Metres-16)*PI/12);
             var light=Color.Lerp(new Color(.64f,.77f,.88f),new Color(.99f,.97f,.94f),lamp);
-            Set(back,lumbar,tilt,1.47f-.07f*Abs(turn),1.47f-bend*.61f,light);
-            Set(nape,neck,-turn*4+weight*1.77f,.76f,.75f-.046f*effort,light);
+            var fabric=pursuit==0?light:light*(pursuit<0?new Color(.8f,.9f,.69f):new Color(1.19f,.58f,.49f));
+            Set(back,lumbar,tilt,1.47f-.07f*Abs(turn),1.47f-bend*.61f,fabric);
+            if(pursuit==0)Set(nape,neck,-turn*4+weight*1.77f,.76f,.75f-.046f*effort,light);
+            else Set(nape,neck+new Vector3(-pursuit*.041f,-.071f,0),pursuit*17+weight*5,.7f,.74f,light);
             for(int i=0;i<2;i++)
             {
                 float side=i*2-1;
-                float phase=Repeat(r.Stride+i*.5f,1);
-                float swing=Clamp01((phase-.28f)/.72f);
+                float phase=Repeat(stride+i*.5f,1);
+                float stance=.79f/r.CycleLength;
+                float swing=Clamp01((phase-stance)/(1-stance));
                 float arc=Sin(swing*PI);
-                float z=phase<.28f?.416f-phase*3.04f:
-                    Lerp(-.435f,.416f,SmoothStep(0,1,swing))-.46f*Sin(PI*swing)*Cos(PI*swing);
+                float z=phase<stance?.312f-phase*r.CycleLength:
+                    Lerp(-.478f,.312f,SmoothStep(0,1,swing))-.46f*Sin(PI*swing)*Cos(PI*swing);
                 // Fold the trailing heel rapidly, drive the knee through and extend to land.
                 float fold=arc*(1.52f-1.08f*swing);
                 float lift=.097f+.485f*fold;
-                float plant=phase<.28f?1-2*phase/.28f:-Cos(swing*PI);
+                float plant=phase<stance?1-2*phase/stance:-Cos(swing*PI);
                 var ankle=new Vector3(side*(.108f+.043f*arc)+turn*(.23f*plant-.058f),lift,z);
                 ankle=Vector3.Lerp(ankle,new Vector3(side*.217f,.097f,side*.27f),close);
                 var hip=hips+new Vector3(side*.091f,0,-side*.048f*weight);
@@ -158,9 +174,14 @@ namespace ClockOut
                 var wrist=elbow+lower.normalized*.287f;
                 elbow=Vector3.Lerp(elbow,shoulder+new Vector3(side*.113f,-.18f+.09f*kick,.24f),close);
                 wrist=Vector3.Lerp(wrist,elbow+new Vector3(-side*.117f,.22f,.188f+.084f*kick),close);
+                if(pursuit!=0 && side==-pursuit)
+                {
+                    elbow=shoulder+new Vector3(side*.17f,.08f+.09f*drive,.23f);
+                    wrist=elbow+new Vector3(side*.16f,.1f+.08f*drive,.18f);
+                }
                 // From behind the cuffs occlude the wrists. Never flip the
                 // forearm in front of the torso halfway through the swing.
-                Bone(sleeves[i],shoulder,elbow,side*.98f,.303f,light,-3);
+                Bone(sleeves[i],shoulder,elbow,side*.98f,.303f,fabric,-3);
                 Bone(hands[i],elbow,wrist,-side*.81f,.314f,light,i==0?19:8);
             }
         }

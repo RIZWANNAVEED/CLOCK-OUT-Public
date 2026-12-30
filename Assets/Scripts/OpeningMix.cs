@@ -18,8 +18,8 @@ namespace ClockOut
         PrologueTiming plan;
         AudioSource foley,air,breath;
         readonly Dictionary<string,AudioClip> sounds=new();
-        readonly string[] eventNames={"Typing","Departure","Typing","Typing","Siren","Buzz","Calling",
-            "Disconnect","Calling","Disconnect","Running","Bang","Scream","Growl","Glass","Burst","Buzz",
+        readonly string[] eventNames={"Typing","Departure","Typing","Typing","Siren",null,"Calling",
+            "Disconnect","Calling","Disconnect","Running","Bang","Scream","Growl","Glass","Burst",null,
             "Disconnect","Steps","Growl","Steps","Impact","Roll","Steps","Growl"};
         readonly float[] levels={.44f,.54f,.42f,.33f,.72f,.73f,.29f,.34f,.29f,.37f,.31f,.91f,.51f,
             .53f,.75f,.89f,.74f,.56f,.49f,.27f,.68f,.99f,.48f,.76f,.48f};
@@ -66,7 +66,7 @@ namespace ClockOut
             if(t>=plan.wake+.44f && !breath.isPlaying)breath.Play();
             while(nextCue<plan.cues.Length && t>=plan.cues[nextCue])
             {
-                if(t-plan.cues[nextCue]<.25f)Cue(eventNames[nextCue],levels[nextCue]);
+                if(eventNames[nextCue]!=null && t-plan.cues[nextCue]<.25f)Cue(eventNames[nextCue],levels[nextCue]);
                 nextCue++;
             }
             track.volume=gain*.82f*(1-Ease(t,plan.closing,plan.dusk+1));

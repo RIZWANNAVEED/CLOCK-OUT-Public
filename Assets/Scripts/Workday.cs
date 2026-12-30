@@ -118,11 +118,12 @@ namespace ClockOut
                     float rise=Ease(age,3.13f,4.23f);
                     pose.typing=1-Ease(age,1.66f,2.29f);
                     pose.sit=1-rise;
+                    pose.swivel=1-Ease(age,1.94f,2.98f);
                     pose.plant=Ease(age,2.56f,3.16f);
                     pose.lean=Ease(age,2.75f,3.36f)*(1-Ease(age,3.54f,4.32f));
                     chairX=Seat-.32f*push-.46f*Ease(age,3.29f,4.13f);
                     position=Seat-.32f*push+.16f*rise;
-                    focus=Seat+.12f;
+                    focus=Lerp(Seat+.12f,SeatedX,pose.swivel);
                     zoom=1-Ease(age,1.9f,4.65f);
                     if(age>=4.7f)Set(Beat.Visit);
                     break;
@@ -175,21 +176,23 @@ namespace ClockOut
                     float tuck=Ease(age,2.38f,3.33f);
                     pose.pull=Ease(age,.2f,.51f)*(1-Ease(age,.8f,1.13f));
                     pose.sit=Ease(age,1.08f,2.12f);
+                    pose.swivel=Ease(age,2.09f,3.16f);
                     pose.plant=1-Ease(age,2.22f,3.03f);
                     pose.lean=Ease(age,.79f,1.47f)*(1-Ease(age,1.73f,2.54f));
-                    pose.typing=Ease(age,1.83f,3.04f)*(1-Ease(age,3.43f,3.76f));
+                    pose.typing=Ease(age,2.52f,3.27f)*(1-Ease(age,3.43f,3.76f));
                     pose.pocket=Ease(age,3.45f,4.13f);
                     chairX=Seat-.78f+.34f*Ease(age,.42f,.98f)+.44f*tuck;
                     position=Seat-.24f-.2f*pose.sit+.44f*tuck;
-                    focus=Seat-.23f+.42f*tuck;
+                    focus=Lerp(Seat-.23f,SeatedX,tuck);
                     zoom=Ease(age,2.53f,4.35f);
                     if(age>4.35f)Set(Beat.Update);
                     break;
                 case Beat.Update:
                     pose.sit=1;
+                    pose.swivel=1;
                     pose.pocket=1-Ease(age,1,2);
                     pose.typing=Ease(age,24,25);
-                    focus=Seat+.21f;
+                    focus=SeatedX;
                     zoom=1-Ease(age,26,30);
                     if(age>=31.45f){Set(Beat.Outbreak);return OutbreakTick(0);}
                     break;

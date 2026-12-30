@@ -57,7 +57,13 @@ namespace ClockOut.Editor
             var pavement=new RoadRun{Speed=53};
             var person=pavement.Mob[4];
             Check(person.x>6 && person.z>30,"pavement start");
-            for(int i=0;i<91;i++)pavement.Advance(0,false,false);
+            for(int i=0;i<91;i++)
+            {
+                var previous=pavement.Mob[4];
+                pavement.Advance(0,false,false);
+                var next=pavement.Mob[4];
+                Check(next.x<=previous.x && next.z<previous.z && next.headingLeft,"approach car without reversing");
+            }
             person=pavement.Mob[4];
             Check(person.x<3 && person.z>0 && person.sprinting && !pavement.Near,"runner enters road at speed");
             var r=new RoadRun{Speed=40.3f};
@@ -82,6 +88,28 @@ namespace ClockOut.Editor
             }
             Check(sawRelease && unsafeSave.Checkpoint==15 && unsafeSave.Speed>40 &&
                 !unsafeSave.Near && !unsafeSave.FallingAway,"save on recovery");
+            // Contact offset and actor choice must survive the road-to-glass cut.
+            // A pre-batch save has only Glass and no per-impact coordinates.
+            var legacy=JsonUtility.FromJson<RoadRun>("{\"Glass\":4}");
+            for(int i=0;i<3;i++)Check(legacy.Fracture(i).x>0 && legacy.Fracture(i).x<1,"legacy glass");
+            for(int look=0;look<4;look++)
+            {
+                float lateral=look%2==0?-.56f:.61f;
+                var h=new RoadRun.Hazard{kind=Kind.Crossing,z=2.8f,x=lateral,look=look};
+                var trial=new RoadRun{Speed=81,Ticks=RoadRun.Half-1};
+                trial.Items[0]=h;
+                trial.Advance(0,false,false);
+                var origin=trial.Fracture(0);
+                Check(trial.FrontLook==look && trial.FrontHit>0 && trial.Impacts==1 &&
+                    trial.Glass==2 && trial.FrontX==origin.x && (origin.x-.5f)*lateral>0,"matching contact "+look);
+                while(trial.FrontHit>0)
+                {
+                    Check(trial.Checkpoint==14,"no save inside a windshield hit");
+                    trial.Advance(0,false,false);
+                }
+                var resumed=JsonUtility.FromJson<RoadRun>(JsonUtility.ToJson(trial));
+                Check(resumed.Midtown && resumed.Fracture(0)==origin && resumed.Glass==2,"saved crack "+look);
+            }
             var runner=Impact(Kind.Crossing,82);
             Check(runner.Body>0 && runner.Body<100 && runner.Impacts==1 && runner.Glass==2 && runner.Speed<82,"crossing");
             var stop=Impact(Kind.Car,54);
@@ -100,13 +128,26 @@ namespace ClockOut.Editor
                     Check(r.Impacts==0,"route "+pace+" km/h, step "+i+" x "+r.X+" z "+r.Z);
                 }
                 Check(r.State==Beat.Blockade && !r.FrontStrike,"story handover");
-                for(int i=0;i<130;i++)r.Advance(0,false,false);
+                float start=r.CrossingX;
+                for(int i=0;i<72;i++)r.Advance(0,false,false);
+                Check(r.CrossingX<start && r.CrossingX>0 && !r.FrontStrike && r.Speed<76,"brake on sight");
+                float brakeSpeed=r.Speed;
+                for(int i=72;i<90;i++)r.Advance(0,false,false);
+                Check(r.Wheel<0 && r.X<0 && r.Speed<brakeSpeed && !r.FrontStrike,"avoid before contact");
+                for(int i=90;i<130;i++)r.Advance(0,false,false);
+                Check(r.FrontLook==RoadRun.StoryLook && r.FrontX>.5f,"same runner glances right glass");
                 Check(r.Glass==5 && r.FrontStrike && r.FrontHit>0,"front strike");
-                for(int i=0;i<182;i++)r.Advance(0,false,false);
+                float previousZ=r.Z;
+                for(int i=0;i<182;i++)
+                {
+                    r.Advance(0,false,false);
+                    Check(r.Z>=previousZ && r.Z-previousZ<.32f,"continuous braking distance");
+                    previousZ=r.Z;
+                }
                 Check(r.State==Beat.Crash && r.Ticks==3600 && !r.Failed && r.X<-7 &&
                     r.Z<r.CrashZ && r.CrashZ-r.Z<2.5f && r.BlockZ>r.CrashZ+6,"tree before truck");
             }
-            return "PASS threshold, grips, release, stall, impacts, two retries, four routes, forced runner and tree";
+            return "PASS threshold, grips, release, stall, impacts, two retries, four routes, four identities, persistent glass, braking, forced runner and tree";
         }
 
         [MenuItem("CLOCK OUT/Check The Road Home")]
@@ -165,6 +206,23 @@ namespace ClockOut.Editor
                 for(int i=0;i<69;i++)Step();
                 Check(impact.Impacts==1 && impact.Glass==2 && impact.Driving,"windshield hit");
                 yield return Shot(host,"Hit");
+                for(int look=0;look<4;look++)
+                {
+                    host.ReviewRoad();
+                    var trial=host.Game.Road;
+                    trial.Speed=82;
+                    float at=look%2==0?-.57f:.58f;
+                    trial.Items[0]=new RoadRun.Hazard{kind=Kind.Crossing,z=27,x=at,look=look};
+                    for(int i=0;i<51;i++)Step();
+                    Check(!trial.Items[0].struck && trial.Impacts==0,"visible approach");
+                    yield return Shot(host,"Before"+look);
+                    for(int i=0;i<24;i++)Step();
+                    Check(trial.FrontLook==look && trial.Impacts==1 && trial.FrontHit>0,"contact "+look);
+                    yield return Shot(host,"Contact"+look);
+                    for(int i=0;i<42;i++)Step();
+                    Check(trial.Glass==2 && trial.FrontHit==0 && trial.Fracture(0).x==trial.FrontX,"fallen "+look);
+                    yield return Shot(host,"Chip"+look);
+                }
                 host.ReviewRoad();
                 var release=host.Game.Road;
                 release.Speed=40;
@@ -246,7 +304,8 @@ namespace ClockOut.Editor
             {
                 host.RoadStep(1f/60,default);
                 if(!record)continue;
-                string name=i switch {72=>"Runner",122=>"Strike",193=>"Blockade",246=>"Left",279=>"Belt",295=>"Tree",306=>"Crash",610=>"Aftermath",_=>null};
+                string name=i switch {25=>"Blind",48=>"Emerge",72=>"Runner",87=>"Avoid",99=>"Glance",122=>"Strike",
+                    151=>"Slide",193=>"Blockade",246=>"Left",279=>"Belt",295=>"Tree",306=>"Crash",610=>"Aftermath",_=>null};
                 if(name!=null)yield return Shot(host,name);
             }
             Check(r.State==Beat.End && host.Home?.Save==16,"story handoff");

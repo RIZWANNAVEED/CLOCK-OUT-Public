@@ -13,18 +13,22 @@ namespace ClockOut
         const float JointX=-1.8f-754f/DayScale;
         internal const float Door=JointX-(1882-701)/WestScale;
         internal const float Desk=OfficeEncounter.Desk;
-        internal const float Seat=Desk-.73f;
+        internal const float Seat=Desk-.91f;
+        internal const float SeatedX=Desk-.034f; // Key-row centre in the workstation plate.
         internal const float Handle=Door+.66f;
         internal const float Standing=Handle+.77f;
         internal const string Path="Workday/";
         readonly Transform root,chair,shade,chairShade;
+        readonly SpriteRenderer armrest,meshBack;
+        readonly Material seatMaterial;
+        static readonly int Swivel=Shader.PropertyToID("_Swivel");
         readonly Camera view;
         readonly OfficeFraming framing;
         readonly Vector3 oldPosition;
         readonly float oldSize;
         readonly bool framed;
         readonly List<Object> owned=new();
-        readonly Material portrait,west,day,edge,figure,shadow,actor;
+        readonly Material portrait,west,day,edge,shadow,actor;
         static readonly int Tint=Shader.PropertyToID("_Tint");
         readonly Sprite tile;
         readonly CharacterMotion ayaan;
@@ -65,7 +69,6 @@ namespace ClockOut
             day=Surface(1,Color.white);
             edge=Surface(3,Color.white);
             shadow=Surface(4,Color.white);
-            figure=Surface(0,new Color(1,.975f,.92f));
             actor=Surface(0,Color.white);
             portrait=Surface(5,Color.white);
             tile=Board("Day",DayScale);
@@ -78,8 +81,16 @@ namespace ClockOut
             // The chair can be inactive if New Game was chosen from a later checkpoint.
             var seat=System.Array.Find(Object.FindObjectsByType<SpriteRenderer>(
                 FindObjectsInactive.Include,FindObjectsSortMode.None),s=>s.name=="OfficeChair").sprite;
-            chair=Place("Rolling chair",seat,Vector2.zero,figure,1).transform;
+            seatMaterial=Surface(7,new Color(1,.975f,.92f));
+            chair=Place("Rolling chair",seat,Vector2.zero,seatMaterial,1).transform;
             chair.localScale=Vector3.one*(1.88f/seat.bounds.size.y);
+            // Only the near armrest passes in front of the seated actor.
+            // Use the original sprite's UVs and parent transform through the chair roll.
+            armrest=Place("Near armrest",seat,Vector2.zero,Surface(6,Color.white),5);
+            armrest.transform.SetParent(chair,false);
+            armrest.transform.localPosition=Vector3.zero;
+            meshBack=Place("Swivel back and pads",tile,Vector2.zero,Surface(8,Color.white),6);
+            meshBack.transform.localScale=new Vector3(1.24f/tile.bounds.size.x,1.04f/tile.bounds.size.y,1);
             chairShade=Shadow("Chair contact",-1);
             shade=Shadow("Foot contact",2);
             ayaan=source;
@@ -129,7 +140,21 @@ namespace ClockOut
             if(dt==0 || zoom>.01f) {centre=target;velocity=0;}
             else if(!locked) centre=SmoothDamp(centre,target,ref velocity,.23f,6,dt);
             view.transform.position=new Vector3(centre,Lerp(-1.36f,Ground+1.19f,zoom),oldPosition.z);
+            // The side view sits away from the desk. Roll under the monitor as
+            // the swivel turns, without changing the walking or interaction anchors.
+            float turn=gesture.swivel;
+            float roll=(SeatedX-Seat)*turn;
+            chairX+=roll;
+            x+=roll;
             chair.position=new Vector3(chairX+.045f,Ground+.835f,0);
+            seatMaterial.SetFloat(Swivel,turn);
+            meshBack.enabled=turn>0;
+            meshBack.transform.position=new Vector3(chairX-.62f,Ground+.55f,0);
+            meshBack.sharedMaterial.SetFloat(Swivel,turn);
+            meshBack.color=Color.Lerp(Color.white,new Color(.32f,.41f,.63f),blue);
+            armrest.enabled=visible && gesture.sit>.06f;
+            armrest.color=Color.Lerp(Color.white,new Color(.32f,.41f,.63f),blue);
+            armrest.sharedMaterial.SetFloat(Swivel,turn);
             Contact(chairShade,chairX,Ground,1.43f);
             float foot=Ground+.235f*depth;
             float light=1-.81f*depth;
@@ -203,7 +228,7 @@ namespace ClockOut
             var lighting=new Vector4(hour,alarm,shadowPass,awake?1:0);
             day.SetVector("_Shift",lighting);
             edge.SetVector("_Shift",lighting);
-            figure.SetColor(Tint,Color.Lerp(Color.white,new Color(.32f,.41f,.63f),blue));
+            seatMaterial.SetColor(Tint,Color.Lerp(Color.white,new Color(.32f,.41f,.63f),blue));
             view.transform.position+=Vector3.right*shake;
         }
         Texture2D late,profileMask;

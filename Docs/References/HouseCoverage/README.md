@@ -1,5 +1,9 @@
 # Chapter 10 house coverage
 
+**[v29](../../PROJECT_STATUS.md)**
+
+Compare room edges against these reference frames. The final bedroom no longer uses the extra foreground chest.
+
 Unity Play Mode camera captures, without the screen-space HUD. Both comparison columns use 21:9. Before uses 1400 × 600 and after uses 2520 × 1080. Positions and interaction phases may vary slightly. The last row of the second table contains a story spoiler.
 
 | Location | Before | After |

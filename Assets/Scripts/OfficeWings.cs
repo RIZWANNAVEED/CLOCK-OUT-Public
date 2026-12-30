@@ -16,6 +16,27 @@ namespace ClockOut
         public CharacterMotion SecondWalker => secondWalker;
         Vector3[] initial;
         Color baseFill, baseExit;
+        Sprite familyFrame;
+
+        void SetUpPhotograph()
+        {
+            // Same framed photograph as the workday close-up. The night artwork
+            // omits the frame, so keep it with the Engineering set on reload too.
+            var art=Resources.Load<Texture2D>(WorkdayFloor.Path+"Keepsake");
+            var crop=new Rect(.451f*art.width,.202f*art.height,.454f*art.width,.772f*art.height);
+            familyFrame=Sprite.Create(art,crop,new Vector2(.5f,0),crop.width/.305f,0,SpriteMeshType.FullRect);
+            var photo=new GameObject("Desk family photograph",typeof(SpriteRenderer)).GetComponent<SpriteRenderer>();
+            photo.transform.SetParent(engineering.transform,false);
+            photo.transform.position=new Vector3(OfficeEncounter.Desk+.99f,-1.866f,0);
+            photo.sprite=familyFrame;
+            photo.color=new Color(.62f,.71f,.79f);
+            photo.sortingOrder=3;
+        }
+
+        void OnDestroy()
+        {
+            if(familyFrame)Destroy(familyFrame);
+        }
 
         public void Enter(OfficeEncounter game)
         {
@@ -25,6 +46,7 @@ namespace ClockOut
                 for (int i = 0; i < initial.Length; i++) initial[i] = monitorDesk[i].position;
                 baseFill = fill.color;
                 baseExit = exitSign.color;
+                SetUpPhotograph();
             }
             bool start = game.Section == OfficeEncounter.Area.Engineering;
             bool print = game.Section == OfficeEncounter.Area.PrintRoom;

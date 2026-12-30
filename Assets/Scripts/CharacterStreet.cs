@@ -12,7 +12,9 @@ namespace ClockOut
         public float recoil;
         public float bow,drop,nod,grip,treads;
         public Vector2 nearGoal,farGoal;
-        public bool house;
+        public bool house,settled;
+        public float foothold,hang,gesture,wall;
+        public Vector2 nearFoot,farFoot;
         public float stride,pace,effort,slide,slip,push,reach,climb,rung,relief,vault,crouch,crawl,stairs,kneel,embrace;
         public bool walking;
     }
@@ -46,6 +48,7 @@ namespace ClockOut
         {
             transform.localPosition=position;
             laneOrder.sortingOrder=order;
+            if(walker)rig.Dress(Role);
             if(capture!=null){Grapple(capture,dt,age);return;}
             clock+=dt;
             pivot.Advance(p.side==0?1:p.side,.23f,dt,false);
@@ -58,6 +61,7 @@ namespace ClockOut
             float move=p.pace*(1-p.slide)*(1-p.climb);
             float bob=.017f*rest+.044f*wobble*move;
             float lean=(walker?23:7)+running*11+6*p.effort+rest*2*p.effort-6*p.relief;
+            if(walker)lean+=WalkerCast.Posture(Role,p.stride,move)*(1-p.grip);
             lean=Lerp(lean,14,p.climb);
             lean=Lerp(lean,-37,p.slide)+25*p.slip+5*p.push-54*p.recoil;
             lean=Lerp(lean,48,p.vault);
@@ -66,7 +70,7 @@ namespace ClockOut
             h=Lerp(h,.59f+bob,p.crouch);
             lean=Lerp(lean,34+wobble*2,p.crouch);
             h=Lerp(h,.43f+.019f*wobble,p.crawl);
-            lean=Lerp(lean,76,p.crawl);
+            lean=Lerp(lean,81,p.crawl);
             h=Lerp(h,.57f,p.kneel);
             lean+=26*p.kneel+9*p.stairs;
             if(p.house)
@@ -74,6 +78,8 @@ namespace ClockOut
                 lean+=p.bow;
                 h-=p.drop+Lerp(-.034f,.041f,Max(move,Max(p.stairs,Max(p.grip,p.crouch))));
             }
+            // Keep the pelvis still during the exchange. Breathing stays above the waist.
+            if(p.settled){h=1.105f;lean=3+.55f*rest+p.gesture*2;}
             var hip=new Vector2(-.08f*p.push,h);
             var waist=hip+Rotate(0,walker?.065f:.119f,-lean*.52f);
             float angle=-lean*(1-front);
@@ -91,7 +97,7 @@ namespace ClockOut
                 float phase=Repeat(p.stride+(near?0:.5f),1);
                 float support=p.walking?.55f:.31f;
                 float lift=Clamp01((phase-support)/(1-support));
-                float span=(p.walking?1.48f:2.95f)*support;
+                float span=(p.walking?1.48f:2.95f)*support*(walker?WalkerCast.Stride(Role):1);
                 float sweep=phase<support?.5f-phase/support:SmoothStep(-.5f,.5f,lift);
                 float rise=Sin(PI*lift);
                 float sole=walker?.106f:.097f;
@@ -100,8 +106,7 @@ namespace ClockOut
                     sole+move*rise*(p.walking?.135f:.445f));
                 foot=Vector2.Lerp(foot,new Vector2(near?.99f:.69f,sole+.04f),p.slide);
                 pitch=Lerp(pitch,near?49:21,p.slide);
-                foot=Vector2.Lerp(foot,new Vector2(-.81f+.18f*Cos(2*PI*phase),.132f+.086f*rise),p.crawl);
-                pitch=Lerp(pitch,-79,p.crawl);
+                if(p.foothold>0)foot=Vector2.Lerp(foot,near?p.nearFoot:p.farFoot,p.foothold);
                 if(p.house && p.stairs>0)
                 {
                     // Plant on a tread. The other foot swings past it to the next riser.
@@ -120,16 +125,26 @@ namespace ClockOut
                 float step=Cos(PI*p.rung)*(near?1:-1);
                 foot=Vector2.Lerp(foot,new Vector2(.36f-.15f*Abs(Sin(PI*p.rung)),sole+.31f+.21f*step),p.climb);
                 foot=Vector2.Lerp(foot,new Vector2(near?.54f:-.24f,near?.36f:.31f),p.vault);
+                if(p.wall>0)
+                {
+                    foot=Vector2.Lerp(foot,near?p.nearFoot:p.farFoot,p.wall);
+                    pitch=Lerp(pitch,0,p.wall);
+                }
                 // Limit extension at toe-off to the reach of the two original bones.
                 float bone=walker?.555f:.538f;
                 foot=hip+Vector2.ClampMagnitude(foot-hip,2*bone);
                 if(p.crawl>.01f)
                 {
-                    var knee=new Vector2(-.264f+.18f*Cos(2*PI*phase),.115f+.091f*rise);
-                    foot.x=knee.x-.52f;foot.y=.16f+rise*.065f;
+                    // Support travels the same distance as the root in the opposite direction.
+                    float drop=near?p.hang:0;
+                    var knee=new Vector2(-.21f+.85f*support*sweep,.089f+.13f*rise);
+                    knee=Vector2.Lerp(knee,new Vector2(-.20f,-.065f),drop);
+                    var ankle=knee+Vector2.Lerp(new Vector2(-.51f,.072f-.04f*rise),new Vector2(-.075f,-.528f),drop);
+                    pitch=Lerp(pitch,-19+drop*9,p.crawl);
                     var d=foot-hip;
                     var regular=hip+.5f*d+Vector2.Perpendicular(d).normalized*Sqrt(Max(0,bone*bone-.25f*d.sqrMagnitude));
                     knee=Vector2.Lerp(regular,knee,p.crawl);
+                    foot=Vector2.Lerp(foot,ankle,p.crawl);
                     rig.Place(near?Joint.NearThigh:Joint.FarThigh,Piece.Thigh,hip,DownAngle(knee-hip),(knee-hip).magnitude/bone);
                     rig.Place(near?Joint.NearShin:Joint.FarShin,Piece.Calf,knee,DownAngle(foot-knee),(foot-knee).magnitude/bone);
                     rig.Place(near?Joint.NearShoe:Joint.FarShoe,Piece.Shoe,foot,pitch);
@@ -144,6 +159,7 @@ namespace ClockOut
                 float swing=-s*Cos(2*PI*(p.stride-.15f))*move;
                 float upper=walker?42+21*swing:-6+Lerp(20,46,running)*swing;
                 float lower=walker?81+19*swing:upper+Lerp(35,80,running);
+                if(walker)WalkerCast.Arms(Role,near,swing,ref upper,ref lower);
                 upper=Lerp(upper,near?-35:44,p.slide);
                 lower=Lerp(lower,near?10:100,p.slide);
                 upper=Lerp(upper,60+17*p.push,p.reach);
@@ -160,14 +176,24 @@ namespace ClockOut
                 lower=Lerp(lower,near?104:86,p.embrace);
                 upper=Lerp(upper,22+rest*6,p.kneel);
                 lower=Lerp(lower,147+rest*7,p.kneel);
+                if(p.settled && near){upper+=9*p.gesture;lower+=44*p.gesture;}
                 float length=walker?.435f:.419f;
-                if(p.grip>0)
+                float grip=Max(p.grip,p.crawl);
+                if(grip>0)
                 {
-                    var aim=(near?p.nearGoal:p.farGoal)-shoulder;
+                    Vector2 palm=near?p.nearGoal:p.farGoal;
+                    if(p.crawl>0)
+                    {
+                        float phase=Repeat(p.stride+(near?.5f:0),1);
+                        float lift=Clamp01((phase-.55f)/.45f);
+                        float sweep=phase<.55f?.5f-phase/.55f:SmoothStep(-.5f,.5f,lift);
+                        palm=Vector2.Lerp(palm,new Vector2(.78f+.85f*.55f*sweep,.063f+.125f*Sin(PI*lift)),p.crawl);
+                    }
+                    var aim=palm-shoulder;
                     float bend=Acos(Clamp(aim.magnitude/(2*length),.035f,1))*Rad2Deg;
                     float dir=DownAngle(aim);
-                    upper=LerpAngle(upper,dir-bend,p.grip);
-                    lower=LerpAngle(lower,dir+bend,p.grip);
+                    upper=LerpAngle(upper,dir-bend,grip);
+                    lower=LerpAngle(lower,dir+bend,grip);
                 }
                 var elbow=shoulder+Rotate(0,-length,upper);
                 rig.Place(near?Joint.NearElbow:Joint.FarElbow,Piece.Sleeve,shoulder,upper);

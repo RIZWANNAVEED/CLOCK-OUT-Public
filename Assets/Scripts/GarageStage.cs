@@ -21,8 +21,18 @@ namespace ClockOut
         Texture2D dashboard,city,metal;
         AudioClip disconnect,knock;
         float nextStrike;
+        SortingGroup movingCar;
+        SpriteRenderer carried,trimShadow;
+        readonly SpriteRenderer[] spent=new SpriteRenderer[G.Trims.Length];
+        readonly SpriteRenderer[] trims=new SpriteRenderer[G.Trims.Length];
+        Vector2 released;
+        AudioSource motor;
+        AudioClip idle,crank,clatter;
         void ReleaseGarage()
         {
+            if(idle)Object.Destroy(idle);
+            if(crank)Object.Destroy(crank);
+            if(clatter)Object.Destroy(clatter);
             foreach(var s in garageSprites)if(s)Object.Destroy(s);
             foreach(var m in garageMaterials)if(m)Object.Destroy(m);
         }
@@ -103,10 +113,12 @@ namespace ClockOut
             Scatter(4,13.54f,.85f,.38f); Scatter(2,17.7f,1.47f,1.36f);
             Scatter(5,25.4f,.78f,.4f);Scatter(1,34.4f,1,.89f);Scatter(4,36.6f,1.05f,.48f);
             Scatter(2,47.28f,1.22f,1.17f);Scatter(3,53.6f,.81f,.19f);
-            Scatter(0,59.86f,.9f,.64f);Scatter(4,64.7f,.95f,.39f);
+            Scatter(0,G.Bag+.77f,1.55f,1.12f);Scatter(4,64.7f,.95f,.39f);
             Scatter(5,72.36f,.75f,.43f);Scatter(3,78.2f,.86f,.22f);
             Scatter(1,88.6f,.85f,.76f);Scatter(3,89.45f,1.04f,.19f);
             Scatter(1,98.02f,.77f,.71f);
+            Scatter(0,G.PassX+1.01f,1.38f,.94f,-3.18f);
+            Scatter(3,G.PassX+.47f,.94f,.19f,-3.22f);
             var a=ParkingTexture("MotorPool");var b=ParkingTexture("Fleet");
             Sprite Vehicle(Texture2D t,int x,int y,int w,int h)=>Cut(t,x/1774f,y/887f,w/1774f,h/887f);
             Sprite[] atlas={Vehicle(a,6,87,875,303),Vehicle(a,891,30,882,365),
@@ -133,11 +145,24 @@ namespace ClockOut
                 body.flipX=flip;
                 if(kind!=0)body.color=i%2==0?new Color(.87f,.91f,.99f):new Color(.98f,.98f,.94f);
             }
+            // The loose trim uses the hub from the existing sedan, clipped to the rim.
+            var trim=Vehicle(a,146,266,100,100);
+            var trimMetal=Layer(6,new Color(1.28f,1.3f,1.34f,1));
+            for(int n=0;n<trims.Length;n++)
+            {
+                trims[n]=Place(root,"Loose wheel trim",trim,G.Trims[n],-3.025f,101,.43f,.36f,trimMetal);
+                spent[n]=Place(root,"Landed trim",trim,0,-3.27f,102,.42f,.12f,trimMetal);
+            }
+            carried=Place(root,"Held trim",trim,0,0,120,.39f,.36f,trimMetal);
+            trimShadow=Place(root,"Trim contact",lightQuad,0,-3.32f,101,.64f,.13f,black);
+            movingCar=sedan.gameObject.AddComponent<SortingGroup>();
+            movingCar.enabled=false;movingCar.sortingOrder=134;
             var hinge=new GameObject("Driver door").transform;
             hinge.SetParent(sedan,false);hinge.localPosition=new Vector3(1.01f,.96f,0);sideDoor=hinge;
             Place(hinge,"Door skin",Vehicle(a,402,108,225,215),-.62f,0,110,1.25f,1.196f,doorPaint);
-            headGlow=Place(sedan,"Halogen",lightQuad,2.18f,.8f,107,2.3f,1.59f,Layer(1,new Color(.86f,.94f,1,.93f)));
-            headBeam=Place(sedan,"Dipped beams",lightQuad,5.33f,.65f,106,6.4f,2.7f,Layer(2,new Color(.64f,.86f,1,.64f)));
+            headGlow=Place(sedan,"Halogen",lightQuad,2.21f,.79f,107,1.41f,.93f,Layer(1,new Color(.86f,.94f,1,.81f)));
+            headBeam=Place(sedan,"Dipped beams",lightQuad,5.34f,.36f,106,6.4f,1.72f,Layer(2,new Color(.64f,.86f,1,.44f)));
+            headBeam.transform.localRotation=Quaternion.Euler(0,0,-7.5f);
             rearGlow=Place(sedan,"Tail",lightQuad,-2.16f,1,106,2,1.2f,emergency);
 
             // Steel crash rail keeps the booth approach physically separated from rear traffic.
@@ -162,6 +187,7 @@ namespace ClockOut
                 band.color=new Color(.84f,.12f,.06f);
             }
             gateLamp=Place(root,"Lock",lightQuad,G.Gate-2.92f,-1.78f,100,.27f,.1f);
+            BuildGarageAudio(root);
             disconnect=Resources.Load<AudioClip>("Workday/Disconnect");knock=Resources.Load<AudioClip>("Workday/Knock");
         }
 
@@ -178,7 +204,10 @@ namespace ClockOut
             serviceDoor.localScale=new Vector3(serviceScale.x*(1-.87f*turn),serviceScale.y,1);
             serviceDoor.localPosition=new Vector3(96.35f+.67f*turn,-1.395f,0);
             hero.sortingOrder=p.InCar || p.Sit>.71f?98:p.BoothDepth>.46f?101:105;
-            player.transform.localScale=Vector3.one*(1-.06f*enter);
+            // The exit plate is closer than the parking bays. Match its 3.59-unit
+            // doorway from the foot pivot, then recede behind the booth counter.
+            float ExitScale(float x)=>SmoothStep(1,1.47f,(x-88f)/7f);
+            player.transform.localScale=Vector3.one*Lerp(ExitScale(g.Player),1.08f,enter);
             player.transform.position=new Vector3(g.Player-enter*1.58f,-3.335f+.51f*enter+.52f*p.Sit,0);
             // The opaque vehicle shot replaces the side rig when the door shuts. Keep
             // the actor alive for the exit pose without leaking through the glass or tyres.
@@ -186,19 +215,23 @@ namespace ClockOut
             blackout.enabled=p.State==Beat.Street || p.State==Beat.Next;
             flash.enabled=p.AtWindow && !p.Reduce;
             if(flash.enabled)flash.sharedMaterial.SetColor("_Shade",new Color(.59f,.75f,.93f,.19f*p.Impact));
-            for(int i=0;i<5;i++)
+            for(int i=0;i<G.WalkerCount;i++)
             {
                 var w=i==0?walker:extra[i-1];var q=g.Patrols[i];
+                if(!w.gameObject.activeSelf)continue;
                 bool grab=g.Captor==q;
                 float hit=p.Strike(q);
                 bool outside=p.BoothDepth>.5f && q.X>90;
                 w.GetComponent<SortingGroup>().sortingOrder=grab?104:outside?112+i:84+i;
                 float rear=Lerp(-2.43f-i%2*.17f,-3.12f,SmoothStep(0,1,(q.X-89)/1.5f));
                 w.transform.position=new Vector3(q.X+.11f*q.Facing*hit,grab?-3.335f:rear,0);
-                w.transform.localScale=Vector3.one*(grab || outside?1:.947f);
+                w.transform.localScale=Vector3.one*ExitScale(grab?g.Player:q.X)*(grab || outside?1:.947f);
             }
+            ShowDistraction(p,player);
+            // Drive in the foreground lane, ahead of the counter, door, bollards and barrier.
+            movingCar.enabled=p.State==Beat.Drive;
             float rise=Max(0,p.CarX-104);
-            float shake=p.State==Beat.Besieged || p.State==Beat.Started?.009f*Sin(p.Time*35):0;
+            float shake=p.Motor?.009f*Sin(p.Time*35):0;
             sedan.localPosition=new Vector3(p.CarX,-2.98f+rise*.245f+shake-.44f*SmoothStep(0,1,p.Travel/2)+.014f*p.Impact,0);
             sedan.localRotation=Quaternion.Euler(0,0,14*SmoothStep(0,1,rise*.56f));
             sideDoor.gameObject.SetActive(p.Door>.002f);
@@ -209,7 +242,8 @@ namespace ClockOut
             puddle.SetFloat("_Clock",p.Time);
             gateArm.localRotation=Quaternion.Euler(0,0,83*p.GateLift);
             gateLamp.color=p.GateLift>.95f?mint:red;
-            headGlow.enabled=headBeam.enabled=rearGlow.enabled=p.State==Beat.Drive || p.State==Beat.Started || p.State==Beat.Besieged;
+            headGlow.enabled=headBeam.enabled=p.Headlights;
+            rearGlow.enabled=p.Motor;
             for(int i=0;i<5;i++)
             {
                 float intensity=.122f+.032f*Sin(p.Time*2+i);
@@ -219,15 +253,87 @@ namespace ClockOut
             boothLight.enabled=p.Reduce || Sin(p.Time*(p.GateLift>0?6:3))>-.2f;
         }
 
+        void ShowDistraction(G p,CharacterMotion player)
+        {
+            for(int i=0;i<trims.Length;i++)
+            {
+                trims[i].enabled=p.Loose(i);
+                var x=p.Dropped(i);
+                spent[i].enabled=x.HasValue;
+                if(x.HasValue)spent[i].transform.position=new Vector3(x.Value,-3.27f,0);
+            }
+            bool flying=p.AirTime>=0;
+            carried.enabled=flying || p.Carrying && p.OnFoot;
+            trimShadow.enabled=flying || p.Ring>0;
+            if(carried.enabled && !flying)
+            {
+                var wrist=player.PhonePosition;
+                wrist.x*=Sign(player.FacingAngle);
+                released=(Vector2)player.transform.position+wrist;
+                carried.transform.position=released;
+                carried.transform.rotation=Quaternion.identity;
+            }
+            if(flying)
+            {
+                float t=Clamp01(p.AirTime/G.Flight);
+                var pos=Vector2.Lerp(released,new Vector2(p.Landing,-3.24f),t);
+                pos.y+=4*t*(1-t)*1.27f;
+                carried.transform.position=pos;
+                carried.transform.rotation=Quaternion.Euler(0,0,Sign(p.TossX-p.Landing)*t*810);
+            }
+            if(trimShadow.enabled)trimShadow.transform.position=new Vector3(flying?carried.transform.position.x:p.Landing,-3.32f,0);
+        }
+
+        // Offline effects for the existing effects bus. Bake once on entering
+        // the garage. A short periodic exhaust pulse follows engine speed.
+        void BuildGarageAudio(Transform root)
+        {
+            const int hz=22050;
+            var rng=new System.Random(71);
+            float Noise()=>(float)rng.NextDouble()*2-1;
+            AudioClip Bake(string name,float duration,System.Func<float,float> wave)
+            {
+                var data=new float[RoundToInt(hz*duration)];
+                for(int n=0;n<data.Length;n++)data[n]=Clamp(wave((float)n/hz),-1,1);
+                var clip=AudioClip.Create(name,data.Length,1,hz,false);
+                clip.SetData(data,0);return clip;
+            }
+            float exhaust=0;
+            idle=Bake("B12 • idle",1,t=>
+            {
+                float u=Repeat(28*t+.038f*Sin(2*PI*3*t),1);
+                exhaust+=.081f*(Noise()-exhaust);
+                return (.38f*Sin(u*PI*4)+.21f*Sin(u*PI*8)+exhaust)*Exp(-u*1.85f)+.11f*Sin(t*PI*168);
+            });
+            crank=Bake("B12 • starter",.58f,t=>
+                Sin(PI*t/.58f)*(.14f*Noise()+.42f*Sin(PI*2*(86*t+110*t*t)))*(.6f+.4f*Cos(t*PI*19)));
+            clatter=Bake("B12 • dropped trim",.8f,t=>
+            {
+                float Hit(float s)=>s<0?0:Exp(-s*12)*(.27f*Sin(s*4820)+.22f*Sin(s*8137)+.48f*Noise()*Exp(-s*35));
+                return Hit(t)+.55f*Hit(t-.18f)+.32f*Hit(t-.29f)+.15f*Hit(t-.36f);
+            });
+            motor=root.gameObject.AddComponent<AudioSource>();
+            motor.playOnAwake=false;motor.clip=idle;motor.loop=true;
+        }
         void ParkingAudio(G p)
         {
+            if(!motor)return;
+            if(p.Motor)
+            {
+                motor.pitch=p.State==Beat.Drive?Lerp(1.24f,2.52f,Clamp01(p.Travel/29)):
+                    .98f+.36f*Exp(-Abs(p.EngineAge-.63f)*4)+.018f*Sin(p.Time*6);
+                motor.volume=fx.volume*.49f*Clamp01((p.EngineAge-.23f)*4);
+                if(!motor.isPlaying)motor.Play();
+            }
+            else if(motor.isPlaying)motor.Stop();
             AudioClip cue=p.Cue switch
             {
                 G.Sound.Door=>latch,G.Sound.Fail=>disconnect,G.Sound.Step=>click,G.Sound.Jam=>clang,
-                G.Sound.Stop=>latch,G.Sound.Motor=>roller,G.Sound.Start=>click,_=>null
+                G.Sound.Stop=>latch,G.Sound.Motor=>roller,G.Sound.Start=>crank,G.Sound.Clatter=>clatter,_=>null
             };
             if(cue)fx.PlayOneShot(cue,.58f);
             if(p.Cue==G.Sound.Motor)fx.PlayOneShot(clang,.76f);
+            if(p.Cue==G.Sound.Start)fx.PlayOneShot(growl,.25f);
             p.Cue=G.Sound.None;
             if(p.Time>nextStrike && (p.AtWindow || p.LockVisible))
             {

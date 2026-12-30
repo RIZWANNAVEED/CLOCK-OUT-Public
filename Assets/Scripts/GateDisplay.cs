@@ -41,7 +41,11 @@ namespace ClockOut
             foreach(var p in props)p.enabled=g.Power;
             props[0].transform.position=new Vector3(g.ExitX+.82f,-.52f,0);
             props[0].transform.localRotation=Quaternion.identity;
-            props[1].transform.position=new Vector3(g.ExitX+.29f,-1.96f,0);
+            // The gate pivot is at the hinge. The clasp is 0.34 tile widths to its left.
+            props[1].transform.SetParent(props[0].transform,false);
+            props[1].transform.localPosition=new Vector3(-.34f,-.055f,0);
+            props[1].transform.localScale=Vector3.one*.082f;
+            props[1].sortingOrder=props[0].sortingOrder+1;
             props[2].transform.position=new Vector3(1.35f,-1.52f,0);
             props[3].transform.position=new Vector3(10.78f,-1.52f,0);
             for(int i=0;i<4;i++)
@@ -78,12 +82,18 @@ namespace ClockOut
             float offset=g.HasKey?0:Sin(g.RattleAge*45)*Exp(-g.RattleAge*5)*16;
             for(int k=0;k<13;k++)Fill(new Rect(54+52*k,118,13,490),steel,4);
             Fill(new Rect(48,239,658,93),ink,5);
-            Item(new Rect(155+offset,116+100*SmoothStep(0,1,t-2),440,422),1);
+            var lockRect=new Rect(155+offset,116+100*SmoothStep(0,1,t-2),440,422);
+            Item(lockRect,1);
             if(g.HasKey)
             {
                 var m=GUI.matrix;
-                GUIUtility.RotateAroundPivot(91*SmoothStep(0,1,t-.72f),new Vector2(375,431));
-                Item(new Rect(280,414+105*(1-Clamp01(t*1.6f)),190,190),2);
+                // GateKit art anchors: keyhole centre and the blade tip, not the key bow.
+                var hole=lockRect.position+new Vector2(lockRect.width*.502f,lockRect.height*.70f);
+                // Compose in sheet space. RotateAroundPivot converts through screen
+                // coordinates, introducing drift on scaled or inset phone panels.
+                var turn=Quaternion.Euler(0,0,91*SmoothStep(0,1,t-.72f));
+                GUI.matrix=m*Matrix4x4.TRS(hole,turn,Vector3.one);
+                Item(new Rect(-95,-12+105*(1-Clamp01(t*1.6f)),190,190),2);
                 GUI.matrix=m;
                 Fill(new Rect(79,615,600,6),steel);
                 Fill(new Rect(79,615,600*t/3,6),amber);

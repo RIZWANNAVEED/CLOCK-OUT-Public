@@ -2,7 +2,7 @@ namespace ClockOut
 {
     public enum GameDifficulty { Medium=0, Easy=1, Hard=2 }
 
-    // One active campaign. Only the menu handoff and profile loads change this.
+    // One active campaign. Pause changes commit at safe points or before encounter construction.
     // The middle column deliberately retains authored values, including scene overrides.
     public static class Difficulty
     {
@@ -38,7 +38,6 @@ namespace ClockOut
         public static float StairPace => Pick(3.85f,3.98f,4.06f);
         public static float StairGap => Pick(3.3f,2.9f,2.55f);
         public static float StairRecovery => Pick(1.15f,.95f,.81f);
-        public static bool CabinetScreens => Mode!=GameDifficulty.Medium;
         public static float RescueSeconds => Pick(10f,7.3f,6.8f);
         public static int Trolley(int authored) => Pick(10,authored,20);
         public static int AlarmArc => Pick(41,29,22);
@@ -48,9 +47,13 @@ namespace ClockOut
         public static bool ShowBasementCount => Mode!=GameDifficulty.Medium;
         public static int Defence => Pick(7,10,14);
         public static float DoorStep => Pick(.43f/7,.043f,.43f/14);
+        // Floor 02. Offsets map to left = drive + trim, right = drive - trim.
+        internal static int LandingDrive => Pick(-2,-1,2);
+        internal static int LandingTrim => Pick(0,-2,3);
         public static float Speaker => Pick(21f,16f,12f);
         // Keep the scripted corridor chase below the 3.6 m/s sprint.
         public static float Sentinel => Pick(3.02f,3.55f,3.57f);
+        public static int IgnitionGates => Pick(2,3,4);
         public static int Ignition => Pick(50,70,86);
         static readonly int[] shortLock={11,13,1,9,3,20,15,17};
         static readonly int[] longLock={12,18,6,14,3,21,16,2};

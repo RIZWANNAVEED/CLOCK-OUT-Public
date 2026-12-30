@@ -26,7 +26,7 @@ Shader "ClockOut/Workday"
             float4 _Tint;
             TEXTURE2D(_Late); SAMPLER(sampler_Late);
             float4 _Shift;
-            float _Kind, _Swing, _Age, _Blink;
+            float _Kind, _Swing, _Age, _Blink, _Swivel;
             float _StaffExit;
             struct V {float4 pos:POSITION;float2 uv:TEXCOORD0;float4 color:COLOR;};
             struct F {float4 pos:SV_POSITION;float2 uv:TEXCOORD0;float4 color:COLOR;};
@@ -43,6 +43,38 @@ Shader "ClockOut/Workday"
                 float2 d=min(p-edges.xy,edges.zw-p);
                 return saturate(min(d.x,d.y));
             }
+            float rounded(float2 p,float2 halfSize,float radius)
+            {
+                float2 d=abs(p)-halfSize+radius;
+                return length(max(d,0))+min(max(d.x,d.y),0)-radius;
+            }
+            float4 chairBack(float2 uv)
+            {
+                // The existing chair carries its wheel base through the swivel.
+                // Project its curved mesh, lumbar rail and two pads from behind.
+                float t=smoothstep(.12,.94,_Swivel);
+                float2 p=(uv-float2(.5,0))*float2(1.24,1.04);
+                float x=(p.x+.345*(1-t))/(.19+.81*t);
+                float y=p.y-.036*(1-t)*x;
+                float width=.306+.026*cos(9*y);
+                float rim=rounded(float2(x,y-.381),float2(width,.35),.087);
+                float pad=rounded(float2(abs(p.x)-.435*t,p.y-.525),float2(.092,.034),.028);
+                float stem=rounded(float2(abs(p.x)-(.383+.076*p.y)*t,p.y-.306),float2(.028,.234),.019);
+                float seat=rounded(float2(p.x,p.y-.117),float2(.43,.088),.063);
+                float bound=min(min(pad,stem),min(seat,rim));
+                clip(.005-bound);
+                float mesh=smoothstep(.032,.049,-rim);
+                float grain=sin(204*x)*sin(183*y);
+                float sheen=.033*exp(-abs(rim+.014)*140)+.019*max(0.,y-.36);
+                float3 c=float3(.009,.013,.019)*(1+.52*grain*mesh-.42*cos(9*x))+sheen;
+                float lumbar=rounded(float2(x,y-.255-.13*x*x),float2(.255,.044),.029);
+                c=lerp(c,float3(.012,.019,.028)+.033*smoothstep(.024,.035,y-.255),
+                    smoothstep(.012,0.,lumbar));
+                c+=float3(.012,.018,.024)*smoothstep(.018,0.,abs(rim+.042));
+                c+=float3(.034,.036,.042)*smoothstep(.015,0.,abs(p.y-.544))*step(pad,0.);
+                c+=float3(.055,.032,.015)*smoothstep(.014,0.,abs(bound+.01))*saturate(p.x*3);
+                return float4(c,smoothstep(.006,-.005,bound)*smoothstep(.14,.5,_Swivel));
+            }
             float4 frag(F f):SV_Target
             {
                 float2 uv=f.uv;
@@ -51,6 +83,23 @@ Shader "ClockOut/Workday"
                     float2 r=uv*2-1;
                     float falloff=saturate(1-dot(r,r));
                     return float4(.038,.018,.009,.52*falloff*falloff);
+                }
+                if (_Kind==8)return chairBack(uv)*f.color;
+                if (_Kind==7)
+                {
+                    float4 chair=SAMPLE_TEXTURE2D(_MainTex,sampler_MainTex,uv)*_Tint;
+                    chair.a*=1-smoothstep(.14,.5,_Swivel)*smoothstep(.37,.405,uv.y);
+                    return chair;
+                }
+                if (_Kind==6)
+                {
+                    float2 pos=float2(uv.x,1-uv.y);
+                    float pad=rect(pos*1000,float4(393,315,723,383));
+                    float stem=rect(float2(pos.x+.24*(pos.y-.38),pos.y)*1000,float4(492,363,571,596));
+                    clip(max(pad,stem)-.5);
+                    float4 padColor=SAMPLE_TEXTURE2D(_MainTex,sampler_MainTex,uv)*f.color;
+                    padColor.a*=1-smoothstep(.14,.5,_Swivel);
+                    return padColor;
                 }
                 if (_Kind==0)return SAMPLE_TEXTURE2D(_MainTex,sampler_MainTex,uv)*f.color*_Tint;
                 if (_Kind==5)
@@ -85,12 +134,19 @@ Shader "ClockOut/Workday"
                 {
                     // The left hinge stays fixed. Perspective shortens the wood panel as it swings inward.
                     float2 d=(p-float2(603,184))/float2(195,441);
+                    // Room stays stationary as the door swings. Sample an unoccupied
+                    // window, printer and filing cabinets from the office plate at native aspect.
+                    float2 room=float2(1377,91)+d*float2(270,611);
                     float edge=1-.91*_Swing;
                     d.x/=edge;
                     float opening=1-.12*_Swing*d.x;
                     d.y=(d.y-.5)/max(.01,opening)+.5;
                     if(d.x>1 || d.y>1 || d.y<0)
-                        return float4(float3(.018,.013,.011)+.011*uv.y,1);
+                    {
+                        float3 office=SAMPLE_TEXTURE2D_LOD(_Floor,sampler_Floor,float2(room.x/1881,1-room.y/836),0).rgb;
+                        float recess=smoothstep(0,17,min(798-p.x,p.y-184))*smoothstep(0,12,625-p.y);
+                        return float4(office*lerp(.22,.68,recess),1);
+                    }
                     float2 source=(float2(603,184)+d*float2(195,441))/size;
                     return float4(SAMPLE_TEXTURE2D_LOD(_MainTex,sampler_MainTex,float2(source.x,1-source.y),0).rgb*(1-.51*_Swing),1);
                 }
@@ -105,6 +161,10 @@ Shader "ClockOut/Workday"
                     c*=lerp(float3(1,1,1),float3(1.32,.79,.46),gold);
                     c*=1-shadow*sunlight*(.15+.27*gold);
                     float3 late=SAMPLE_TEXTURE2D(_Late,sampler_Late,uv).rgb;
+                    // Preserve the editor window on the same desk after dark.
+                    float display=rect(p,float4(697,409,844,483));
+                    float3 code=SAMPLE_TEXTURE2D(_MainTex,sampler_MainTex,uv).rgb;
+                    late=lerp(late,code*float3(.85,1.18,1.48),display);
                     // Empty the rows in order during the closing montage.
                     float row=step(3.35,hour);
                     float sky=smoothstep(3.1,4.88,hour);
@@ -126,10 +186,6 @@ Shader "ClockOut/Workday"
                     float cast=smoothstep(.28,.0,abs(uv.x-_Shift.z+.22*uv.y));
                     c*=1-cast*smoothstep(.39,.22,uv.y)*.84;
                 }
-                float screen=west?rect(p,float4(1324,373,1414,425))+rect(p,float4(1513,369,1600,422)):
-                    rect(p,float4(698,409,844,482))+rect(p,float4(294,309,392,359));
-                float scanLine=frac(.034*p.y+floor(_Age*3)*.13);
-                c+=(1-smoothstep(2.5,3.5,_Shift.x))*screen*float3(.014,.039,.059)*(1-smoothstep(.0,.13,abs(scanLine-.5)));
                 if(west)
                 {
                     if(p.y>643 && p.x>1742)

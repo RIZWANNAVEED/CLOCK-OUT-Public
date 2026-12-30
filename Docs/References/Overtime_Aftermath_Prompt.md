@@ -1,5 +1,9 @@
 # Overtime v6 environment art
 
+**[v29](../PROJECT_STATUS.md)**
+
+Historical reference. Keep the original brief with its milestone. Use the current handoff for the Android build, booth scale and audio changes.
+
 The built-in image generation tool produced [Aftermath_v1.png](../../Assets/Art/Props/Aftermath_v1.png) as a transparent source sheet. Unity slices the top region as a surface decal on the glass and the lower region as a spill in front of the phone desk. Both are set dressing. The card does not grant access or participate in the encounter. See [visual design](../VISUAL_DESIGN.md) for rendered evidence.
 
 ```text

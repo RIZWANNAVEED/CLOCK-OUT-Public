@@ -41,13 +41,14 @@ namespace ClockOut.Editor
             for(int i=0;i<counters.Length;i++)Check(counters[i]==requirements[i],"press count "+i);
             foreach(int fps in new[]{24,30,60,90,120})
             {
+                HomeReview.Lanes(fps);
                 var r=new HomeRun(17);
                 int last=-1;
                 float nextInput=0;
                 for(int t=0;t<fps*145 && r.Save==17;t++)
                 {
                     var input=new RunInput();
-                    if(r.HasNext && r.Gap<Difficulty.Warning)
+                    if(r.HasNext && r.Metres>=8 && r.Gap<r.Warning)
                     {
                         if(last!=r.Index)
                         {
@@ -174,6 +175,41 @@ namespace ClockOut.Editor
                     Check(Difficulty.Mode==mode && room.Game.Limit==35*Difficulty.TimeBudget,"continue");
                     room.Menu.Pause();
                     yield return Shot("Pause"+mode);
+                    var next=mode==GameDifficulty.Hard?GameDifficulty.Easy:GameDifficulty.Hard;
+                    var oldGame=room.Game;
+                    string before=PlayerPrefs.GetString(Save);
+                    yield return Tap("Difficulty",Page.DifficultySelect);
+                    yield return Tap(next.ToString().ToUpperInvariant(),Page.DifficultySelect);
+                    yield return KeyTap(Key.Escape);
+                    Check(room.Menu.ScreenPage==Page.Paused && before==PlayerPrefs.GetString(Save) && Difficulty.Mode==mode,"cancel pause choice");
+                    yield return Tap("Difficulty",Page.DifficultySelect);
+                    yield return Tap(next.ToString().ToUpperInvariant(),Page.DifficultySelect);
+                    yield return Shot("Change"+mode);
+                    yield return Tap("Confirm difficulty",Page.Paused);
+                    Check(room.Game==oldGame && Difficulty.Mode==next && ShiftProfile.ReadReview().Mode==next &&
+                        room.Game.Limit==35*Difficulty.TimeBudget,"live mode without restart");
+                    yield return Tap("Difficulty",Page.DifficultySelect);
+                    yield return Tap(mode.ToString().ToUpperInvariant(),Page.DifficultySelect);
+                    yield return Tap("Confirm difficulty",Page.Paused);
+                    Check(Difficulty.Mode==mode && room.Game==oldGame,"restore mode");
+
+                    yield return Tap("Resume",Page.Playing);
+                    room.LoadCheckpoint(7);
+                    var solved=room.Game.Relays;
+                    room.Menu.Pause();
+                    yield return Tap("Difficulty",Page.DifficultySelect);
+                    yield return Tap(next.ToString().ToUpperInvariant(),Page.DifficultySelect);
+                    yield return Tap("Confirm difficulty",Page.Paused);
+                    Check(room.Game.Relays==solved && solved.Solved && Difficulty.Mode==next &&
+                        ShiftProfile.ReadReview().current==7,"preserve restored relay");
+                    yield return Tap("Resume",Page.Playing);
+                    room.LoadCheckpoint(6);
+                    var unseen=room.Game.Relays;
+                    room.Menu.Pause();
+                    yield return Tap("Difficulty",Page.DifficultySelect);
+                    yield return Tap(mode.ToString().ToUpperInvariant(),Page.DifficultySelect);
+                    yield return Tap("Confirm difficulty",Page.Paused);
+                    Check(room.Game.Relays!=unseen && !room.Game.Relays.Solved && Difficulty.Mode==mode,"retune unseen relay");
                     yield return Tap("Resume",Page.Playing);
                     Status=mode+" routes";
                     Routes();
@@ -191,6 +227,33 @@ namespace ClockOut.Editor
                     for(int i=0;i<160;i++)room.RunStep(.1f,default);
                     room.RunStep(.1f,new RunInput{action=true});
                     Check(room.Home.State==HomeRun.Beat.Gate && Difficulty.Mode==mode,"retry");
+                    for(int i=0;i<58;i++)room.RunStep(.1f,default);
+                    var gate=room.Home;
+                    room.RunStep(.08f,new RunInput{climb=true});
+                    int presses=gate.Count;
+                    Check(presses==1,"first climb tap");
+                    room.Menu.Pause();
+                    yield return Tap("Difficulty",Page.DifficultySelect);
+                    yield return Tap(next.ToString().ToUpperInvariant(),Page.DifficultySelect);
+                    yield return Tap("Confirm difficulty",Page.Paused);
+                    yield return Shot("Deferred"+mode);
+                    var gateSave=ShiftProfile.ReadReview();
+                    Check(Difficulty.Mode==mode && gateSave.Mode==next && gateSave.current==18 &&
+                        room.Home==gate && gate.Count==presses,"gate attempt stays on its original rules");
+                    yield return Tap("Resume",Page.Playing);
+                    for(int i=0;i<160;i++)room.RunStep(.1f,default);
+                    room.RunStep(.1f,new RunInput{action=true});
+                    Check(room.Home.State==HomeRun.Beat.Gate && Difficulty.Mode==next,"retry applies queued mode");
+                    room.Menu.Title();
+                    yield return Tap("Continue",Page.Playing);
+                    Check(Difficulty.Mode==next && room.Home.State==HomeRun.Beat.Gate,"continue applies preference");
+                    room.Menu.Pause();
+                    yield return Tap("Difficulty",Page.DifficultySelect);
+                    yield return Tap(mode.ToString().ToUpperInvariant(),Page.DifficultySelect);
+                    yield return Tap("Confirm difficulty",Page.Paused);
+                    yield return Tap("Resume",Page.Playing);
+                    Check(Difficulty.Mode==mode,"gate setup safe before climb");
+
                     room.Menu.Title();
                     room.LoadCheckpoint(1);
                     room.Menu.ReviewResumeForAccess();
@@ -213,7 +276,7 @@ namespace ClockOut.Editor
                     }
                     File.AppendAllText("Library/difficulty-sessions.txt",mode+" campaign PASS\n");
                 }
-                Status="PASS three campaigns, selection, migration, Continue, retry and dodge timing";
+                Status="PASS three campaigns, pause changes, cancellation, relay retention, deferred climb, migration, Continue, retry and dodge timing";
             }
             finally
             {

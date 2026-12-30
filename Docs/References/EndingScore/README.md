@@ -1,5 +1,9 @@
 # The Broken Promise · Sang Banay Jahan
 
+**[v29](../../PROJECT_STATUS.md)**
+
+Retain these score cues. The introductory vibration and elevator changes are outside the ending mix.
+
 Chapter 10 spoilers. These are Game view captures from **Check The Broken Promise** at 1920 × 840. For musical landmarks, see the [cue sheet](../../THE_BROKEN_PROMISE.md). For timing and limitations, see the [test report](../../TEST_REPORT.md).
 
 

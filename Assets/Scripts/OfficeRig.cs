@@ -17,6 +17,14 @@ namespace ClockOut
         internal enum Joint { FarShoe, FarShin, FarThigh, FarWrist, FarElbow, NearShoe, NearShin, NearThigh, Head, Spine, NearWrist, NearElbow }
         const int Count = 12;
         readonly Sprite[] sprites;
+        internal WalkerRole Role {get;private set;}
+        Sprite[] wardrobe;
+        internal void Dress(WalkerRole role)
+        {
+            if(Role==role)return;
+            Role=role;
+            wardrobe=WalkerCast.Wardrobe(role);
+        }
         readonly Sprite[] views;
         readonly SpriteRenderer[] layers = new SpriteRenderer[Count * 3];
         readonly Transform[] roots = new Transform[3];
@@ -89,9 +97,19 @@ namespace ClockOut
             part.transform.SetLocalPositionAndRotation(elbow,Quaternion.Euler(0,0,degrees));
             part.transform.localScale=Vector3.one;
         }
-        internal void DayLayers(bool office)
+        internal void DeskReach(bool near,Sprite sprite,Vector2 elbow,Vector2 tip)
+        {
+            var joint=near?Joint.NearWrist:Joint.FarWrist;
+            var delta=tip-elbow;
+            DayArm(joint,sprite,elbow,Mathf.Atan2(delta.y,delta.x)*Mathf.Rad2Deg);
+            // The cutout runs from the elbow pivot at .091 to fingertips at .95.
+            layers[(int)joint].transform.localScale=new Vector3(delta.magnitude/.464f,delta.x<0?-1:1,1);
+        }
+        internal void DayLayers(bool office,bool rearView=false)
         {
             // Place the rear hand behind BOTH legs. The visible arm swings outside the thigh.
+            // Both forearms are beyond the shirt when seated facing the screen.
+            layers[(int)Joint.NearWrist].sortingOrder=rearView?2:across?11:10;
             layers[(int)Joint.FarWrist].sortingOrder=office?-2:across?13:3;
             layers[(int)Joint.FarElbow].sortingOrder=office?-1:across?12:4;
         }
@@ -195,7 +213,11 @@ namespace ClockOut
                 }
             }
             int id = (int)art;
-            var sprite = expression ? expression : art >= Piece.Quarter ? views[id - (int)Piece.Quarter] : sprites[id];
+            // A bite uses the snarling profile, never the donor rig's face.
+            if(wardrobe!=null && expression && joint==Joint.Head)id=(int)Piece.Profile;
+            var variant=wardrobe!=null && id<wardrobe.Length?wardrobe[id]:null;
+            if(variant)expression=null;
+            var sprite = variant ? variant : expression ? expression : art >= Piece.Quarter ? views[id - (int)Piece.Quarter] : sprites[id];
             var rotation = Quaternion.AngleAxis(id < axis.Length ? angle - axis[id] : angle, Vector3.forward);
             var size = expression ? Vector3.one : new Vector3(scale[id].x, scale[id].y * projection, 1);
             for (int j = (int)joint; j < layers.Length; j += Count)

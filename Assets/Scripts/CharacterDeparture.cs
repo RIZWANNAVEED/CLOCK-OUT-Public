@@ -19,12 +19,13 @@ namespace ClockOut
         {
             float pivotAmount = Ease(age / .36f);
             float forward = Ease((age - .045f) / 1.54f);
-            float push = Ease((age - .23f) / (OfficeDoor.ReleaseTime - .23f)) * (1 - Ease((age - .81f) / .38f));
+            float push = game.Lobby ? 0 : Ease((age - .23f) / (OfficeDoor.ReleaseTime - .23f)) * (1 - Ease((age - .81f) / .38f));
             float progress = forward * 4;
             float scale = 1 - .22f * Ease((forward - .52f) / .48f);
-            float x = Lerp(game.Player, game.ExitX - .092f, Ease(age / 1.05f));
+            float x = Lerp(game.Player, game.Lobby ? OfficeEncounter.LandingX : game.ExitX - .092f, Ease(age / 1.05f));
             float floor = game.Lobby ? OfficeEncounter.LobbyFloor : -3.115f;
-            transform.position = new Vector3(x, Lerp(floor, -1.645f, forward), 0);
+            float landing = game.Lobby ? OfficeEncounter.LandingFloor : -1.645f;
+            transform.position = new Vector3(x, Lerp(floor, landing, forward), 0);
             transform.localScale = new Vector3(scale, scale, 1);
             int direction = game.Look;
             rig.Face(direction, false, 0);
@@ -52,7 +53,7 @@ namespace ClockOut
                 float swing = Ease(InverseLerp(Max(0, support + .5f), Min(4, support + 1.5f), progress));
                 float depth = Lerp(Max(0, support), Min(4, support + 2), swing);
                 float lift = Sin(swing * PI);
-                float ground = (depth - progress) * (1.47f / 4) / scale;
+                float ground = (depth - progress) * ((landing - floor) / 4) / scale;
                 Vector2 heel = new(side * .152f, .098f + ground + lift * .082f);
                 Vector2 socket = hip + Vector2.right * (side * .089f * pivotAmount);
                 Vector2 knee = (socket + heel) * .5f + new Vector2(

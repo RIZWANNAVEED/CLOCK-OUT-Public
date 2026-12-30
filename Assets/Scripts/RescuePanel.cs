@@ -19,10 +19,10 @@ namespace ClockOut
         string Counter(int hits)
         {
             int n=RescueRun.Pushes;
-            if(pushText==null || pushText.Length!=n)
+            if(pushText==null || pushText.Length!=n+1)
             {
-                pushText=new string[n];
-                for(int i=0;i<n;i++)pushText[i]=$"Tap SPACE or PUSH   /   {i} of {n}";
+                pushText=new string[n+1];
+                for(int i=0;i<=n;i++)pushText[i]=$"Tap SPACE or PUSH   /   {i} of {n}";
             }
             return pushText[hits];
         }
@@ -112,14 +112,14 @@ namespace ClockOut
             if(b==Beat.Retry)
             {
                 Fade(.93f);
-                Text(new Rect(240,263,960,110),r.SanaCaught?"SANA WAS CAUGHT":"CAUGHT",58,White);
-                Text(new Rect(240,388,960,57),"THE RESCUE     /     CHECKPOINT  0"+(r.Save-18),27,Ice);
+                Text(new Rect(240,263,960,110),r.BrokenGrille?"GRILLE COLLAPSED":r.SanaCaught?"SANA WAS CAUGHT":"CAUGHT",58,White);
+                Text(new Rect(240,388,960,57),r.BrokenGrille?"RETRY FROM THE VENT":"THE RESCUE     /     CHECKPOINT  0"+(r.Save-18),27,Ice);
                 Key(9,"RETRY",true);
             }
             else
             {
                 Key(5,"II");
-                if(r.Moving || b is Beat.Grab or Beat.Sync or Beat.GlassRoom)
+                if(r.Moving && b!=Beat.Crawl || b is Beat.Grab or Beat.Sync or Beat.GlassRoom)
                 {
                     Fill(new Rect(24,23,490,94),Ink,7);Fill(new Rect(24,23,5,94),Gold);
                     Text(new Rect(38,27,460,34),"04     /     THE RESCUE",21,Ice);
@@ -150,15 +150,22 @@ namespace ClockOut
                 }
                 if(b==Beat.Crawl && r.Stress>0)
                 {
-                    Bar(r.Stress,r.Stress>.7f?Red:Gold);
-                    Notice(r.Brace?"Release movement to steady the grille":"Weak grille   /   Pause between short moves",r.Brace?Red:White,472);
+                    var tone=r.Stress>.68f?Red:Gold;
+                    Fill(new Rect(24,23,440,83),Ink,7);
+                    Text(new Rect(28,25,432,58),r.Stress>.68f?"STOP   /   Release movement":"Weak grille   /   Short moves",24,tone);
+                    Fill(new Rect(42,82,404,10),Ink,4);
+                    Fill(new Rect(42,82,404*r.Stress,10),tone,4);
                 }
-                else if(b==Beat.Crawl && r.Caption.Text==null)Notice(r.X<9.55f?"Crawl right to the inner grille":r.X<11.25f?"Damaged panel   /   Move carefully":"Keep crawling to the right",Gold,472);
+                else if(b==Beat.Crawl && r.Caption.Text==null)
+                {
+                    Fill(new Rect(24,23,440,68),Ink,7);
+                    Text(new Rect(28,27,432,58),r.X<RescueRun.WeakStart?"Crawl right to the inner grille":r.X<RescueRun.WeakEnd?"Pause between short moves":"Keep crawling to the right",23,Gold);
+                }
                 if(b==Beat.Escort && r.Caption.Text==null)Notice("DOWN   Crouch     W   Wait     H   Hide     F   Follow",Ice);
                 if(b==Beat.Controls)
                 {
-                    string hint=r.Pair?"E   /   Signal Sana. Get ready to use both controls.":r.Sana.Ready?"Sana is ready. Move to the second switch.":r.CanWait?"W   /   Have Sana wait at the first switch":
-                        r.Sana.Mode!=Order.Follow?"F   /   Bring Sana to the first switch":"Guide Sana to the first amber lever.";
+                    string hint=r.Sana.WaitingForGap?"Stay low. Sana is waiting for a gap.":r.Pair?"E   /   Signal Sana. Get ready to use both controls.":r.Sana.Ready?"Stay low. Move to the second switch.":r.CanWait?"W   /   Station Sana at the first switch":
+                        r.Sana.Mode!=Order.Follow?"F   /   Bring Sana to the first switch":"Guide Sana to the first amber switch.";
                     Notice(hint,Gold);
                 }
                 if(b==Beat.Sync || b==Beat.Lift || b==Beat.CountIn)
@@ -174,13 +181,14 @@ namespace ClockOut
                         Notice("E   /   Signal Sana           SPACE   /   Press your switch",White);
                     }
                 }
-                if(b==Beat.Passage)Notice("Stay together. Go through the shutter.",Ice);
+                if(b==Beat.Passage)Notice(r.Sana.WaitingForGap || r.X-r.Sana.X>2?"Wait under cover for Sana.":"Watch the patrol. Cross together.",Ice);
                 if(b==Beat.Grab)
                 {
                     if(r.Close)Key(4,"PUSH",true);else Key(0,"<");
                     Bar(1-r.Age/Tuning.RescueSeconds,Red);
                     Notice(r.Close?Counter(r.Hits):"Move left to reach Sana",Gold,514);
                 }
+                if(b==Beat.Free && r.Age<.52f)Notice(Counter(r.Hits),Mint,514);
                 if(b==Beat.Chase || b==Beat.FinalRun)Notice("Run right. Keep Sana close.",Ice);
                 if(r.Caption.Text!=null)
                 {
@@ -188,13 +196,14 @@ namespace ClockOut
                     GUI.color=new Color(1,1,1,r.Opacity);
                     Fill(box,new Color(.004f,.013f,.019f,.865f),9);
                     bool named=l.Speaker.Length!=0;
-                    if(named)Text(new Rect(342,652,750,35),l.Speaker,25,l.Speaker=="SANA"?Ice:White);
+                    if(named)Text(new Rect(342,652,750,35),b==Beat.GlassRoom && r.Sentence<=6?l.Speaker+"   /   MOUTHING":l.Speaker,25,l.Speaker=="SANA"?Ice:White);
                     Text(new Rect(340,named?685:659,756,named?74:92),l.Text,29,named?White:Ice);
                     GUI.color=colour;
                 }
                 if(b==Beat.Capture)Fade((r.Age-1.3f)*1.05f);
                 if(b==Beat.Complete)Fade(r.Age);
-                if(b==Beat.GlassRoom)Fade(Max(1-r.Age*1.6f,.36f*(1-r.Opacity)));
+                if(b==Beat.GlassRoom)Fade(1-r.Age*1.6f);
+                if(b==Beat.GrilleFall)Fade((r.Age-1.85f)*2);
             }
             GUI.color=colour;GUI.matrix=saved;
         }

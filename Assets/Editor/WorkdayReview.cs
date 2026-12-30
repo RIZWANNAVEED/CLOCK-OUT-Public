@@ -90,10 +90,66 @@ namespace ClockOut.Editor
             if(running || !Application.isPlaying || Time.captureFramerate!=0)
                 throw new InvalidOperationException("Enter a fresh Overtime Play session.");
             var room=Object.FindFirstObjectByType<Overtime>();
-            room.StartCoroutine(Film(room));
+            room.StartCoroutine(Film(room,true));
         }
 
-        static IEnumerator Film(Overtime room)
+        [MenuItem("CLOCK OUT/Check workday frames")]
+        public static void CheckFrames()
+        {
+            if(running || !Application.isPlaying || Time.captureFramerate!=0)
+                throw new InvalidOperationException("Enter a fresh Overtime Play session.");
+            var room=Object.FindFirstObjectByType<Overtime>();
+            room.StartCoroutine(Film(room,false));
+        }
+
+        static void CheckHandset(bool recent)
+        {
+            var glass=GameObject.Find("Phone glass");
+            Check(glass,"Night phone missing");
+            bool percent=false,wife=false,calls=false;
+            foreach(var label in glass.GetComponentsInChildren<Text>())
+            {
+                if(label.transform.parent==glass.transform && label.text=="10%")percent=true;
+                if(label.transform.parent.name!="Outgoing call")continue;
+                wife|=label.text=="Wife";
+                calls|=label.text=="Recent calls";
+            }
+            Check(percent && (!recent || wife && calls),"Night battery or recent caller");
+        }
+
+        static void CheckSeat(bool resting)
+        {
+            var back=GameObject.Find("Swivel back and pads").transform;
+            var chest=GameObject.Find("Ayaan/Body/Spine").transform;
+            var head=GameObject.Find("Ayaan/Body/Head").transform;
+            float centre=back.position.x+.62f;
+            Check(Mathf.Abs(centre+1.704f)<.025f && Mathf.Abs(chest.position.x-centre)<.04f &&
+                Mathf.Abs(head.position.x-centre)<.105f,"Seat, spine and monitor out of line");
+            if(resting)
+            {
+                float height=head.position.y-chest.position.y;
+                Check(height>.26f && height<.43f,"Head not tucked above seated waist");
+                foreach(string joint in new[]{"NearWrist","FarWrist"})
+                {
+                    var elbow=GameObject.Find("Ayaan/Body/"+joint).transform.position;
+                    Check(Mathf.Abs(elbow.y+1.95f)<.06f,"Unsupported elbow "+joint);
+                }
+            }
+        }
+
+        static void CheckKeys()
+        {
+            // Measured bounds of the key rows in the 1881 x 836 workstation plate.
+            foreach(string joint in new[]{"FarWrist","NearWrist"})
+            {
+                var wrist=GameObject.Find("Ayaan/Body/"+joint).transform;
+                var tip=wrist.TransformPoint(new Vector3(.464f,0,0));
+                Check(tip.x>=-2.05f && tip.x<=-1.4f && tip.y>=-1.99f && tip.y<=-1.87f,
+                    joint+" outside keyboard "+tip);
+            }
+        }
+
+        static IEnumerator Film(Overtime room,bool movie)
         {
             const int fps=24;
             var file="Builds/The-Overtime-"+DateTime.Now.ToString("yyyyMMdd-HHmmss")+".mp4";
@@ -139,13 +195,13 @@ namespace ClockOut.Editor
                 touch=InputSystem.AddDevice<Touchscreen>("Morning review");
                 Time.captureFramerate=fps;
                 yield return wait;
-                record=AudioSettings.speakerMode==AudioSpeakerMode.Stereo && AudioRenderer.Start();
-                Check(record,"Stereo recording unavailable");
+                record=movie && AudioSettings.speakerMode==AudioSpeakerMode.Stereo && AudioRenderer.Start();
+                if(movie)Check(record,"Stereo recording unavailable");
                 StartPreview();
                 var video=new VideoTrackAttributes{width=(uint)Screen.width,height=(uint)Screen.height,frameRate=new MediaRational(fps)};
                 var audio=new AudioTrackAttributes{channelCount=2,sampleRate=new MediaRational(AudioSettings.outputSampleRate),language="und"};
                 var menu=room.Menu;
-                using(var encoder=new MediaEncoder(file,video,audio))
+                using(var encoder=movie?new MediaEncoder(file,video,audio):null)
                 {
                     while(frames<fps*185)
                     {
@@ -157,6 +213,11 @@ namespace ClockOut.Editor
                         Check(room.Game.Elapsed==0 && !GameObject.Find("Overtime HUD"),"Night started early");
                         Check(!menu.StoryPaused,"Unexpected pause on "+tag);
                         bool first=history.Add(tag);
+                        if(tag=="Passage" && frames%6==0){CheckKeys();CheckSeat(false);}
+                        if(tag=="Exhaustion" && age>=33.25f && age<34.5f)CheckSeat(true);
+                        if(tag=="Calls" && (age>=44 && age<44.08f || age>=50 && age<50.08f)
+                            || tag=="Broadcast" && age>=73 && age<73.08f)CheckHandset(false);
+                        if(tag=="Outside" && age>=57.4f && age<57.48f)CheckHandset(true);
                         if(first)
                         {
                             Check(room.PresentingThreat==(tag=="Calls" || tag=="Outside" || tag=="Broadcast" ||
@@ -174,14 +235,28 @@ namespace ClockOut.Editor
                             if(menu.CanInteract)Press("Interact",true);
                             else Press(tag=="Visit"?"Left":"Right",false);
                         }
-                        var frame=ScreenCapture.CaptureScreenshotAsTexture();
+                        Texture2D frame=null;
                         try
                         {
-                            Check(encoder.AddFrame(frame),"Video frame");
+                            if(movie)
+                            {
+                                frame=ScreenCapture.CaptureScreenshotAsTexture();
+                                Check(encoder.AddFrame(frame),"Video frame");
+                            }
+                            if(!movie && frames%4==0 && (tag=="Sit" && age>1.8f || tag=="Rise" && age<3.4f ||
+                                tag=="Passage" && age<1 || tag=="Exhaustion" && age>29 ||
+                                tag=="Wake" && age<37.5f || tag=="Outside" && age<59))
+                            {
+                                frame=ScreenCapture.CaptureScreenshotAsTexture();
+                                File.WriteAllBytes($"Library/ArtReview/Desk{tag}{frames:D4}.png",frame.EncodeToPNG());
+                            }
                             void Save(string name,float time)
                             {
                                 if(age>=time && stills.Add(name))
+                                {
+                                    if(!frame)frame=ScreenCapture.CaptureScreenshotAsTexture();
                                     File.WriteAllBytes("Library/ArtReview/Day"+name+".png",frame.EncodeToPNG());
+                                }
                             }
                             if(tag=="Rise"){Save("Seated",1.95f);Save("Stand",3.6f);}
                             if(tag=="Visit"){Save("Objective",.85f);Save("Walk",3.39f);if(menu.CanInteract)Save("Enter",0);}
@@ -213,7 +288,8 @@ namespace ClockOut.Editor
                                 }
                             }
                         }
-                        finally { Object.Destroy(frame); }
+                        finally { if(frame)Object.Destroy(frame); }
+                        if(!movie){frames++;continue;}
                         using var samples=new NativeArray<float>(AudioRenderer.GetSampleCountForCaptureFrame()*2,Allocator.Temp);
                         Check(AudioRenderer.Render(samples) && encoder.AddSamples(samples),"Audio frame");
                         for(int j=0;j<samples.Length;j++)peak=Mathf.Max(peak,Mathf.Abs(samples[j]));
@@ -259,7 +335,8 @@ namespace ClockOut.Editor
                 for(int i=0;i<18;i++)yield return wait;
                 Check(room.Game.Cover==0 && room.Game.Captor==null,"Leave with real USE");
                 Check(old.current==ShiftProfile.Read().current && old.furthest==ShiftProfile.Read().furthest,"Real save changed");
-                Status=$"PASS. {frames} frames, {history.Count} stages, {stills.Count} stills, peak {peak:F3}, {file}";
+                Status=$"PASS. {frames} frames, {history.Count} stages, {stills.Count} stills, "+
+                    (movie?$"peak {peak:F3}, {file}":"frame review without encoder");
             }
             finally
             {

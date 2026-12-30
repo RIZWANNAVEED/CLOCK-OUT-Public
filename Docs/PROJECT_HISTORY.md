@@ -1,5 +1,9 @@
 # CLOCK OUT — archived project history
 
+**[v29](PROJECT_STATUS.md)**
+
+After v28 the opening poses, pursuit, final threshold, car access and booth search changed. v29 also revises booth perspective and the opening, weather and elevator mix.
+
 This file preserves the development notes through the lobby sofa fix. Dates, next steps and build claims below describe earlier snapshots. Start with [the current handoff](PROJECT_STATUS.md).
 
 ## Lobby sofa correction after v13

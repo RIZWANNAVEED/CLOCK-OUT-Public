@@ -1,5 +1,9 @@
 # Overtime character art sources
 
+**[v29](../PROJECT_STATUS.md)**
+
+Historical reference. Keep the original brief with its milestone. Use the current handoff for the Android build, booth scale and audio changes.
+
 These three transparent PNGs were created with the built-in image generation tool. The project keeps each unflattened atlas and Unity's import metadata. The sprites are character parts for an articulated rig. Gameplay evidence is in the separate Unity replay captures.
 
 ## [Ayaan rig](../../Assets/Art/Characters/Ayaan_Rig_v1.png)

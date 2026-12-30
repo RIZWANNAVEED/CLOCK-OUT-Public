@@ -21,6 +21,12 @@ namespace ClockOut.Editor
 
         static void VerifyAt(int rate)
         {
+            for(int i=0;i<Sofas.Length;i++)
+            {
+                float centre=Sofas[i];
+                Require(BehindSofa(centre-1.26f) && BehindSofa(centre+1.26f),"open seam on a backrest");
+                if(i>1)Require(!BehindSofa((centre+Sofas[i-1])*.5f),"missing sofa gap");
+            }
             var game = new OfficeEncounter();
             float dt = 1f / rate;
             void Step(int dir = 0, bool run = false, bool use = false, bool call = false)
@@ -55,7 +61,11 @@ namespace ClockOut.Editor
             for (int i = 0; i < 4 * rate && game.State != Guard.Search; i++) Step();
             Require(game.State == Guard.Search && Mathf.Abs(game.Walker - Phone) < .01f,
                 "Walker did not reach the phone");
-            Wait(2.9f);
+            float arrival=game.Walker;
+            Wait(.95f);
+            Require(game.State==Guard.Search && Mathf.Abs(game.Walker-arrival)>.1f &&
+                Mathf.Abs(game.Walker-arrival)<.4f,"search stayed static or left the source");
+            Wait(1.95f);
             Require(game.State == Guard.Search && game.Cooldown == 0, "Wrong search or cooldown duration");
             Wait(.22f);
             Require(game.State == Guard.Return, "Walker did not return after searching");
@@ -107,7 +117,9 @@ namespace ClockOut.Editor
 
             // Walk the entire floor, then deliberately skip each lure in turn.
             // A desk is useful only if the local Walker can both pass and catch Ayaan.
-            for (int skip = -1; skip < BayCount; skip++)
+            // -2 takes the Hardware round without a phone. -1 keeps the original all-call test.
+            // -3 waits for the extended round at the third desk.
+            for (int skip = -3; skip < BayCount; skip++)
             {
                 game = new OfficeEncounter();
                 Require(game.Patrols.Length == BayCount && game.ExitX > 48, "Incomplete Engineering floor");
@@ -125,6 +137,24 @@ namespace ClockOut.Editor
                     }
                     Step(use:true);
                     Wait(.6f);
+                    if(skip==-3 && bay==2)
+                    {
+                        for(int i=0;i<18*rate && !game.SafeToLeave;i++)Step();
+                        Require(game.Hidden && game.SafeToLeave && game.Outcome==Result.Playing &&
+                            game.CallingBay==1,"long round without a call "+rate);
+                        Step(use:true);
+                        Wait(.6f);
+                        continue;
+                    }
+                    if(skip==-2 && bay==1)
+                    {
+                        for(int i=0;i<14*rate && !game.SafeToLeave;i++)Step();
+                        Require(game.Hidden && game.SafeToLeave && game.Outcome==Result.Playing &&
+                            game.CallingBay==0,"Hardware timed crossing "+rate);
+                        Step(use:true);
+                        Wait(.6f);
+                        continue;
+                    }
                     Step(call:true);
                     Require(game.Hidden && game.CallingBay == bay && game.Local.InvestigatingPhone,
                         $"Phone or shelter missing at desk {bay + 1}");

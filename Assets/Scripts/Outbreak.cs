@@ -52,6 +52,7 @@ namespace ClockOut
                 var pose=new CharacterMotion.Gesture
                 {
                     sit=1-stand,
+                    swivel=1-Ease(wake,.36f,1.28f),
                     typing=(1-Ease(late,1.2f,2.34f)+Pulse(late,5.68f,6.17f,7.49f,8.17f))*(1-.56f*look),
                     fatigue=Pulse(late,-1.27f,2.7f,8.21f,9.16f),
                     rub=Pulse(late,1.76f,2.32f,3.33f,3.83f),
@@ -66,7 +67,7 @@ namespace ClockOut
                 float blink=Repeat(t,late<0?4.4f:1.89f)<.13f || sleep>.45f?1:0;
                 float zoom=.13f+.36f*Ease(t,1,7)-.49f*Ease(t,7,9)+.82f*Ease(t,14,24)
                     -.8f*Ease(late,9.34f,12.21f)+.78f*Ease(wake,0,1.44f)-.44f*Ease(wake,4,6);
-                float centre=Seat+.64f+.63f*Pulse(t,6.31f,9.27f,14.78f,18.21f);
+                float centre=Lerp(Seat+.64f,SeatedX,pose.swivel)+.63f*Pulse(t,6.31f,9.27f,14.78f,18.21f);
                 floor.Dusk(hour,alarm,blink,1.36f-1.5f*Ease(t,plan.outside+7,plan.outside+11.6f),jolt,wake>=0);
                 position=Seat-.31f*Ease(t,plan.hide-.11f,plan.hide+.52f)+.16f*stand;
                 chairX=Seat-1.2f*Ease(t,plan.hide,plan.hide+1.5f);

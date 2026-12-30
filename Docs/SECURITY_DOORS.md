@@ -1,5 +1,17 @@
 # CLOCK OUT • Security doors
 
+**[v29](PROJECT_STATUS.md)**
+
+Check office puzzles under the steady rainy light. The two later parking inspections use separate photographs for the wire and the security ID.
+
+## v27 Batch 03 · office route
+
+- **Overtime** opens onto the records corridor. In Hardware the Walker starts a westward inspection six seconds into an uninterrupted visit on patrol. Hide and wait for it to pass, or use the usual call. A noise investigation or chase takes precedence. Crossing the aisle exposed remains dangerous.
+- **Blind Spot** opens onto maintenance shelving. The supervisor’s register identifies who holds the night slip. The inspect button names the desk owner or indicates nearby storage. The register is a clue, never a prerequisite. Easy points directly to the item, Medium guides after the register, and Hard requires following the named assignment. Keep the active patrol and randomized slip.
+- **Power Failure** opens onto the office beyond the gate. Hidden poses use the same recessed floor plane as the earlier desks. Patrols pass on the nearer aisle. Entry witnessed by an infected can still lead to capture. The close-up key rotates in the moving lock’s local coordinates. The key search, cancellation, difficulty timing and crossing rules are unchanged.
+
+Use **Check office rules** for the timed and phone routes. Run **Check security doors** in fresh Play for the door views, register, hidden crossing, insert, turn and drop captures. Older linked images below are historical.
+
 ## Current third section • Power Failure
 
 The old Meeting Suite slot is now [the service aisle](References/Power_Service.png). Press GATE to reveal the [padlock](References/Power_Gate.png). Closing the panel leaves the patrol investigating. Use the east desk to let the pair pass. The key changes desks with each new game and remains there after a retry. The inventory [key](References/Power_Carrying.png) is consumed after [turning the lock](References/Power_Turning.png). Move right to cross the [open gate](References/Power_GateOpen.png).

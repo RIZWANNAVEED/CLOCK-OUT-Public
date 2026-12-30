@@ -6,10 +6,21 @@ namespace ClockOut
     {
         public float Crouch {get;private set;}
         public bool Walking {get;private set;}
-        public static readonly float[] Sofas={-2.62f,4.1f,6.98f,9.65f,12.62f};
+        public static readonly float[] Sofas={-2.62f,3.90f,6.94f,9.98f,13.02f};
         public bool Screened=>Lobby && (Hidden || Crouch>.65f && BehindSofa(Player));
-        internal const float LobbyFloor=-3.335f;
-        const float BackHalfWidth=1.24f;
+        internal const float LobbyFloor=-3.335f, LandingX=15.39f, LandingFloor=-2.04f;
+        // ServiceKit cell 8 spans pixels 10–393 of 418 at backrest height.
+        internal const float SeatSize=2.82f, SeatOffset=7f/418*SeatSize;
+        const float BackHalfWidth=192f/418*SeatSize;
+        public float Refuge
+        {
+            get
+            {
+                float nearest=Sofas[0];
+                foreach(float x in Sofas)if(Abs(x-Player)<Abs(nearest-Player))nearest=x;
+                return nearest;
+            }
+        }
         public static bool BehindSofa(float x)
         {
             foreach(float seat in Sofas)if(Abs(x-seat)<BackHalfWidth)return true;
@@ -20,20 +31,20 @@ namespace ClockOut
         {
             if(!Lobby)return true;
             if(Occluded(source))return false;
-            float left=Min(source,Player),right=Max(source,Player);
+            return !CrossesSeat(source,Player);
+        }
+        static bool CrossesSeat(float a,float b)
+        {
             foreach(float seat in Sofas)
-                if(left<seat+BackHalfWidth && right>seat-BackHalfWidth)return false;
-            return true;
+                if(Min(a,b)<seat+BackHalfWidth && Max(a,b)>seat-BackHalfWidth)return true;
+            return false;
         }
         public bool Occluded(float source)
         {
             if(Screened)return true;
             // The marble return beside the scanner hides the recessed doorway.
             if(Player>14.33f && source<14.15f && !Broken)return true;
-            if(Crouch<.65f)return false;
-            foreach(float seat in Sofas)
-                if(Min(source,Player)<seat-.38f && Max(source,Player)>seat+.38f)return true;
-            return false;
+            return Crouch>.65f && CrossesSeat(source,Player);
         }
         static readonly string[] lines={
             "I need to get to that door.",
@@ -92,8 +103,11 @@ namespace ClockOut
             if(ScannerOffline)Say(1,3);
             if(ByCart || Gripping)Say(4,2);
             if(ClearDesk)Say(6);
-            if(HasKey)Say(7);
-            if(HasKey && SpillAge>2 && (Hidden || Screened || ByBell))Say(8,4);
+            if(HasKey && Panel==View.Closed && !AlarmUsed && Delay<=0)
+            {
+                if(SpillAge<2)Say(7);
+                if(SpillAge>6 && (Hidden || Screened))Say(8,3);
+            }
             if(AlarmUsed)Say(20);
         }
     }

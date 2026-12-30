@@ -1,10 +1,14 @@
 # CLOCK OUT · The Broken Promise
 
+**[v29](PROJECT_STATUS.md)**
+
+The study must stay free of the letter. Check the hallway pickup, doorway step and bedroom without the extra chest. The ending soundtrack and cue points are retained.
+
 Local Chapter 10 revision after v22. The v21 gallery below is historical and contains spoilers.
 
 ## Playing from a v20 save
 
-Load **09 The Run Home → Society gate** if that stop is unlocked. Climb, walk to the house and enter manually. Continue restores the entrance or upstairs checkpoint once reached. Old saves keep their original unlocks.
+Load **09 The Run Home → Society gate** if that stop is unlocked. Climb the adjacent wall, run to the house and enter manually. Continue restores the entrance or upstairs checkpoint once reached. Old saves keep their original unlocks.
 
 | Chapter | Title | Persistent slots |
 | --- | --- | --- |
@@ -72,7 +76,7 @@ Run **Check The Broken Promise** for the scripted route and **Record Sang Banay 
 
 ## Performance and staging
 
-The road and porch use the Chapter 09 colony plate. Inside, each room shares its hall doorway's world coordinate. The hallways and door returns use continuous plaster walls with low skirting. The door frames remain fixed while the carved leaves swing. At the open threshold the view cuts to the matching doorway, preserving world X and walking direction. FinaleStage enables the current interior or the halls, then confines the smoothed camera to the plate and its door returns. The house shader handles the front entrance, stone joins, stair rail and special master reveal. Run **Check house coverage** in a separate Play session for the [paired doors review](References/HouseDoors/README.md). The stair rig advances over 22 treads with alternating plant and lift targets behind a masked copy of the original banister.
+The road and porch use the Chapter 09 colony plate. The last street frame and first arrival frame use the same offset between Ayaan, the pavement and number 27. ENTER remains manual. The approach uses separate shoe targets on the pavement, curb and steps. The hand meets the ajar leaf at 1.48 seconds. The original gap opens onto the lounge as the leaf swings inward. The camera cuts on the crossing at 2.34 seconds, while the same stride continues. During the crossing, the two entrance lines sit above the steps. The letter, score and ending clocks are independent of this movement. Inside, each room shares its hall doorway's world coordinate. The hallways and door returns use continuous plaster walls with low skirting. The door frames remain fixed while the carved leaves swing. At the open threshold the view cuts to the matching doorway, preserving world X and walking direction. FinaleStage enables the current interior or the halls, then confines the smoothed camera to the plate and its door returns. The house shader handles the front entrance, stone joins, stair rail and special master reveal. Run **Check house coverage** in a separate Play session for the [paired doors review](References/HouseDoors/README.md). The stair rig advances over 22 treads with alternating plant and lift targets behind a masked copy of the original banister.
 
 The note starts on the floor. Pickup, Letter and Grief precede Knock. The same paper lowers from Ayaan’s hands before he approaches the door. The camera follows his face and hands. Arm targets use the existing sleeve and forearm lengths. Body language carries the reaction. There is no facial blendshape rig or recorded sob performance. The rain mix recedes under the letter and reveal.
 

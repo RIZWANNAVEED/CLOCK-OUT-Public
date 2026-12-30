@@ -15,7 +15,7 @@ namespace ClockOut
         readonly List<Material> materials=new();
         readonly Material plain,halo;
         readonly CharacterMotion actor;
-        readonly SpriteRenderer street,frontDoor,shadow,front,drawerWell,casework,note,family,photo,fallen;
+        readonly SpriteRenderer street,frontDoor,recess,shadow,front,drawerWell,note,noteShadow,family,photo,fallen;
         readonly SpriteRenderer[] rooms=new SpriteRenderer[8];
         readonly GameObject[] interiors=new GameObject[7];
         readonly Bounds[] safe=new Bounds[8];
@@ -23,7 +23,7 @@ namespace ClockOut
         readonly List<(SpriteRenderer leaf,float x,float y,bool reverse)> leaves=new();
         readonly Sprite backs,faces;
         readonly Material portal,streetCut,keyLight;
-        readonly SpriteRenderer lintel,jamb,farJamb,handle,leverBack,pool,matShadow,table;
+        readonly SpriteRenderer jamb,farJamb,handle,leverBack,pool,matShadow,table;
         readonly SpriteRenderer[] shades=new SpriteRenderer[2];
         float eye,level,size;
         readonly GameObject hallRoot=new("Connected halls");
@@ -71,8 +71,10 @@ namespace ClockOut
             var paper=Slice(Texture2D.whiteTexture);
             shadow=Item("Contact",10,paper,0,0,1.36f,.22f,halo);shadow.color=new Color(0,0,0,.91f);
             var outside=Resources.Load<Texture2D>("RunHome/Colony");
-            street=Item("Number 27",5,Slice(outside),-3.504f,3.6f,24,24f*outside.height/outside.width,streetCut);
+            street=Item("Number 27",5,Slice(outside),-3.504f,1.965f,24,24f*outside.height/outside.width,streetCut);
             frontDoor=Item("Number 27 door",6,Slice(outside,.622f,.472f,.032f,.221f),-.19f,2.76f,.768f,2.25f);
+            // Keep the dark gap from the original plate until light reaches the opening.
+            recess=Item("Porch recess",5,Slice(outside,.654f,.472f,.017f,.221f),.394f,1.128f,.404f,2.26f);
             pool=Item("Window light",4,paper,0,0,3.5f,3.25f,halo);
             matShadow=Item("Footfall",11,paper,0,0,.67f,.083f,halo);
             matShadow.color=new Color(0,0,0,.88f);
@@ -211,15 +213,14 @@ namespace ClockOut
             stairPlate=Item("Stairwell",-5,stairs,23.25f,2.79f,8.47f,7.99f);
             Item("Near banister",24,stairs,23.25f,2.79f,8.47f,7.99f,Mask(2));
             layout=null;
-            jamb=Item("Near jamb",23,Slice(props,.139f,.043f,.016f,.415f),0,0,.123f,2.96f,mat);
-            farJamb=Item("Far jamb",23,jamb.sprite,0,0,.123f,2.96f,mat);
+            jamb=Item("Near jamb",4,Slice(props,.139f,.043f,.016f,.415f),0,0,.123f,2.96f,mat);
+            farJamb=Item("Far jamb",4,jamb.sprite,0,0,.123f,2.96f,mat);
             farJamb.flipX=true;
-            lintel=Item("Porch lintel",8,jamb.sprite,0,0,.11f,1,mat);
             leverBack=Item("Lever recess",12,Slice(props,.207f,.25f,.032f,.024f),0,0,.27f,.13f,mat);
             handle=Item("Lever",13,Slice(props,.278f,.251f,.038f,.019f),0,0,.34f,.12f,mat);
             handle.flipX=true;
             table=Item("Passage sill",2,Slice(hall,.28f,.804f,.3f,.042f),0,0,1,.05f);
-            for(int j=0;j<2;j++)shades[j]=Item("Side reveal",22,paper,0,0,.15f,4.12f,halo);
+            for(int j=0;j<2;j++)shades[j]=Item("Side reveal",5,paper,0,0,.15f,4.12f,halo);
             layout=interiors[0].transform;
             Item("Entrance drawers",0,chest,1.42f,.625f,1.9f,1.35f,mat);
             drawerWell=Item("Drawer interior",1,paper,1.42f,1.04f,1.68f,.19f);
@@ -229,9 +230,10 @@ namespace ClockOut
             fallen.transform.localEulerAngles=new Vector3(0,0,-21);
             layout=null;
             // The original bear sits between the two beds on the room atlas.
-            casework=Item("Barricade",-4,chest,48,Height+.72f,1.78f,1.4f,mat);
             note=Item("Folded letter",17,Slice(Tex("Paper"),.27f,.22f,.40f,.52f),NoteX,Height+.06f,.35f,.12f);
-            note.color=new Color(1,.95f,.82f);note.transform.localEulerAngles=new Vector3(0,0,13);
+            noteShadow=Item("Letter contact",15,paper,NoteX,Height+.015f,.44f,.113f,halo);
+            noteShadow.color=new Color(.04f,.018f,.008f,.85f);
+            note.color=new Color(.88f,.89f,.92f);note.transform.localEulerAngles=new Vector3(0,0,13);
             var group=Tex("Turning");
             backs=Slice(group,0,0,.5f,1);faces=Slice(group,.5f,0,.5f,1);
             family=Item("Family",6,backs,50.91f,Height+1.15f,2.68f,2.52f,portal);
@@ -248,53 +250,71 @@ namespace ClockOut
         static float Within(float value,float left,float right,float radius)=>
             right-left<=2*radius?(left+right)*.5f:Clamp(value,left+radius,right-radius);
         static float S(float x)=>SmoothStep(0,1,x);
+        // Ground coordinates on the street plate, relative to the top of the steps.
+        static float PorchFloor(float t)=>-1.115f+.665f*S(t/.76f)+.228f*S((t-.76f)/.36f)+.222f*S((t-1.12f)/.37f);
+        static void PorchPose(ref StreetPose pose,FinaleRun r,float x,float y)
+        {
+            float t=r.Age;
+            if(t>=3.14f)return;
+            Vector2 Plant(float start,float end,Vector2 from,Vector2 to)
+            {
+                float u=InverseLerp(start,end,t);
+                return Vector2.Lerp(from,to,S(u))+Vector2.up*(.097f+.13f*Sin(PI*u))-new Vector2(x,y);
+            }
+            // Each shoe stays put while the other clears the curb, risers and threshold.
+            Vector2 pavement=new(-.95f,-.78f),curb=new(-.74f,-.45f);
+            Vector2 lower=new(-.58f,-.215f),top=new(-.20f,0),heel=new(-.56f,0);
+            pose.foothold=1-S((t-2.92f)/.22f);
+            pose.nearFoot=t<.73f?Plant(.35f,.73f,new(-1.02f,-1.115f),curb):
+                t<1.98f?Plant(1.05f,1.46f,curb,top):Plant(2.47f,2.94f,top,new(.48f,0));
+            pose.farFoot=t<.73f?Plant(0,.35f,new(-1.48f,-1.115f),pavement):
+                t<1.1f?Plant(.73f,1.05f,pavement,lower):
+                t<1.98f?Plant(1.1f,1.53f,lower,heel):Plant(1.98f,2.47f,heel,new(.02f,0));
+            float push=S((t-1.09f)/.39f)*(1-S((t-1.54f)/.26f));
+            pose.bow=5*Arc(t,.12f,1.17f)+8*push;
+            pose.nod=10*Arc(t,0,1.24f)-6*Arc(t,1.6f,1.42f);
+            pose.drop=.065f*Arc(t,0,1.52f);
+            Hands(ref pose,push,new Vector2(Max(-.036f,.135f-.694f*r.PorchSwing)-x,1.31f-y),new Vector2(.32f,1.08f));
+        }
         public void Render(FinaleRun r,float dt)
         {
             var b=r.State;float a=r.Age;
             float enter=r.Entry,depth=r.Passage,give=r.Opening;
             bool outside=enter<1;
             street.enabled=outside;
-            bool opening=b==Beat.Enter && a>=.59f && a<1.68f;
-            frontDoor.enabled=opening;
-            float step=b<=Beat.Outside?0:b==Beat.Enter?S(a/1.67f):1;
+            // Keep the plate and its actual opening fixed. Only the leaf rotates.
+            float step=b==Beat.Enter?a:0;
+            frontDoor.enabled=outside && step>=PorchContact;
+            recess.enabled=frontDoor.enabled && r.PorchSwing<1;
+            if(recess.enabled)recess.color=new Color(1,1,1,1-r.PorchSwing);
             if(outside)
             {
-                street.transform.localPosition=new Vector2(-3.504f,3.6f-1.56f*step);
-                float baseY=street.transform.localPosition.y-1.965f;
-                float top=baseY+2.25f+2*enter;
-                float bottom=baseY-enter*1.4f;
-                float width=.596f+4.6f*enter;
-                streetCut.SetVector("_Cut",new Vector4(top,width,bottom,opening || enter>0?-2:-1));
-                if(enter>0)
+                streetCut.SetVector("_Cut",new Vector4(2.25f,.596f,0,frontDoor.enabled?-2:-1));
+                if(frontDoor.enabled)
                 {
-                    Fit(jamb,-width,(top+bottom)*.5f,.12f,top-bottom);
-                    Fit(farJamb,width,(top+bottom)*.5f,.12f,top-bottom);
-                    Fit(lintel,0,top,.11f,2*width+.12f,90);
-                    Fit(table,0,bottom,2*width,.08f);
-                }
-                if(opening)
-                {
-                    float swing=S((a-.59f)/.86f);
-                    float w=.768f*(1-.97f*swing);
-                    Fit(frontDoor,-.576f+w*.5f,3.6f-1.56f*step-.837f,w,2.26f);
-                    frontDoor.color=new Color(1,1,1,1-S((a-1.44f)/.22f));
+                    float w=Lerp(.768f,.074f,r.PorchSwing);
+                    Fit(frontDoor,-.576f+w*.5f,1.128f,w,2.26f);
                 }
             }
             int id=(int)r.Room;
             float floor=r.Upstairs?Height:0;
             float force=Effort(r);
             float open=id==7?give:r.Aperture;
-            float cut=id==7?S((a-.86f)/1.31f)*(b==Beat.Give?1:0):depth;
+            // Match on Ayaan's stride at the threshold, keeping the jamb fixed in the hall.
+            bool crossed=b==Beat.Give && r.X>=r.Centre;
+            float cut=id==7?(crossed?1:0):depth;
             if(b>=Beat.Reunion)cut=1;
             // Only the current interior is active. The master reveal retains its scored portal.
-            bool enclosed=cut>=1;
+            // Cut back to the landing only beneath the opaque silhouette insert.
+            bool landingInsert=b==Beat.Embrace && a>5;
+            bool enclosed=cut>=1 && !landingInsert;
             if(hallRoot.activeSelf==enclosed)hallRoot.SetActive(!enclosed);
             for(int i=0;i<interiors.Length;i++)
             {
                 bool show=i==id && enclosed;
                 if(interiors[i].activeSelf!=show)interiors[i].SetActive(show);
             }
-            float span=.83f+3.2f*cut;
+            float span=enclosed?4.03f:.83f;
             float sill=floor-.025f-.51f*cut;
             portal.SetVector("_Cut",new Vector4(r.Centre,span,sill,1));
             bool latch=b==Beat.TryLatch;
@@ -307,13 +327,11 @@ namespace ClockOut
                 Fit(leaf,xDoor+(reverse?-1:1)*.68f*swing+shake,yDoor+1.45f,1.41f*(1-.96f*swing),2.74f);
             }
             Fit(masterDoor,48+give*.87f+(id==7?tremor:0),Height+1.595f,1.97f*(1-.965f*give),2.98f);
-            rooms[7].enabled=id==7 && give>0;
+            rooms[7].enabled=id==7 && give>0 && !landingInsert;
             rooms[7].sharedMaterial=enclosed?plain:portal;
-            masterDoor.enabled=id!=7 || cut<.18f;
+            masterDoor.enabled=id!=7 || !enclosed;
             bool threshold=id==7 && open>0 && cut<1;
-            lintel.enabled=outside && enter>0;
-            jamb.enabled=farJamb.enabled=table.enabled=threshold || lintel.enabled;
-            table.sortingOrder=outside?8:2;
+            jamb.enabled=farJamb.enabled=table.enabled=threshold;
             if(threshold)
             {
                 float height=floor+3.46f-sill;
@@ -348,12 +366,8 @@ namespace ClockOut
             Fit(front,1.42f,1.04f-pull*.27f,1.54f+pull*.11f,.32f);
             Fit(drawerWell,1.42f,1.04f-pull*.11f,1.58f,.15f+pull*.24f);
 
-            Fit(casework,48-give*2.21f,Height+.65f,1.61f,1.26f,-4*Arc(a,0,1.21f));
-            casework.enabled=b==Beat.Give && give>0 || b>=Beat.Reunion;
-            casework.sortingOrder=2;
-            casework.sharedMaterial=portal;
 
-            photo.enabled=family.enabled=b>=Beat.Reunion || b==Beat.Give && cut>.32f;
+            photo.enabled=family.enabled=id==7 && enclosed;
             photo.color=new Color(1,1,1,1);
             float face=b<Beat.Reveal?0:b==Beat.Reveal?S(a/1.04f):1;
             float approach=b==Beat.Stand?S((a-2.4f)/7.3f):b>Beat.Stand?1:0;
@@ -362,35 +376,36 @@ namespace ClockOut
             Fit(family,gx,Height+1.027f,2.11f,2.16f);
             family.color=Color.Lerp(new Color(.64f,.71f,.78f,1),new Color(.088f,.11f,.15f),approach);
             float x=r.X,y=r.Y;
-            if(outside)y=.52f*(1-step);
-            if(b==Beat.Give || b>=Beat.Reunion)y+=.17f*cut;
+            if(outside)y=PorchFloor(step);
+            // Both shots use the same floor. Rising a step here made him float over the rug.
             bool climbing=b==Beat.Climb && a>=.84f;
             float pace=Clamp01(Abs(r.Speed)/1.24f);
             var pose=new StreetPose{house=true,side=r.Facing,stride=r.Stride,walking=true,pace=pace,effort=.49f,
                 stairs=climbing?1:0,treads=r.StairIndex,embrace=approach};
             if(climbing)pose.drop=(.131f+.025f*Cos(2*PI*r.StairIndex))*S(r.StairIndex*1.8f)*S((Steps-r.StairIndex)*1.8f);
-            if(b==Beat.Enter)Hands(ref pose,Arc(a,.17f,1.04f),new Vector2(.68f,1.28f),new Vector2(.35f,1.11f));
+            if(b==Beat.Enter)PorchPose(ref pose,r,x,y);
             if(b==Beat.Drawer || b==Beat.KeyTaken){pose.reach=pull;pose.crouch=.53f*pull;}
             if(r.Crossing)Hands(ref pose,S((r.DoorTime-.24f)/.19f)*(1-S((r.DoorTime-.59f)/.25f)),new Vector2(.52f,1.42f),new Vector2(.39f,1.11f));
             if(latch)Hands(ref pose,S((a-.54f)/.31f)*(1-S((a-.95f)/.46f)),new Vector2(.67f,1.455f),new Vector2(.41f,1.2f));
             if(b==Beat.Search){pose.nod=16*Arc(a,0,2.8f);pose.crouch=.32f*Arc(a,0,2.8f);}
-            if(b==Beat.Reunion)pose.relief=1;
+            if(b==Beat.Reunion)pose.relief=S(a/.6f);
             Performance(r,ref pose,ref x,y,force);
             float light=.5f+.5f*Cos((x-1)*1.57f);
             keyLight.SetColor("_Tint",Color.Lerp(new Color(.68f,.76f,.87f),new Color(1,.89f,.76f),light*.71f+depth*.18f));
             Fit(pool,(r.Inside?r.InteriorX:r.Centre)+.83f,floor+1.37f,3.85f,3.76f);
             pool.color=new Color(.24f,.49f,.86f,.063f*(.94f+.06f*Sin(r.Time*1.16f))*cut);
-            pool.enabled=cut>0;
+            pool.enabled=cut>0 && !landingInsert;
             actor.Street(new Vector2(x,y),16,dt,pose);
             Fit(shadow,x-.09f,y,climbing?.41f:1.26f,.18f,climbing?31:0);
             Fit(matShadow,x,y-.016f,climbing?.35f:.69f,.078f,climbing?31:0);
             float cam=x+.22f,cy=y+1.22f,zoom=1.81f;
-            if(outside){cam=Lerp(-.66f,x,step);cy=Lerp(1.78f,1.22f,step);zoom=Lerp(2.19f,1.81f,step);}
+            if(outside){cam=Lerp(-.66f,0,enter);cy=y+Lerp(1.26f,1.22f,enter);zoom=Lerp(2.19f,1.66f,enter);}
             else if(b==Beat.Climb){cam=x+.42f;cy=y+1.32f;zoom=1.69f;}
             else if(b>=Beat.Pickup)
             {
                 float tight=b==Beat.Pickup?S((a-.67f)/3):b==Beat.Letter?1:b==Beat.Grief?1-S((a-16)/5):0;
-                cam=Lerp(Lerp(x+.49f,49.94f,cut),x+.29f,tight);
+                float pan=b==Beat.Give?S((a-1.32f)/1.68f):cut;
+                cam=Lerp(Lerp(x+.49f,49.94f,pan),x+.29f,tight);
                 zoom=Lerp(1.56f,.89f,tight);
                 cy=Height+Lerp(1.13f,1.32f,tight);
                 if(b==Beat.Grief)
@@ -411,19 +426,20 @@ namespace ClockOut
                     zoom=Lerp(zoom,.63f,reaction);
                 }
                 // Cut away from the silhouetted bite to the same sheet on the landing.
-                if(b==Beat.Embrace && a>5)
+                if(landingInsert)
                 {
                     float drift=S((a-6)/10);
-                    cam=NoteX+.12f+.43f*drift;
-                    cy=Height+.12f+.24f*drift;
-                    zoom=.49f+.31f*drift;
+                    zoom=.32f+.12f*drift;
+                    // Stay on the hall side of the open jamb, including ultrawide displays.
+                    cam=NoteX+.425f-zoom*view.aspect;
+                    cy=Height+.118f+.05f*drift;
                 }
                 if(b==Beat.Pickup)cy-=.35f*Arc(a,1,2.66f);
             }
             else if(b==Beat.Search){cam=x+.19f;zoom=1.48f;cy=y+1.02f;}
             else if(depth>0){cam=Lerp(cam,x,depth);zoom=Lerp(zoom,1.66f,depth);}
             float aspect=view.aspect;
-            zoom=Lerp(zoom,Min(zoom,3.94f/aspect),outside?step:1);
+            zoom=Lerp(zoom,Min(zoom,3.94f/aspect),outside?enter:1);
             if(r.Upstairs && !r.Inside && b<Beat.Pickup)
             {
                 float landing=1-S((x-Landing-4.4f)/1.9f);
@@ -453,7 +469,6 @@ namespace ClockOut
             size=Lerp(size,zoom,k);
             eye=Lerp(eye,cam,k);
             level=Lerp(level,cy,k);
-            if(outside && enter>0)level=Max(level,size-.48f);
             if(!outside)
             {
                 size=Min(size,3.94f/aspect);

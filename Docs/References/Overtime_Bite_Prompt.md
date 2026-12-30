@@ -1,5 +1,9 @@
 # Capture expressions for Overtime v9
 
+**[v29](../PROJECT_STATUS.md)**
+
+Historical reference. Keep the original brief with its milestone. Use the current handoff for the Android build, booth scale and audio changes.
+
 The built-in image generation tool used the existing [Walker](../../Assets/Art/Characters/Walker_Rig_v1.png), [grey Walker](../../Assets/Art/Characters/Walker_Grey_v1.png) and [Ayaan](../../Assets/Art/Characters/Ayaan_Fear_v1.png) sheets as references for [Office_Bite_v1.png](../../Assets/Art/Characters/Office_Bite_v1.png). Unity imports the six transparent sprites at 1,200 pixels per unit with individual neck pivots. The top row supplies the open mouths. The bottom row supplies the clench and wince. The animation runs on the live character rigs.
 
 ## Generation prompt

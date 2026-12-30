@@ -19,7 +19,7 @@ namespace ClockOut
         readonly Texture2D cabin=RoadCity.Art("Cabin"),wheel=RoadCity.Art("Steering"),
             glass=RoadCity.Art("Fracture"),after=RoadCity.Art("Aftermath");
         readonly Rect[] keys={new(27,655,129,119),new(170,655,129,119),
-            new(1111,655,129,119),new(1253,655,161,119),new(1316,21,99,77)};
+            new(1144,655,117,119),new(1274,655,140,119),new(1316,21,99,77)};
         readonly string[] cap={"◀","▶","BRAKE","ACCEL","II"};
         readonly string[] districts={"GULBERG","MALL ROAD","HOSPITAL DISTRICT","CANAL ROAD"};
         static readonly Color Back=new(.006f,.027f,.044f,.85f),Ice=new(.70f,.92f,1),
@@ -40,7 +40,10 @@ namespace ClockOut
         void Fit()
         {
             float pad=Max(0,(Screen.safeArea.width/Scale-1440)*.5f);
-            keys[0].x=27-pad;keys[1].x=170-pad;keys[2].x=1111+pad;keys[3].x=1253+pad;keys[4].x=1316+pad;
+            float lift=Max(0,(Screen.safeArea.height/Scale-800)*.5f);
+            keys[0].x=27-pad;keys[1].x=170-pad;keys[2].x=1144+pad;keys[3].x=1274+pad;keys[4].x=1316+pad;
+            for(int i=0;i<4;i++)keys[i].y=655+lift;
+            keys[4].y=21-lift;
         }
         public DriveInput Read()
         {
@@ -91,11 +94,12 @@ namespace ClockOut
             Fill(new Rect(pivot.x-1.45f,pivot.y-length,2.9f,length),c,1);
             GUI.matrix=m;
         }
+
         static readonly string[] threat={"LOW SPEED   /   ACCELERATE","1 ON THE HOOD   /   ACCELERATE","2 ON THE HOOD   /   ACCELERATE","3 ON THE HOOD   /   ACCELERATE","ENGINE STALLING"};
         // The hood and all contact points share the glass plane, behind the A pillars.
         void Assailant(int pose,float x,float bottom,float height,float roll)
         {
-            Rect uv=new Rect((pose%2)*.5f+.002f,pose<2?.511f:.003f,.496f,pose<2?.488f:.496f);
+            Rect uv=RoadCity.ContactUV(pose);
             var matrix=GUI.matrix;
             Turn(roll,new Vector2(x,bottom));
             GUI.DrawTextureWithTexCoords(new Rect(x-height*.75f,bottom-height,1.5f*height,height),swarm,uv);
@@ -112,34 +116,58 @@ namespace ClockOut
                 float miss=slot<0?1-r.Falling/.71f:0;
                 float climb=slot==r.Riders?SmoothStep(0,1,r.AttachTime*3.8f):1;
                 float side=index%2==0?-1:1;
-                float at=index switch{0=>.32f,1=>.71f,2=>.145f,_=>.54f};
+                float at=RoadRun.GripX(index);
                 float strike=Pow(Max(0,Cos(t*7.6f+index*1.9f)),5);
                 float x=b.x+b.width*(at+side*miss*.26f)+Sin(t*4+index)*9;
                 float h=b.height*(.475f+index*.017f+strike*.026f);
                 float bottom=sill+b.height*(.055f+.42f*(1-climb)+miss*miss*.7f);
-                Assailant(index,x,bottom,h,side*(4+miss*40)+Sin(t*6+index)*2.1f);
+                Assailant(RoadRun.Appearance(i),x,bottom,h,side*(4+miss*40)+Sin(t*6+index)*2.1f);
             }
             if(r.FrontHit>0)
             {
-                float span=r.FrontStrike?1.55f:.62f;
-                float u=1-r.FrontHit/span;
-                float rise=SmoothStep(0,1,u*6);
-                float drop=SmoothStep(0,1,(u-.58f)/.42f);
-                Assailant(0,b.center.x+b.width*(-.06f+.15f*rise+.25f*drop),
-                    sill+b.height*(.135f-.065f*rise+.77f*drop),b.height*(.4f+.39f*rise),-6+drop*48);
+                float span=r.FrontStrike?1.23f:.62f;
+                float u=Clamp01(1-r.FrontHit/span);
+                float rise=SmoothStep(0,1,u*4.8f);
+                float drop=SmoothStep(0,1,(u-.48f)/.52f);
+                float x=r.FrontX>0?r.FrontX:.5f;
+                float side=x<.5f?-1:1;
+                Assailant(r.FrontLook,b.x+b.width*(x+side*drop*.22f),
+                    sill+b.height*(-.16f+.244f*rise+.75f*drop),b.height*(.355f+.34f*rise),
+                    side*(3+drop*48));
             }
         }
         void Windshield(RoadRun r,Rect b,float t)
         {
-            float flash=Clamp01(.54f+.23f*Sin(t*4)+.23f*r.GlassHit);
-            float w=b.width;
-            GUI.BeginGroup(new Rect(b.x,0,w,568));
-            if(r.Glass>1)Image(new Rect(-91,206,521,521),glass,.47f+flash*.23f);
-            if(r.Glass>2)Image(new Rect(w-596,-134,748,748),glass,.46f+flash*.23f);
-            if(r.Glass>3)Image(new Rect(.16f*w,-129,753,753),glass,.45f+flash*.19f);
-            if(r.Glass>4)Image(new Rect(.21f*w,104,868,868),glass,.52f+flash*.24f);
-            GUI.EndGroup();
-            if(r.Glass>=4 && r.GlassHit>0)Fill(new Rect(b.x,0,w,565),new Color(.72f,.83f,.89f,.053f*r.GlassHit));
+            // Keep a chip where the actor or obstacle met the glass. The crack
+            // expands on contact and stays put while the body slides away.
+            bool storyMark=false;
+            for(int i=0;i<r.Glass-1;i++)
+            {
+                Vector2 point=r.Fracture(i);
+                // A severe hit can advance multiple stages at once. Spread
+                // fissures from one centre instead of adding unrelated holes.
+                int branches=0;
+                while(i+1<r.Glass-1 && r.Fracture(i+1)==point){i++;branches++;}
+                storyMark|=point.x==r.FrontX && point.y==.46f;
+                float grow=i==r.Glass-2?SmoothStep(.57f,1,(1-r.GlassHit)*3.8f):1;
+                float size=b.height*(.51f+.058f*i+.086f*branches)*grow;
+                var center=b.position+Vector2.Scale(b.size,point);
+                var before=GUI.matrix;
+                Turn(71*i-13,center);
+                Image(new Rect(center.x-size*.5f,center.y-size*.5f,size,size),glass,.5f+.22f*r.GlassHit);
+                if(branches>0)
+                {
+                    Turn(37,center);
+                    Image(new Rect(center.x-size*.78f,center.y-size*.29f,size*1.56f,size*.58f),glass,.28f);
+                }
+                GUI.matrix=before;
+            }
+            if(r.FrontStrike && !storyMark)
+            {
+                float radius=b.height*.36f;
+                Image(new Rect(b.x+r.FrontX*b.width-radius,b.y+.46f*b.height-radius,2*radius,2*radius),glass,.56f);
+            }
+            if(r.Glass>=4 && r.GlassHit>0)Fill(b,new Color(.72f,.83f,.89f,.046f*r.GlassHit));
             if(r.State==Beat.Crash && r.Age<.8f)
             {
                 for(int i=0;i<45;i++)
@@ -150,45 +178,77 @@ namespace ClockOut
                 }
             }
         }
+        // Cabin contains two printed rest needles. Mask their measured paths
+        // inside the dial faces before pivoting the live needles at the same pins.
+        static void Gauge(Vector2 pin,float value,float length,float size,Color tint)
+        {
+            var axis=new Vector2(.855f*size,.521f*length);
+            float rest=-90-Atan2(axis.y,axis.x)*Rad2Deg;
+            var before=GUI.matrix;
+            Turn(rest,pin);
+            Fill(new Rect(pin.x-3.6f,pin.y-40*axis.magnitude,7.2f,40*axis.magnitude+2),
+                new Color(.008f,.035f,.071f),2);
+            GUI.matrix=before;
+            Needle(pin,value,46*Min(length,size),tint);
+            Fill(new Rect(pin.x-3.5f,pin.y-3.5f,7,7),tint,3);
+        }
         void Instruments(RoadRun r,Rect b)
         {
-            Image(b,cabin);
-            // Dashboard glass and wheel stay at the same height in safe-area coordinates.
-            float dashY=b.y+b.height*.87f;
-            float dialSize=b.height/800f;
-            var pivot=new Vector2(b.x+b.width*.788f,dashY);
-            Needle(pivot,-121+r.Speed*1.35f,47*dialSize,Gold);
-            Needle(new Vector2(b.x+b.width*.681f,dashY),-121+Min(184,38+r.Speed*.68f+(held.gas?39:0)),44*dialSize,Ice);
-            var centre=new Vector2(b.x+b.width*.624f,dashY+74);
+            // Keep the authored central console and both dials at one scale.
+            // Only the passenger glovebox and the outer vent adapt to the display.
+            float span=Min(b.height*2,b.width*1.21f);
+            float axle=b.center.x+b.width*.137f;
+            float panelHeight=span*.5f;
+            float shoulder=b.yMax-panelHeight*.4f;
+            float Origin(float u)=>axle+span*(u-.735f);
+            void Slice(float start,float end,float left,float right)
+            {
+                GUI.DrawTextureWithTexCoords(new Rect(left,b.y,right-left,shoulder-b.y),cabin,
+                    new Rect(start,.4f,end-start,.6f));
+                GUI.DrawTextureWithTexCoords(new Rect(left,shoulder,right-left,panelHeight*.4f),cabin,
+                    new Rect(start,0,end-start,.4f));
+            }
+            Slice(0,.365f,b.x,Origin(.365f));
+            Slice(.365f,.877f,Origin(.365f),Origin(.877f));
+            Slice(.877f,1,Origin(.877f),b.xMax);
+            float dashY=b.yMax-panelHeight*.119f;
+            float dx=span/1774,dy=panelHeight/887;
+            Gauge(new Vector2(Origin(.7858f),dashY),-121+r.Speed*1.35f,dy,dx,Gold);
+            float revs=r.Speed>0?38+r.Speed*.68f+(held.gas && r.Driving?39:0):0;
+            Gauge(new Vector2(Origin(.6795f),dashY),-121+revs,dy,dx,Ice);
+            float w=Min(span*.365f,b.width*.337f);
+            var centre=new Vector2(axle,dashY+.162f*w);
             var m=GUI.matrix;
             Turn(r.Wheel*16,centre);
-            float w=Min(535,b.width*.291f);
             Image(new Rect(centre.x-w*.5f,centre.y-w*.412f,w,w),wheel);
             GUI.matrix=m;
             int v=RoundToInt(r.Speed);
             if(v!=lastSpeed){lastSpeed=v;speed=v.ToString("000");}
-            Fill(new Rect(483,657,216,94),new Color(.007f,.031f,.042f,.92f),7);
-            Write(new Rect(482,657,217,59),speed,52,v>85 || r.Near?Gold:Ice);
-            Write(new Rect(487,716,206,27),"K M / H",17,Ice);
+            float console=Origin(.499f);
+            var readout=new Rect(console-span*.069f,b.yMax-panelHeight*.178f,span*.138f,panelHeight*.116f);
+            Fill(readout,new Color(.007f,.031f,.042f,.95f),7);
+            Write(new Rect(readout.x,readout.y,readout.width,readout.height*.66f),speed,51,v>85 || r.Near?Gold:Ice);
+            Write(new Rect(readout.x,readout.y+readout.height*.63f,readout.width,readout.height*.3f),"K M / H",17,Ice);
             if(r.State==Beat.Crash || r.Stalled)
             {
-                Fill(new Rect(492,655,195,5),Danger);
-                Write(new Rect(461,751,260,42),"ENGINE OFF",20,Danger);
+                Fill(new Rect(readout.x,readout.y,readout.width,5),Danger);
+                Write(new Rect(console-122,readout.yMax,244,42),"ENGINE OFF",20,Danger);
             }
         }
         void InstrumentsOverlay(RoadRun r)
         {
             if(lastBody!=CeilToInt(r.Body)){lastBody=CeilToInt(r.Body);body="CAR   "+lastBody+"%";}
             if(lastGlass!=r.Glass){lastGlass=r.Glass;stage="GLASS   "+lastGlass+" / 5";}
-            Fill(new Rect(keys[0].x-2,23,307,68),Back,8);
-            Write(new Rect(keys[0].x,21,141,62),body,21,r.Body<35?Danger:Ice);
-            Write(new Rect(keys[0].x+140,21,163,62),stage,21,r.Glass>3?Gold:Ice);
-            Fill(new Rect(keys[0].x+11,75,120*r.Body/100,4),r.Body<35?Danger:Ice);
-            for(int i=0;i<5;i++)Fill(new Rect(keys[0].x+159+i*25,75,22,4),i<r.Glass?Gold:Color.gray);
-            Fill(new Rect(keys[4].x-249,24,234,66),Back,7);
-            Write(new Rect(keys[4].x-248,22,231,51),districts[r.District],18,Color.white);
-            Fill(new Rect(keys[4].x-235,73,203,4),Color.gray);
-            Fill(new Rect(keys[4].x-235,73,203*r.Ticks/RoadRun.Finish,4),Gold);
+            float top=keys[4].y-21;
+            Fill(new Rect(keys[0].x-2,top+23,307,68),Back,8);
+            Write(new Rect(keys[0].x,top+21,141,62),body,21,r.Body<35?Danger:Ice);
+            Write(new Rect(keys[0].x+140,top+21,163,62),stage,21,r.Glass>3?Gold:Ice);
+            Fill(new Rect(keys[0].x+11,top+75,120*r.Body/100,4),r.Body<35?Danger:Ice);
+            for(int i=0;i<5;i++)Fill(new Rect(keys[0].x+159+i*25,top+75,22,4),i<r.Glass?Gold:Color.gray);
+            Fill(new Rect(keys[4].x-249,top+24,234,66),Back,7);
+            Write(new Rect(keys[4].x-248,top+22,231,51),districts[r.District],18,Color.white);
+            Fill(new Rect(keys[4].x-235,top+73,203,4),Color.gray);
+            Fill(new Rect(keys[4].x-235,top+73,203*r.Ticks/RoadRun.Finish,4),Gold);
             for(int i=0;i<keys.Length;i++)
             {
                 bool active=i==0?held.steer<0:i==1?held.steer>0:i==2?held.brake:i==3 && held.gas;
@@ -199,14 +259,14 @@ namespace ClockOut
             }
             if(r.Near || r.Speed<=RoadRun.RiskSpeed)
             {
-                Fill(new Rect(496,111,448,48),Back,6);
-                Write(new Rect(496,111,448,48),threat[r.Riders],22,Danger);
-                Fill(new Rect(496,157,448*Clamp01((r.Riders+Clamp01(r.AttachTime/2.05f))*.25f),6),Danger);
+                Fill(new Rect(496,top+111,448,48),Back,6);
+                Write(new Rect(496,top+111,448,48),threat[r.Riders],22,Danger);
+                Fill(new Rect(496,top+157,448*Clamp01((r.Riders+Clamp01(r.AttachTime/2.05f))*.25f),6),Danger);
             }
             else if(r.Seconds<5.5f)
             {
-                Fill(new Rect(460,110,520,50),Back,6);
-                Write(new Rect(460,110,520,50),"Hold arrows to drive   /   Stay above 40 km/h",21,Ice);
+                Fill(new Rect(460,top+110,520,50),Back,6);
+                Write(new Rect(460,top+110,520,50),"Hold arrows to drive   /   Stay above 40 km/h",21,Ice);
             }
         }
         public void Draw(RoadRun r,bool reduce)
@@ -238,15 +298,18 @@ namespace ClockOut
                 if(crashed)Fill(b,new Color(0,0,0,Clamp01((r.Age-.31f)*2.08f)));
                 if(r.Failed)Fill(b,new Color(0,0,0,Clamp01(r.Age-1)));
                 if(r.Driving)InstrumentsOverlay(r);
-                if(r.State==Beat.Blockade && r.Age>2.47f && r.Age<RoadRun.BrakeAt)
-                    Write(new Rect(498,596,444,52),"[Road ahead blocked]",24,Gold);
-                if(r.State==Beat.Blockade && r.Age>=RoadRun.BrakeAt)
-                    Write(new Rect(516,596,408,52),"[Hard braking]",24,Gold);
+                if(r.State==Beat.Blockade && r.Age>=RoadRun.BrakeAt && r.Age<3.73f)
+                {
+                    var line=new Rect(511,keys[4].y+100,418,49);
+                    Fill(line,Back,6);
+                    Write(line,r.Age<RoadRun.SkidAt?"[Hard braking]":"[Road ahead blocked]",23,Gold);
+                }
             }
             else Fill(b,Color.black);
             if(r.Caption.Length>0)
             {
-                var sub=new Rect(333,crashed && r.Age>1?663:513,774,60);
+                float bottom=b.y+b.height*.711f;
+                var sub=new Rect(333,crashed && r.Age>1?663:bottom-65,774,60);
                 Fill(sub,Back,7);Write(sub,r.Caption,28,Color.white);
             }
             if(r.Ticks<50)Fill(b,new Color(0,0,0,1-r.Ticks/50f));

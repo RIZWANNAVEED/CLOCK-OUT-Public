@@ -1,5 +1,9 @@
 # CLOCK OUT — development roadmap
 
+**[v29](PROJECT_STATUS.md)**
+
+Next device pass should cover the approach to parking security, lift entry and reset audio, and an update install with existing progress.
+
 ## v21 · The Broken Promise
 
 The house and credits are playable. Next verify the upgrade from v20 and pressure control on a phone. Earlier proposed endings and numbering are historical.

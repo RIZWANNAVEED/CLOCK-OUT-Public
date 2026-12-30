@@ -1,5 +1,9 @@
 # CLOCK OUT • Prototype validation and production decision
 
+**[v29](PROJECT_STATUS.md)**
+
+On device, listen through both phone events and the full lift cycle. Check that the lobby lure remains audible while doors and reset stay free of alarm tones.
+
 ## v17 • Driving validation
 
 The [Road Home review](ROAD_HOME.md) covers the live campaign transition, perspective rendering, chase, damage, scripted ending and retries in the Editor. Hardware performance and first-player readability remain open. This milestone does not close the earlier physical testing requirements.
@@ -31,7 +35,7 @@ Verified on `main` at runtime commit `b98814b0e890f85d5fbf5e2264bd7f639ffc475b`.
 | Overtime progression | Editor pass | Software → Hardware → Networks → East Wing, Print Room and Meeting Suite. All seven Walkers, four Engineering desk crossings, calls, locks, printer release, checkpoint, final escape, capture and retry exercised. |
 | Controls and camera | Editor pass within coverage | Virtual touchscreen and six landscape camera ratios. Immediate sprinting after the clear cue risks a new chase. Real touch, safe areas and uncoached play pending. |
 | Animation | Sampled technical checks pass, presentation review open | Turns, feet, attacks and head framing measured. Forearm layering, discrete expressions, dark shoes and cover readability need a small-screen review. |
-| Graphics | Reviewed in Editor | Rainy skyline, lighting, lightning, emergency illumination, reflected motion, furnished labs and distinct later rooms are present. Foreground repetition remains visible. Keep the realistic art direction. |
+| Graphics | Reviewed in Editor | Rainy skyline, lighting, emergency illumination, reflected motion, furnished labs and distinct later rooms are present. Foreground repetition remains visible. Keep the realistic art direction. |
 | Sound | Partial | Stereo capture includes footsteps, scuffs, telephone, weather, latch, pursuit and attack. Breathing has no dedicated audio. Speaker balance remains unknown. |
 | Performance | Editor baseline only | 1,092 samples, median / p95 wall 33.32 / 34.51 ms, gameplay update 0.260 / 0.435 ms, maximum 150 draws. Device frame times, launch, residency and thermals pending. |
 | Android package | Artifact pass | Preserved `Builds/CLOCK-OUT-Overtime-v9.apk`, 84,278,644 bytes, signed test APK, ARM64, landscape, no INTERNET permission. BuildReport succeeded with zero errors and warnings. |
@@ -43,12 +47,12 @@ Use the v10 APK on an ARM64 phone supporting API 25 or newer. USB ADB permits an
 
 | Pending test | Evidence to collect |
 | --- | --- |
-| V10 opening | Check the dark poster, rain, thunder, exposed crowd and title transition. Test skip, disabled Continue on a fresh profile, Load Game locks and both quit options. |
+| V10 opening | Check the dark poster, rain, no thunder, exposed crowd and title transition. Test skip, disabled Continue on a fresh profile, Load Game locks and both quit options. |
 | V10 persistence | Change settings, reach Networks, quit and relaunch offline. Verify Continue and the previous settings, then reach Print Room and Meeting Suite. Replay an earlier checkpoint without losing later unlocks. Check Pause, Android Back, background and resume. |
 | Cold and warm launch, offline operation | Launch times to a controllable frame, failure logs and a complete route with network connectivity disabled. Check resume and whether the in-memory checkpoint behaves consistently within the run. |
 | Touch and framing | Check simultaneous movement and Run, direction swaps, Call, Hide/Leave, release, door, Retry and Play Again. Record missed actions, any measured input delay, navigation bar and cutout interference. |
 | First-player clarity | With sound muted and no coaching, observe first moves, misunderstood cues, captures, completion time and whether the printer and final pair are understood. Record feedback separately from scripted success. |
-| Sound and visuals | Repeat with sound. Check steps, rain, thunder, call, latch and capture on the phone. Inspect face swaps, shoes, bite contact, layering, lighting, reflections, rain and legibility at native scale. |
+| Sound and visuals | Repeat with sound. Check steps, rain, no thunder, call, latch and capture on the phone. Inspect face swaps, shoes, bite contact, layering, lighting, reflections, rain and legibility at native scale. |
 | Sustained performance | Capture gameplay frame presentation timestamps where supported, load and retry times, process memory, thermal status and frame pacing early and late in a repeated session. Include Engineering scrolling, simultaneous patrols and contact. Record duration and method. The project targets 60 fps. Report unavailable counters explicitly. |
 | Capture and completion | Deliberately fail before and after Networks, in Print Room and against the second Walker. Verify correct retry location, puzzle and patrol reset, escape and restart. |
 

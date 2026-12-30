@@ -46,9 +46,9 @@ namespace ClockOut
             float blend = Ease(age / .215f);
             float brace = Ease((t + .46f) / .29f);
             float snap = Ease((t + .19f) / .19f);
-            float pull = Ease((t - .19f) / .17f);
-            float buckle = Ease((t - .38f) / .69f);
-            float release = Ease((t - .56f) / .27f);
+            float pull = Ease((t - .19f) / .27f);
+            float buckle = Ease((t - .46f) / .86f);
+            float release = Ease((t - .68f) / .36f);
             float kick = Ease(t / .055f) * (1 - Ease((t - .055f) / .19f));
             float strain = Sin(46 * t) * snap * (1 - buckle);
             float down = Ease(game.Cover) * (1 - Ease((t + .72f) / .49f));

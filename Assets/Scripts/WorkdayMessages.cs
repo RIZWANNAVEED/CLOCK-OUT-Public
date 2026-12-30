@@ -57,6 +57,7 @@ namespace ClockOut
             else if(t<1.49f)Frame("Look",1,1.06f,.26f,.38f);
             else if(threadVisible)
             {
+                clockPhone.text="9:40";
                 Rect gate=Frame("Phone",0,1+.038f*Ease(t,1.5f,21),.5f,.03f);
                 float scale=frame.rect.width/(gate.width*1881);
                 phone.localScale=new Vector3(scale,scale,1);

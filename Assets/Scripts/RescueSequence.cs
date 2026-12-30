@@ -20,14 +20,15 @@ namespace ClockOut
         AudioSource rescueAudio;
         AudioClip[] rescueSounds;
         float nextPackStep,nextPackVoice;
-        void BeginRescue(int id)
+        void BeginRescue(int id,bool retry=false)
         {
+            ApplyQueuedDifficulty();
             ReleaseRoad();ReleaseHome();
             hud.SetVisible(false);sound.EndTitle();
-            Rescue=new RescueRun(id);
+            Rescue=new RescueRun(id,retry,retry && Rescue?.BrokenGrille==true);
             if(rescueStage==null)
             {
-                rescueStage=new RescueStage(player,walker);
+                rescueStage=new RescueStage(player,walker,wings.SecondWalker);
                 rescuePanel=new RescuePanel();
                 rescueAudio=runtime.AddComponent<AudioSource>();
                 AudioClip Clip(string n)=>Resources.Load<AudioClip>("Workday/"+n);
@@ -49,7 +50,7 @@ namespace ClockOut
         {
             if(Menu.Visible)return;
             if(input.pause){Menu.Pause();return;}
-            if(Rescue.State==Beat.Retry && Rescue.Age>.25f && input.action){BeginRescue(Rescue.Save);return;}
+            if(Rescue.State==Beat.Retry && Rescue.Age>.25f && input.action){BeginRescue(Rescue.Save,true);return;}
             int previous=Rescue.Save;
             var before=Rescue.State;
             float remaining=Mathf.Min(.25f,dt);

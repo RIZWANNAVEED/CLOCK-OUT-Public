@@ -31,8 +31,11 @@ namespace ClockOut
         public bool ByDrawer=>Lobby && Broken && !HasKey && Locked && Abs(Player-Reception)<.85f;
         public bool ClearDesk=>Broken && Patrols[4].X< -3.86f;
         public bool LobbyNoise=>Broken && (!HasKey && Locked || HasKey && !AlarmUsed && SpillAge<18 || Ring>0);
+        public bool KeyStaged {get;private set;}
         public bool DrawerKey=>Panel==View.Reception && Lift>.87f && !HasKey;
-        public float Refuge=>Player<1.55f?-2.62f:Player<7?4.1f:Player<11.6f?9.65f:12.62f;
+        // World dimensions measured on the wheeled ServiceKit cells, including transparent gutters.
+        internal const float CartSize=1.81f, CartCenterY=LobbyFloor+.39f*CartSize;
+        internal const float GripOffset=1.52f, HandleX=.395f*CartSize, HandleHeight=.737f*CartSize;
         float stroke=1,from,momentum,coast;
         public void Push()
         {
@@ -59,13 +62,21 @@ namespace ClockOut
         }
         void Noise(float source,float spacing)
         {
-            for(int i=0;i<5;i++)Patrols[i].Alarm(source+i*spacing);
+            for(int i=0;i<5;i++)Patrols[i].Divert(source+i*spacing);
         }
         void CollectOverride()
         {
-            if(!DrawerKey)return;
+            if(!DrawerKey || Outcome!=Result.Playing)return;
             Close();
+            KeyStaged=true;
+        }
+        void TakeCounterKey()
+        {
+            KeyStaged=false;
             HasKey=true;
+            // Don't queue the escape plan behind the scanner or trolley monologue.
+            ClearLines();
+            Say(11);
             Noise(6.85f,1.83f);
         }
         void LobbyUse()
@@ -76,8 +87,12 @@ namespace ClockOut
                 ScannerOffline=true;
                 Panel=HasKey && AlarmUsed?View.Gate:View.Scanner;
             }
-            else if(ByBell)Panel=View.Alarm;
-            else if(ByDrawer && ClearDesk)Panel=View.Reception;
+            else if(ByBell){ClearLines();Panel=View.Alarm;}
+            else if(ByDrawer && ClearDesk)
+            {
+                if(KeyStaged)TakeCounterKey();
+                else Panel=View.Reception;
+            }
             else if(AtDesk)entering=true;
         }
         bool LobbyTick(float dt)
@@ -112,7 +127,7 @@ namespace ClockOut
             if(Depth<1)
             {
                 Depth=MoveTowards(Depth,1,dt*2);
-                Player=SmoothStep(from,Cart+.94f,Depth);
+                Player=SmoothStep(from,Cart+GripOffset,Depth);
                 return true;
             }
             momentum=Max(0,momentum-dt*.25f);
@@ -120,7 +135,7 @@ namespace ClockOut
             {
                 stroke=Min(1,stroke+dt*(3.3f+momentum*2));
                 CartX=Cart-1.65f*(Pushes-1+SmoothStep(0,1,stroke))/RequiredPushes;
-                Player=CartX+.94f;
+                Player=CartX+GripOffset;
             }
             else if(Pushes>=RequiredPushes)
             {
@@ -133,6 +148,7 @@ namespace ClockOut
         public string LobbyGoal=>!ScannerOffline?"REACH THE MAIN ENTRANCE":
             !Broken?Gripping?"Push the trolley into the glass partition.":"FIND A WAY TO DISTRACT THE INFECTED":
             !Locked?"Walk through the main entrance.":
+            KeyStaged?"TAKE THE KEY FROM THE COUNTER":
             !HasKey?ClearDesk?"RETRIEVE THE EMERGENCY KEY":"Hide behind the sofa. Let them pass.":
             SpillAge<2.6f?"They're coming back!":Delay>0?"Get to cover. The bell is about to ring.":
             AlarmUsed?"UNLOCK THE MAIN ENTRANCE":"REACH THE EMERGENCY ALARM";

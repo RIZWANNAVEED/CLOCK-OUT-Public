@@ -35,7 +35,7 @@ namespace ClockOut
         void Performance(FinaleRun r,ref StreetPose p,ref float x,float y,float force)
         {
             var b=r.State;float a=r.Age;
-            note.enabled=r.Upstairs && b<=Beat.Embrace;
+            note.enabled=r.Upstairs && !r.Inside && (b<Beat.Give || b==Beat.Give && a<1.14f || b==Beat.Embrace && a>5);
             float fold=0,tilt=0;
             Vector2 paper=new(NoteX-x,.065f);
             if(b==Beat.Pickup || b==Beat.Letter || b==Beat.Grief)
@@ -79,7 +79,9 @@ namespace ClockOut
                 bool brace=b==Beat.Push && r.Attempts>=4 || b==Beat.Give;
                 float shoulder=brace && r.Attempts>=5?1:0;
                 float drive=b==Beat.Give?1-S(a/.66f):force;
-                x+=brace?drive*(.12f+.095f*shoulder):-.067f*force;
+                // Carry the last shoulder lunge into the step instead of recoiling through the jamb.
+                if(b==Beat.Give)x+=.215f*(1-S((x-Grip)/2.08f));
+                else x+=brace?drive*(.12f+.095f*shoulder):-.067f*force;
                 p.bow=ready*3+drive*(brace?12+shoulder*6:fist?5:-7);
                 p.drop=ready*.057f+drive*.078f;
                 p.nod=ready*(7-9*force);
@@ -98,7 +100,7 @@ namespace ClockOut
                 var knuckle=new Vector2(.28f+.42f*force,1.56f);
                 Hands(ref p,ready,brace?new Vector2(.58f-.15f*drive,1.39f):fist?knuckle:grip,
                     brace?new Vector2(.59f-.16f*drive,1.18f):grip+new Vector2(0,.055f));
-                if(b==Beat.Give){p.slip=.39f*Arc(a,.16f,.97f);p.reach=Arc(a,.19f,1.18f);}
+                if(b==Beat.Give){p.slip=.31f*Pulse(a,.34f,1.2f);p.reach=.47f*Arc(a,.29f,1.36f);}
             }
             if(b>=Beat.Reach && b<=Beat.Stand)
             {
@@ -115,6 +117,8 @@ namespace ClockOut
                 Hands(ref p,hand,new Vector2(.76f+tremor,1.58f+tremor-.14f*S((t-76)/2)),new Vector2(.44f,.95f));
             }
             if(b>Beat.Grief){paper=new Vector2(NoteX+.03f-x,Height-y+.04f);tilt=-8;}
+            noteShadow.enabled=note.enabled && y+paper.y-Height<.13f;
+            if(noteShadow.enabled)Fit(noteShadow,x+paper.x-.013f,Height+.016f,.45f,.125f,-8);
             if(note.enabled)Fit(note,x+paper.x,y+paper.y,.31f,.095f+.108f*fold,tilt);
         }
     }

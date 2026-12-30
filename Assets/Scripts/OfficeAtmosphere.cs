@@ -60,7 +60,7 @@ namespace ClockOut
             // Low, uneven fluorescent hum in the middle bay. Never switch the light off.
             float fluctuation = Mathf.PerlinNoise(.86f * game.Elapsed, 1.2f);
             Opacity(centreTube, .30f + .22f * fluctuation);
-            StormLevel = ReduceFlashes ? 0 : OfficeStorm.Light(game.Elapsed);
+            StormLevel = 0;
             Shader.SetGlobalFloat(StormId, StormLevel);
             Opacity(clouds, StormLevel);
             glimmer.enabled = StormLevel > .002f;

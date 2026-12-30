@@ -7,7 +7,7 @@ namespace ClockOut
     {
         [SerializeField] SpriteRenderer room, passage, panel, spill;
         [SerializeField] Light2D lightThroughDoor;
-        Sprite door;
+        Sprite door, recordsView, serviceView, officeView;
         public float Opening { get; private set; }
         public const float ReleaseTime = .71f;
         public const float SwingTime = .56f;
@@ -26,6 +26,27 @@ namespace ClockOut
             Present(0);
         }
 
+        public void SelectView(OfficeEncounter game)
+        {
+            // Overtime can stage the first room before this component's Awake.
+            if(!recordsView)recordsView=passage.sprite;
+            // Reuse the destination sets. Preserve the doorway's authored size and pivot
+            // even when Android imports the textures at a lower resolution.
+            if(game.Records && !serviceView)serviceView=View("Service",.43f);
+            if(game.Power && !officeView)officeView=View("Workstations",.72f);
+            passage.sprite=game.Records?serviceView:game.Power?officeView:recordsView;
+        }
+
+        Sprite View(string set,float centre)
+        {
+            var texture=Resources.Load<Texture2D>("Rescue/"+set);
+            var size=recordsView.bounds.size;
+            float height=texture.height*.91f, width=height*size.x/size.y;
+            var rect=new Rect(texture.width*centre-width*.5f,0,width,height);
+            var pivot=recordsView.pivot/recordsView.rect.size;
+            return Sprite.Create(texture,rect,pivot,height/size.y,0,SpriteMeshType.FullRect);
+        }
+
         public void Present(float age)
         {
             Opening = Mathf.SmoothStep(0, 1, (age - ReleaseTime) / SwingTime);
@@ -39,6 +60,8 @@ namespace ClockOut
         void OnDestroy()
         {
             if (door) Destroy(door);
+            if (serviceView) Destroy(serviceView);
+            if (officeView) Destroy(officeView);
         }
     }
 }

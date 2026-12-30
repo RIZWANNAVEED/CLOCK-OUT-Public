@@ -1,5 +1,9 @@
 # Engineering interior artwork in v8
 
+**[v29](../PROJECT_STATUS.md)**
+
+Historical reference. Keep the original brief with its milestone. Use the current handoff for the Android build, booth scale and audio changes.
+
 The built-in image generation tool produced [Engineering_v1.png](../../Assets/Art/Environments/Engineering_v1.png). Unity slices this source into two interior views behind the glass. They are backgrounds. The four working desks, Walkers, player, lighting and camera are independent Unity objects. See [visual design](../VISUAL_DESIGN.md) for the rendered views.
 
 ```text

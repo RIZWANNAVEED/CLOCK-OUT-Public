@@ -1,5 +1,254 @@
 # CLOCK OUT • Phase 0F test report
 
+**[v29](PROJECT_STATUS.md)**
+
+## Android v29 · Unity 6000.3.29f1 · OvertimePrototype
+
+Android ARM64 · com.deadbolt.clockout · 344788232 bytes · SHA-256 86d2ccbd7508255fbb9ab9ef2bb0bea9c00b9794bbbff7734c21f41069672690. Verified APK signature and certificate match against v28. [Download v29](https://github.com/RIZWANNAVEED/CLOCK-OUT-Public/releases/download/v29/CLOCK-OUT-Overtime-v29.apk).
+
+- Passed The Last Exit with retries at all three garage saves. Visually inspected crouch, standing, swipe, lock, infected at the counter, gate and drive-out captures. The standing comparison used an isolated repositioned actor with camera settling. The garage review exercised the normal approach.
+- Passed lobby escape including lift, Detour, garage and recovery. Passed The Rescue, The Broken Promise through credits, The Run Home at 24/30/60/90/120 Hz and The Road Home including four impact identities, retries and the crash.
+- Passed security doors and Walker attacks (20 attacks, 619 jaw checks). Check difficulty passed three campaign paths, pause changes, save migration, Continue and retry.
+- Check office rules initially failed the fixed phone return timing under the loaded profile. The unchanged check passed in the isolated Medium baseline at 24/30/60/120 Hz. The command remains profile-sensitive. A separate 480-step review observed zero office lightning and flinch.
+- Workday frames passed 3,968 frames over 16 stages with 39 stills. Check and record opening passed 73 touch checks including settings and checkpoint navigation. Recording peak 0.017. Final Console queries in passing review sessions returned zero warnings or errors.
+- Inspected cue routing for intro, lobby, elevator and reset. Several reviews mute playback. No end-to-end listening pass or physical Android test. Confirm loudness, update install, retained progress and frame pacing on device.
+
+## Chapter 07 visual searches after v28
+
+Fresh Unity Play sessions passed Check The Last Exit and Check lobby escape. Tested six choices per image with virtual touch and keyboard input. Wrong choices kept the image open without awarding the item. Closing via Q or CLOSE and inspecting again worked. Selecting wire and security ID allowed the car lock and booth reader to proceed. Checked retries at 11–13 and the route into driving and the street run. Both final Console queries returned zero warnings and errors. Reviewed the bag, spill, both close-ups and receipt feedback in `Builds/GarageAccess`. No APK or device test.
+
+## Chapter 07 wire lock and security ID
+
+Fresh Unity MCP Play sessions passed Check The Last Exit and Check lobby escape. The garage route verified the missing key, wire pickup, a blocked direction, one move on a held arrow, closing and resuming, virtual touch through all three catches, battery and starter controls, denied booth entry twice, manual ID collection, reader access and gate release. The isolated review exercised capture and retry at 11, 12 and 13. The longer route passed through driving and the street run. Both Console queries returned zero warnings and errors. Reviewed the lock, ID pickup and reader stills under `Builds/GarageAccess`. No device or APK test and no separate full playthrough per difficulty.
+
+## Pursuit, lift and final entry follow-up
+
+Fresh Unity MCP Play sessions passed Check lobby escape, Check The Broken Promise (muted), Check house coverage (52,703 frames across seven viewports) and Check The Run Home including the final material rerun. Each passing run's Console query returned zero warnings or errors. Reviewed the reset guard on approach, at activation and in the early chase. No backwards fall appeared in those samples. Compared ten bedroom entry samples before and after the change. Checked both pursuers in two strides and the fallback in a separate frame. Evidence in `Builds/Polish29` includes LiftCheck, BeforeEntry, AfterEntry and ChaseCheck. No Android build or physical test.
+
+## Post-v28 screenshot fixes
+
+Fresh Unity Play sessions via MCP in OvertimePrototype passed Check workday frames (3,968 frames, 16 stages, 39 stills), Check lobby escape (includes Detour guard direction and lift reset), Check The Run Home, Check The Broken Promise (muted) and Check house coverage (52,703 frames, seven viewports, letter visibility assertion). The first new retry test pressed during the existing 0.32 second input lock. Waiting for the retry control fixed the test without changing the lock. The test places Ayaan before three distinct solid rows and verifies capture and reset. The final Run Home rerun also checked sprite pursuit after the clothing adjustment. Each passing run returned zero warnings or errors in the Console query.
+
+Reviewed office, guard, pursuit, Study, landing and bedroom frames. Local stills in `Builds/Polish29`. No APK or physical device test. These targeted checks do not certify every animation frame or difficulty.
+
+## Seated alignment after v28
+
+Check workday frames passed in a fresh Play session, 3,968 frames across 16 stages and 39 stills. The final run checked both typing targets, chair and torso alignment, neck height and elbow placement. Reviewed the sit, afternoon, night, head lowering, rest and alarm shots. Local comparison in `Builds/SeatReview/Compare.png`. Console reported Curl error 55 with unitytls code 10, source undetermined. No Android build or device test for this change.
+
+## Android v28 · Packaging
+
+Unity 6000.3.29f1 built OvertimePrototype in 3m 22s. Zero errors, one warning about uncompiled code potentially affecting import or postprocessing. The latest script predates the compiled Editor assembly. Confirmed queuedDifficulty, WalkerCast, get_LongRound and CallLabels directly in the packaged IL2CPP metadata. No changes to custom build processors in Batches 13–15.
+
+- `com.deadbolt.clockout` 1.0.28 (28), ARM64, landscape, minimum API 25, target 36. Android signature verified with the same debug certificate as v27. ZIP alignment and all seven native libraries passed 16 KiB alignment checks.
+- 343,502,260 bytes. SHA-256 `207b8eae3dcc87b1f3e628a2a830b78f35a5d7cc5d3a1eaac964d64b214f52c3`.
+- No device installation or physical upgrade tested. Check Continue after an in-place upgrade, pause difficulty, the third desk route, suspend/resume and ending audio on hardware.
+
+## Batch 15 · Campaign and Android readiness
+
+Unity 6000.3.29f1, Android target, OvertimePrototype. Started from 981379d. Each automated menu check used a fresh Editor Play session. No new APK or physical device run.
+
+### Coverage
+
+- Check difficulty completed Hard, Easy and Medium including migration, pause changes, Continue, deferred settings, retries, completion and loads of the 24 playable slots. Check and record opening passed 73 touch checks, ten chapters and completion navigation. Simulated input and accelerated steps do not constitute a human playthrough.
+- Office rules passed on an isolated Medium profile at 24, 30, 60 and 120 Hz. Security doors passed wiring, records, keypad, pursuit, retries and gate cancellation. Walker attacks passed 20 encounters and 619 jaw checks on the original rigs.
+- The Rescue passed missed synchronization, capture, retry, escape and reception. Lobby escape passed the lift, Detour and the later checkpoint handoffs. The Last Exit covered three saves. The Road Home passed four routes, four impact identities, glass and crash. The Run Home passed lane tests from 24 to 120 Hz, input, wall and retries.
+- House coverage passed 52,703 simulated frames at 1280×720, 1920×1080, 2160×1080, 2340×1080, 2400×1080, 2520×1080 and 2048×1536. The Broken Promise passed the muted route through the letter, music cues, credits, replay, selection and restart. This does not verify real-time song playback.
+- Workday passed 3,968 frames across 16 stages with 39 stills. The first external status poll misread “Passage” as PASS. Repeated the complete review with an anchored match. Reran security doors and difficulty after the HUD optimization. Completed checks returned zero Console warnings or errors. An earlier Editor session logged a VS messaging port 56902 warning.
+- Inspected selected stills for opening continuity, HUD layout, desk and gate framing, handoffs at reception and the wreck, shutter and lift posing, garage puzzles, camera edges, stairs, family reveal and completion. No blocking discontinuity seen in that sample. Contact and motion smoothness still need human review on the target phone.
+- Audio capture completed 717 frames at 30 Hz, stereo 48 kHz. Peak amplitudes for ambience, printer and attack were 0.266, 0.648 and 0.435. This is an early office mix test only.
+
+### Performance
+
+The old audit used a stale Print Room coordinate and an Engineering desk coordinate in the Meeting Suite. It stopped at Print. Both non-Engineering workloads now use Station(1). Kept the original workload assertions. Replaced per-frame phone countdown formatting with the same four reusable labels. The five-second ringing phase and three-second countdown are unchanged.
+
+| Editor measurement | Before HUD change | After |
+|---|---:|---:|
+| Samples across seven office workloads | 1,092 | 1,092 |
+| Gameplay allocation events during cooldown | 312 | 0 |
+| Gameplay allocation events during scrolling | 66 | 0 |
+| Gameplay allocation events overall | 427 | 49 |
+| Median / p95 frame interval, ms | 3.398 / 4.336 | 3.505 / 4.313 |
+| Median / p95 gameplay update, ms | 0.291 / 0.464 | 0.292 / 0.468 |
+| Peak draws | 157 | 157 |
+| Editor texture counter peak, MiB | 486.7 | 507.3 |
+
+The final warm reload callback and first frame were 441.5 and 537.9 ms from request. Allocation events count the instrumented update only. Whole-frame Editor GC median was 10,275 bytes in both runs. Editor texture totals include Editor resources and vary with session state. Recheck memory residency, spikes and thermal frame pacing on Android. These samples cannot predict sustained device FPS or campaign-wide performance.
+
+### Android
+
+- Unity reported Android support, IL2CPP, ARM64, LandscapeLeft, minimum API 25, automatic target, non-development APK mode, package `com.deadbolt.clockout`. Active scene clean with 88 objects, zero missing scripts and no missing file among 60 reported dependencies.
+- Unity uses the external toolchain in `E:\GD\My project\Library\AndroidToolchain`. SDK 36 and 37.0 directories, Build Tools 36.0.0, NDK 27.2.12479018 and OpenJDK 17.0.21 were present. Preserve this location or reconfigure Unity before moving machines.
+- Existing **v27 only** (Batches 01–12) verified with apksigner and zipalign. Debug certificate, v2 signature, minimum 25, target 36, ARM64, all seven native libraries have at least 16 KiB PT_LOAD alignment. Not a production signing check. Current project version remains 1.0.27 / 27.
+- No ADB device listed. A separately authorized updated build and physical install, upgrade without save loss, cold start, real touch, suspension, audio, 30/60 fps settings and sustained thermal / memory tests are outstanding. See [device checklist](PROTOTYPE_VALIDATION.md).
+- Local evidence under `Builds/Batch15` includes logs, contact sheets, both profiles and the office mix. The opening recording is `Builds/Opening-20261230-195345.mp4`. No generated evidence is committed.
+
+## Batch 14 · Infected and pacing
+
+Unity Editor, OvertimePrototype. Separate Play sessions using review profiles.
+
+- **Office rules** passed at 24/30/60/120 Hz on Medium. Added a complete third-desk no-call route alongside the existing phone, Hardware and exposed-failure routes. The first run inherited Easy and failed the fixed three-second search check. Reproduced with the original opening speed, confirmed Easy and used BeginReview for Medium without changing assertions. A separate midpoint probe crossed into the fourth bay without calling in 12/12 cases. Clearance took 11.0 s on Easy, 9.9 s on Medium and 9.3–9.4 s on Hard from the hide input.
+- **Difficulty** initially failed the Medium cabinet approach with variable patrol speeds. Kept the original Rescue travel times and varied the gait separately. All three campaign simulations then passed including migration, Continue, deferred difficulty, retries and checkpoint loads.
+- **Security doors, The Rescue, lobby escape and The Last Exit** passed including the Detour, missed switch timing, pursuit, captures and garage retries. **Walker attacks** passed 20 attacks and 619 jaw checks on the original attack rigs. These checks do not certify alternate jaw art.
+- **The Road Home** passed four impact identities, persistent glass, retries and crash. **The Run Home** passed including new live head and torso texture checks at the wreck, taps, swipe, wall, retries and five update rates. **Check and record opening** passed 73 touch checks and campaign navigation. **The Broken Promise** passed its muted house and ending checks.
+- Reviewed selected stills including the vent pair, pursuing group, lift, storage shutter, garage, runner and wreck. Local captures in `Builds/v27-Infected-14`. Nearby actors can partially overlap as they converge on the phone. No physical Android performance, install or full human pacing pass. Unity refresh logged MCP reconnect and VS UDP port 56902 warnings. Final post-Play Console query was clear.
+
+## Batch 13 · Local pause changes after v27
+
+Check difficulty passed all three campaigns and checkpoint selection in OvertimePrototype. Virtual touch and keyboard checks covered Escape cancellation with byte-identical save data, confirmation without recreating the office, a restored solved relay, an untouched landing board, a pending change after one wall-climb tap, retry and Continue. The earlier migration, dodge, unlock and ending checks passed. Reviewed the pause menu, picker and pending state in `Builds/v27-Pause-13/Comparison.jpg`.
+
+A separate Check and record opening passed 73 touch checks across all ten chapters, checkpoints, completion, settings and escape. Recording at `Builds/Opening-20261230-153436.mp4`. Script reload logged MCP reconnect and Visual Studio UDP warnings. The final Console query was clear. No physical Android testing or exhaustive mid-action switching on every puzzle. These checks cover local source only.
+
+## Android v27 · 1.0.27
+
+Built OvertimePrototype with IL2CPP, ARM64, minimum API 25 and target 36. After an out-of-memory conversion failure the reduced-worker retry succeeded in 3m23s with zero Unity build errors or warnings. Gradle separately reported a tooling XML schema warning. Verified com.deadbolt.clockout version 27 with aapt, and both signatures with apksigner. Same certificate as v26. No physical installation or upgrade test.
+
+SHA-256 `7105e36bd72029fbb04aaf8a373ff3a06f5d5aa28a6e3311310fa8cb4f2fe8b0`.
+
+## v27 Batch 12 · Number 27
+
+- **Before.** Check The Broken Promise passed before editing. The earlier entrance moved the entire exterior vertically and widened a masked aperture to fill the viewport. The hand reached during a continuous glide toward the lounge. Saved the baseline and final Editor frames under `Builds/v27-Arrival-12/` with `Comparison.jpg` and a 12-frame `Crossing.jpg`.
+- **After.** In a fresh muted Play session Check The Broken Promise passed manual entry, held touch, keyboard, pause, door contact timing, open leaf before crossing, continued movement into the lounge, rooms, stairs, letter, simulated score, credits and replay. Adjusted the initial test's pre-contact sample to account for time already consumed on the input frame. Visual review prompted a second pass on trailing foot placement, the dark gap beside the door, footstep timing and subtitle placement.
+- **Camera.** Check house coverage passed 52,703 simulated steps across 1280×720, 1920×1080, 2160×1080, 2340×1080, 2400×1080, 2520×1080 and 2048×1536. Added explicit exterior bounds, fixed facade, cut and hinge checks. The first run flagged the existing scored return to the landing during Embrace. The review now verifies that specific insert has the letter in frame and bedroom hidden, retaining the hall leak check elsewhere. No change to the cinematic. Reviewed the 16:9 crossing frames and Free Aspect captures.
+- **Integration.** Fresh sessions passed Check The Run Home and Check The Rescue. Unity restarted during the first Check and record opening attempt. The cause is unconfirmed. Left the generated `Assets/_Recovery/0.unity` and metadata untracked and the prototype scene untouched. After releasing unused Editor assets, a fresh replay passed 73 touch checks through ten levels, checkpoints, completion, settings and escape (`Builds/Opening-20261230-151527.mp4`). The final Console query returned no errors or warnings. Earlier reloads logged MCP reconnect and Visual Studio UDP warnings. Hardware Android, footstep audio and real-time music playback were not reviewed in this batch.
+
+## v27 Batch 11 · The Run Home
+
+- **Baseline.** In a fresh OvertimePrototype Play session, Check The Run Home passed with two wreck attackers. One tap moved one lane, the scripted road ended at a gate across all lanes and the climb took Ayaan over the spikes. Archived 20 earlier frames before changing the route.
+- **Controls and pacing.** Check The Run Home passed the dream, alarm, door, street, deliberate interception, break free, failed grab, failed climb, retries at 17 and 18, residential reversal and arrival. Checked the 15-bone rig, the forced sprite fallback, keyboard and virtual button taps, swipe direction, held input, pause, a single pending tap, expiry and reversal. The 620 m route gained speed across the districts, retained stamina recovery and kept stride frequency below 2.1 cycles per second during dodges.
+- **Route coverage.** Check difficulty passed Easy, Medium and Hard, including full campaign traversal, save migration, Continue and retry. The driving and running transitions retained their slots. HomeReview.Lanes exercised 23 / 30 / 35 hazard rows respectively from all three starting lanes at simulated 24, 30, 60, 90 and 120 Hz. This yields 1,320 individual approaches with a 650 ms initial reaction and at least 280 ms between inputs. Each cleared without a hit. The last Hard row is at 604.35 m, before the entrance turn at 606 m.
+- **Visual review.** Corrected the unfinished wall return, curb geometry, entrance cue overlapping the stamina display, attackers reaching across the road and the phone leaving the frame on tablets. Reviewed the updated wreck, alarm, lane indicators, grab, right turn, rise and descent on the wall, capture from behind, landing, reversal and doorstep. The local `Builds/v27-Run-11/Review.html` links 58 frames. The 48.23 s silent preview `Builds/RunHome-20261230-144811.mp4` omits the middle of the run. Inspected sampled video frames and a consecutive sequence from the sprint. The simulation and full route tests cover the omitted rows.
+- **Layouts.** Reviewed the alarm, lane cue and mid-climb at 1440 × 1080, 1280 × 720 and 2520 × 1080. The main Play review used 1920 × 840. A Windows virtual memory shortage interrupted the optional capture script. A subsequent MCP call stepped the runner before initializing its review state. Retried those captures in isolated sessions with explicit initialization and restored the original Free Aspect and 18 presets.
+- **Integration.** Check lobby escape passed the continuous path from Chapter 05 through both street chapters and the doorstep. Check and record opening passed 73 touch checks across all ten chapters, checkpoints, completion, settings and escape. Local recording at `Builds/Opening-20261230-145920.mp4`. Check The Rescue and Check The Broken Promise also passed in separate fresh Play sessions.
+- **Console and limits.** After stopping Play Mode the final Console query returned zero errors and warnings. Earlier script reloads logged an MCP WebSocket reconnect and the Visual Studio UDP 56510 warning. Physical touch comfort, device frame pacing, upgrade behavior and speaker balance remain unverified. The four attackers use two existing source rigs. Masonry conceals the landing on the far side of the wall.
+
+## v27 Batch 10 · The Road Home
+
+- **Baseline.** Captured 22 frames in OvertimePrototype before the changes. The road used a different representation from the default face on fast impact. The wheel pivot sat left of the printed instruments, and braking started after the runner hit the glass. Reviewed the same steps again after the changes. Corrected the early runner stance, the order of faces in the four-person stall, and the tablet layout during review. Fixed the shader compiler error on the reserved identifier `point` before running the final suite.
+- **Check The Road Home.** Passed simultaneous virtual left and gas, held inputs, four arrow keys, pause, the 40 km/h threshold, acceleration to dislodge attackers, increasing resistance through four grips, stall and overrun. Four avoidance routes at target speeds of 42, 65, 84 and 110 km/h reached the scripted sequence without avoidable impacts in exactly 3,600 steps each.
+- **Identity and glass.** Four controlled crossings starting at 82 km/h alternated left and right. Reviewed each face and shirt approaching, contacting and clearing the glass. Checked lateral crack origin, damage remaining, save deferral during contact and release, serialized fracture locations, count-only legacy glass data, slot 14 retry and exact slot 15 restore and retry.
+- **Crash.** Verified braking and steering before the strike, identity on the right glass, uninterrupted forward travel, the planted verge, tree impact short of the roadblock and handoff to the playable wreck at 16. See [the timing table](ROAD_HOME.md#scripted-crash).
+- **Regression.** Check lobby escape passed the continuous route from the lobby through the basement, drive and street escape. Check difficulty passed three campaign routes, migration, Continue and retry. Check The Last Exit, Check The Rescue, Check The Run Home and Check The Broken Promise passed in separate fresh sessions. Check and record opening passed all 73 touch checks, ten chapters, saved slots, completion, settings and escape. The opening recording is at `Builds/Opening-20261227-171358.mp4`.
+- **Cadence.** Called RoadStep in Play Mode with simulated 24, 30, 60, 90 and 120 Hz frame intervals and the 66 km/h avoidance driver. Every run reached 3,600 ticks with zero avoidable collisions. The first sampled contact was 1.57–1.58 seconds after handoff. The tree struck at 5.05–5.08 seconds and every run reached slot 16. The 0.7-second tyre slip clip measured a peak amplitude of 0.575. These are simulated frame intervals and audio samples. The reviews ran muted.
+- **Screens.** Visually checked the cockpit and button placement in Unity Game Views at 1280 × 720, 1440 × 1080, 2160 × 1080, 2340 × 1080, 2400 × 1080 and 2520 × 1080. Restored Free Aspect and removed the temporary sizes. Local `Builds/v27-Road-10/Review.html` links to 22 earlier and 45 updated Play Mode frames. The gallery includes each impact in three stages and the Canal Road crash in thirteen stages.
+- **Console and limits.** The final query after exiting Play Mode showed zero errors and warnings. Earlier reloads logged MCP reconnect and Visual Studio UDP port 56510 warnings. On-device frame rate, GPU cost, physical two-thumb reach, audio mix and a real Android upgrade remain unverified. The four appearances recur and the aftermath remains an illustrated insert.
+
+## v27 Batch 09 · The Last Exit
+
+- **Baseline and cover.** Traced a change from RUN near x=89.51 to cover near x=89.16 on the return route. Ayaan can regain physical protection before the patrol finishes a search. No grab through a car was established. The HUD now reports nearby investigation or searching alongside cover. Checked seven patrols, protected vehicle positions, exposed contact and sprint capture at 30, 60 and 120 simulation updates per second.
+- **Distractions.** Used virtual touch to collect, aim, stow and throw right. Used A to throw left. Checked windup, flight without noise, impact location, local response and live danger while aiming. The first pass exposed a keyboard branch swallowing the touch KEEP button. The corrected input handler passed with both input devices present. The first Easy test aimed from x=5.86 while the nearest Walker turned around at x=7.07, outside its crouched detection range. Moved the test to the B-02 side of the same gap (x≈6.57). All three modes produced a legitimate capture. Detection tuning stayed unchanged.
+- **Access and ignition.** Checked the failed second door attempt without the card, B-10 pickup, B-12 return, insufficient power, incorrect signature, battery return, retained selector state and deliberate confirmation. A held key turned one selector once. Evaluated 9 / 27 / 81 configurations for Easy / Medium / Hard with minimum costs of 1 / 3 / 4 taps. Initial screenshots exposed diagonal lines missing their sockets. Corrected the drawing transform and reviewed both the open and connected states. The booth solver still requires 4 / 7 / 8 slides. Checked close, reopen, undo and reset.
+- **Escape.** Verified approach after first ignition, accessory-dependent beams, shutdown, the raised barrier, door opening before lock, manual restart and physical arrival before the window encounter. Inspected the moving car against the security counter and the ramp. The review checks foreground sorting while the car crosses the booth, then reaches playable Chapter 08.
+- **Check The Last Exit** passed with exposed deaths and checkpoint retries at 11, 12 and 13. **Check lobby escape** passed the continuous route through the lift, Detour, basement, Road Home, Run Home and checkpoint recovery. **Check difficulty** passed three campaigns, including garage traversal without optional throws, migration, Continue, retry and slot loads.
+- **Other fresh Play sessions.** Check The Road Home, Check The Rescue, Check The Run Home and Check The Broken Promise all passed. Check and record opening passed 73 touch checks across ten levels, original and added checkpoints, completion, settings and escape. Local recording at `Builds/Opening-20261227-164950.mp4`.
+- **Engine and Console.** In separate Editor review sessions starting at slot 13, inspected the actual AudioSource and all three synthesized clips. The dropped trim, starter and idle waveforms had nonzero peaks below full scale. The pause menu held the idle at sample 6365 and resumed there. Pitch increased with drive-out speed. The source was stopped at sample zero in the street shot and stayed stopped on handoff to the driving chapter. The final Unity Console query returned zero errors and warnings. Script reload earlier logged MCP WebSocket reconnect and Visual Studio UDP port 56510 warnings.
+- **Evidence.** The local gallery at `Builds/v27-Garage-09/Review.html` contains 32 sampled Play Mode images and 16 earlier captures. The automated routes use simulated controls and muted sound. The audio checks measured playback state. Listening quality, phone performance, touchscreen ergonomics and speaker balance remain unverified.
+
+## v27 Batch 08 · The Detour
+
+- **Environment.** Captured the old route in OvertimePrototype before changing play behaviour. The desk plate placed the work surface near Ayaan's shoulders. The lobby plate repeated RECEPTION after B. The metal service wall, office workstations and workshop use existing textures. Reviewed the desk against Ayaan, the closed grille, the PA view and both directions over glass. The first revision exposed the old stair crowd above the desk and pulled a turning Walker below the window. The corrected frames show the service ceiling and four separate actors behind the grille.
+- **Check lobby escape.** Passed in a fresh Play session. Covered all nine seat positions, an early closure, PA retry, trapping four, quiet and loud crossings, four individual strikes, calming down, sentinel investigation, fixed glass bounds on approach and in reverse, and slots 8–11. The old B overlay stayed on during closure and shoes protruded beneath the steel. The new frame shows the exterior doors meeting over an empty sill. Assertions check depth, sorting, horizontal overlap and vertical coverage. The sequence continued through parking, driving and the run home.
+- **Calibration.** Confirming without alignment failed as intended. Tested a quiet wait of 390 updates at 60 Hz, panel close and reopen, virtual touchscreen nudges and restart, no edits during power up, intentional capture, terminal retry, virtual keyboard A/D/S/W and arrow controls, one step per held key, Enter and return sprint. The Editor traversed all 85 valid pairs on the ±6 rails, checked that each accepted move has an inverse and reached (0, 0).
+- **Check difficulty.** Passed three campaigns including The Detour, migration, Continue, retry, completion and checkpoint loads. The lobby route also ran in the difficulty traversal using gameplay commands.
+- **Other fresh Play sessions.** Check The Rescue, Check The Run Home and Check The Broken Promise passed. Check and record opening passed 73 touch checks across ten levels, checkpoint selection, completion, settings and escape. Recording at `Builds/Opening-20261227-162502.mp4`. These runs and the difficulty traversal preceded the final glass and floor rendering pass.
+- **Final render check.** Repeated Check lobby escape after adding a continuous workshop floor and refining the reflective edges of the 108 fixed fragments. Passed again and reviewed the updated images. The Unity Console returned zero errors and warnings after stopping. During script reload the MCP WebSocket reconnect and Visual Studio UDP port 56510 each produced a tooling warning.
+- **Evidence.** `Builds/v27-Detour-08/Review.html` contains 17 sampled Play Mode frames and 14 earlier comparisons. The gallery is local and outside version control. These reviews use simulated inputs and muted gameplay. Physical Android, speaker balance and dim-screen readability remain unverified.
+
+## v27 Batch 07 · The Lobby
+
+- **Check lobby escape** passed in a fresh OvertimePrototype Play session. Virtual touch covered trolley grip and distinct pushes, key discovery, separate counter pickup, the winding dial, hints, reset, closing and reopening the same board, the physical B control and HUD, defence and failed-attempt recovery. The route kept the solved circuit after Retry, passed floor 02 and continued through the existing later chapters. The deliberate lobby loss returned to an unbroken trolley, original patrols and no staged key.
+- **Cover and attack.** At 24, 30, 60, 90 and 120 Hz on Easy, Medium and Hard, Ayaan stayed protected for five seconds behind a solid sofa in all 15 cases. Moving to the gap cleared protection and standing there led to 15 captures with a clear path. In an earlier Medium probe, walking and sprinting into a catch ended with both roots at the same X. After the spacing fix, all 30 exposed walk/sprint probes ended 0.56–0.62 units apart in open aisles. Narrow sofa openings use a rear approach.
+- **Relay rules.** The Editor checked Manhattan adjacency, all 512 distinct press subsets and the recommended sequence from each resulting board. Every suggested step belonged to the remaining shortest solution. The solved state had no recommendation. Each mode also generated 100 boards with the correct minimum and optional hint footprint. The runtime never enumerates solutions.
+- **Contact.** At 60 Hz the replay checked hand endpoints against the cart handle, B and the lead Walker within 0.11 world units, sampled a delayed front recoil and checked that the last Walker received no remote shove. The separate solved-lift probe tested individual presses and closed doors at 24/30/60/90/120 Hz across all three modes.
+- **Office timing baseline.** Check office rules inherited the saved Easy difficulty on first launch and failed its fixed three-second phone-search expectation. Easy uses 3.75 seconds. Starting an isolated Medium review before invoking the same unmodified command passed 24/30/60/120 Hz. No player preferences were reset. The final Console check after stopping returned zero warnings or errors.
+- **Other fresh sessions.** Check difficulty passed three campaigns, migration, Continue, retry and completion. Check The Rescue passed the handoff to the lobby. Check The Run Home, Check The Broken Promise and Check and record opening passed. The opening review reported 73 touch checks, ten levels, checkpoints, settings, escape and completion. The last local recording is `Builds/Opening-20261227-022556.mp4`.
+- **Entry and evidence.** At 21, 44 and 67 ticks after crossing, the earlier black opening showed Ayaan rising past the visible floor and bracing against a missing push bar. The revised frames show the landing through the exit and the stance foot following the projected floor. The lift sill also uses a continuous depth offset. Local `Builds/v27-Lobby-07/Review.html` contains 31 sampled Editor frames and 24 earlier comparisons. Reviewed the drawer, tray, alarm cue, gaps, attack, wheels, entrance, lift button, hand contact, crowd timing and system fault. Earlier captures can differ in pose and randomized board.
+- **Shutdown.** Check The Road Home initially passed its gameplay assertions, then quitting Play Mode raised MissingReferenceException in RoadCity.Dispose. Guarded the scene object while preserving mesh and material cleanup. The repeated road session and exit were clean. Compilation reloads also logged the existing Unity MCP reconnect and VS UDP 56510 warnings.
+- **Scope.** Editor simulation and sampled poses only. No phone performance, device touch, audio mix or uninterrupted human playtest claim. No APK or remote release.
+
+## v27 Batch 06 · Rescue escort, release stations and stairwell
+
+- **Before and after.** A Unity simulation of a short reversal measured 10 direction changes before the fix and zero afterward. In a 200-tick briefing sample at 60 Hz the patrol moved 2.20 world units compared with zero before. The grab formerly drew the whole attacker above Sana. The revised composition puts the gripping forearm in front and the body behind her.
+- **Check The Rescue** passed in a fresh muted Play session. Covered backstepping, safe briefing, 5.5 seconds of hands-off cover, moving patrols, switch range, missed synchronization and rearm, independent inputs, chair crash, one-press timeout, exact rescue count, failed and successful pursuit, door closure after both survivors, strike cue, farewell and manual Lobby handoff. The recorded 1/5 was a timeout example. No early rescue was reproduced.
+- **Difficulty** passed all three campaigns, selection, migration, Continue, retries and dodge timing. One earlier Hard run failed the first-station check because it assumed arrival within 0.3 seconds while Sana was waiting. The review now waits up to 14 seconds for real arrival with the same station and distance checks. New phase tests also require a safe delay, an exposed failure and a completed crossing.
+- **Timing probes in the Editor.** At 60 Hz, 200 different departure times per mode produced 145/128/109 successful Easy/Medium/Hard crossings. All 39/53/52 delayed companion crossings succeeded. No timeout or companion loss occurred in the final sweep. The 218 remaining attempts exposed Ayaan to capture. Longest cover wait was 9.07 seconds on Easy. These scripted inputs sample timing, not player success rates.
+- **Rate probes.** Slot 21 through both releases to the chair passed 24 combinations of three modes and 24/30/45/60/72/90/120/144 Hz. At the same rates, 72 slot 22 scenarios passed across one press then timeout, rescue then stopping, and rescue then running to safety.
+- **Regression** passed in separate fresh Play sessions. Check The Broken Promise covered the house, letter, song cues, credits and replay. Check and record opening passed 73 touch checks, all ten levels, checkpoints, completion, settings and escape.
+- **Visual evidence.** Local gallery at `Builds/v27-Rescue-06/Review.html` with 28 selected Play Mode captures and earlier comparisons where available. Inspected the hands, chair fall, grab and capture layers, fire door approach, strike, stairs and reception. These are sampled 2D poses and a projected door swing. No physical phone, continuous motion or audio mix sign-off.
+- **Console** was clear at the final check. A script-only compilation initially missed the new RescueArchitecture file. A full asset refresh imported the file and generated its metadata. The MCP reconnect and Visual Studio UDP 56510 warnings recurred during reload.
+
+## v27 Batch 05 · Chapter 04 opening and duct
+
+- **Check The Rescue** passed in a fresh muted Editor session. The recorded path holds movement through a collapse, waits for Retry, checks the local vent restore in slot 19, then uses short moves through to the cabin. It continues through commands, sync miss, retry, pursuit and Lobby. The opening spacing test samples 40 seconds and checks for more than one world unit of separation.
+- **Check difficulty** passed Easy, Medium and Hard campaigns including the careful crossing, selection, migration, Continue, retry and dodge timing.
+- **Check and record opening** passed 73 touch checks, ten chapters, checkpoints, completion, settings and escape.
+- **Editor simulation** passed 24 combinations of Easy, Medium and Hard at 24/30/45/60/72/90/120/144 Hz. Holding either direction across the weak section broke it. Moving for 65% of each second reached the hatch. Opening patrol separation over 40 seconds rose from below 0.003 to at least 1.177 world units.
+- **Visual review** compared earlier captures with the signal, cabinet, climb, cover lift, crawl, failed crossing, pull-down, landing and dialogue. A first pass showed a folded-back elbow and the stress bar over Ayaan's face. After adjusting the reach and moving the warning to the upper left, both were clear in the sampled frames. Local gallery at `Builds/v27-Rescue-05/Review.html`. The duct briefly occludes the head during descent. Grip and leg contacts use approximate 2D joint targets. No continuous motion sign-off, physical Android test or audio mix review.
+- **Console** was clear of errors and warnings at the final check. During script reload the MCP WebSocket reconnect and Visual Studio UDP port 56510 warnings appeared.
+
+## v27 Batch 04 · stealth and noise on 27 December 2026
+
+Unity 6000.3.29f1, OvertimePrototype. Isolated review profiles and fresh Play sessions. Local gallery at `Builds/v27-Stealth-04/Review.html` contains 12 inspected frames from the security, Rescue and lobby routes.
+
+- **Office rules** passed at 24, 30, 60 and 120 Hz. Checks cover a moving search around the phone, return timing, unsafe crossings, both Hardware approaches, the physical gate key routes, backrest edges and open gaps.
+- **Security doors** passed during the first pass including timed panel, desk searches, keypad, gate investigation, unlock and cancellation. **The Rescue** passed the muted route through companion commands, missed sync, captures, retries, pursuit, farewell and lobby.
+- **Lobby escape** passed through the lift, storage trap, service corridor, garage, driving, run and recovery. Added checks for delayed departure after the crash, all five responding to the bell, a quiet storage crossing, staggered strikes, containment and settling. The separate in-memory storage check passed 36 combinations of three difficulties, three movement speeds and four rates (24/30/60/120 Hz).
+- The first Hard campaign run failed the bell check. Separated the witnessed office hide from the opaque sofa and checked the alarm again. Waiting 330 extra frames after the crash exposed a second problem when local patrols turned toward the exit. The group now faces the broken pane during the local patrol. Kept the extra wait and the original success criteria.
+- **Check difficulty** passed all three simulated campaigns, selection, migration, Continue, retry and dodge timing. **Walker attacks** passed 20 attacks with 620 jaw checks and maximum offset 0.000001.
+- **Check and record opening** passed 73 touch checks covering navigation through ten levels, checkpoints, completion, settings and escape. Local recording at `Builds/Opening-20261227-005426.mp4`. Unity returned to Edit Mode and the final Console query returned no errors or warnings.
+- Limitations include no physical Android playtest or continuous audiovisual review. The shutter uses the existing impact sound. Earlier reloads reported Unity messaging on UDP 56510 and MCP WebSocket initialization warnings.
+
+## v27 Batch 03 · Levels 01–03 on 27 December 2026
+
+Unity 6000.3.29f1, OvertimePrototype. Fresh Play sessions for the menu reviews. No Android device run or full manual playthrough.
+
+- Office rules passed at 24, 30, 60 and 120 Hz including the existing unsafe crossings and both routes through Hardware. An additional in-memory Editor simulation passed 24 four-desk routes across Easy, Medium and Hard at those rates with and without the Hardware call.
+- Check security doors passed wiring, simulated input, supervisor register, desk searches, keypad, pursuit, catch, retry, physical key, cancellation and gate escape. The first run exposed initialization before OfficeDoor.Awake. Fixed the original sprite capture and retested. Reviewing the first rotated key showed a gap on the scaled panel. Composing the transform in panel coordinates fixed it in the insertion, turning and release frames.
+- Check Walker attacks passed 20 attacks and 619 jaw checks with maximum offset 0.000001. Check difficulty passed selection, migration, Continue, retry, campaign checks and dodge timing. Check and record opening passed 73 touch checks across ten levels, checkpoints, completion, settings and escape.
+- Local evidence in `Builds/v27-Office-03/Review.html` with 28 PNGs in the same folder. Inspected distinct exits, Records guidance, the concealed service desk pose, foreground pass and key contact samples. A passing Walker can briefly occlude the hidden player. Sampled stills do not establish continuous animation quality.
+- Returned to Edit Mode. Final Console query returned no errors or warnings. Earlier script reloads showed MCP WebSocket initialization and UDP 56510 messaging warnings.
+
+## v27 Batch 02 · opening on 27 December 2026
+
+- **Check workday frames** passed through 3,968 simulated frames and 16 stages including night phone states, first distraction and leaving cover. Checked both hand targets against the keyboard at six-frame intervals during the work passage. Fixed a review-only object comparison in the phone assertion and repeated the run. Current and furthest player checkpoints stayed unchanged.
+- Reviewed sampled sit, turn, typing, sleep, wake and phone frames. Moved the shared family photo back from the mouse in the cover view and repeated the capture. Local evidence includes 149 PNGs in `Builds/v27-Opening-02/Frames` and 36 v26 comparisons in `Builds/v27-Opening-02/Compare.html`.
+- Office checks passed at 24, 30, 60 and 120 Hz. **Check and record opening** passed in fresh Play with simulated navigation and checkpoint checks. Short recording saved locally as `Builds/Opening-20261227-002958.mp4`. This does not cover full manual chapter playthroughs.
+- Editor returned to Edit Mode with no warnings or errors in the final Console query. Earlier reloads reported MCP WebSocket initialization and UDP port 56510 warnings. No Android device test or continuous workday audiovisual review. The long native encoder remains unverified after the Batch 01 crash.
+
+## v27 Batch 01 · v26 baseline on 26 December 2026
+
+See [comparison shots and next steps](V27_BASELINE.md). Unity 6000.3.29f1 on Windows, OvertimePrototype, unchanged v26 runtime. The following are new Editor results. The automated route skips or accelerates sections.
+
+| Check | Outcome |
+| --- | --- |
+| Check and record opening | PASS. 73 simulated touch checks, ten chapters, save protection, settings and completion reload. Six-second recording with peak 0.377 at `Builds/Opening-20261226-234503.mp4`. |
+| Check The Rescue | PASS. Input, missed sync, capture, retry, shutter, farewell and lobby. A single accepted PUSH followed by inactivity timed out. A separate Medium simulation from 22 at 24/30/60/90/120 Hz stayed grabbed through four presses and released at five with approximately 0.3 s spacing. |
+| Check difficulty | PASS. Hard, Easy and Medium campaign traversals, 24 playable slot loads per mode, completion 25, missing/invalid difficulty fallback, cancellation, Continue, retry and dodge timing. |
+| Check The Run Home | PASS. Muted route, 24/30/60/90/120 Hz rules, input, pause, capture and retry. |
+| Check The Broken Promise | PASS. Muted house, letter before reveal, cue timings, six accents, credits, replay, selection, restart and touch. No real-time song playback sign-off. |
+| Check lobby escape | PASS. Lobby, elevator, Detour, garage, driving, running and checkpoint recovery. Garage and driving were covered here rather than by standalone menu checks. |
+| Record Scene 02 touch review | INTERRUPTED. Editor crashed in the native video encoder at WorkdayReview.cs line 180 during AddFrame. 36 Day frames retained. Treat The-Overtime-20261226-234925.mp4 as incomplete. The final touch distraction and real-save comparison did not run to confirmation. Do not infer an Android gameplay crash. |
+| OfficeChecks.Verify after recovery | PASS at 24/30/60/120 Hz. |
+| Check security doors | PASS. Wiring, touch, desk searches, keypad, pursuit, capture, retry, service gate, cancellation and escape. AccessTurning is one sample. Key drift across frames remains unverified. |
+| Check Walker attacks | PASS. 20 attacks, 619 jaw checks, maximum offset 0.000001. |
+
+Archived 265 fresh PNGs and a SHA-256 manifest under local `Builds/v26-Baseline-01/`. Selected frames inspected across the campaign. Earlier images are separate in Previous. The crash log and pre-restart scene backup are local only. Reopened the project and reconnected MCP. After the final stop OvertimePrototype reported clean and the Console returned zero errors and warnings. This is a post-restart observation. Full manual playthrough, continuous motion, real device input, upgrade and performance remain open. Use short frame captures for the workday follow-up.
+
+## v26 · Local Android build
+
+Unity Android job `build-60616a4d4c` succeeded with zero errors and warnings. The ARM64 APK is 342,170,164 bytes. SHA-256 is `B16B59C263FF3EFE3C03850BACA6057706500BC5C7EB24531D3C4B24FA014B7A`. apksigner verified both v25 and v26 with the same certificate. aapt confirmed `com.deadbolt.clockout`, minimum API 25 and version code 26. Installation and save retention on a phone are untested.
+
+## Post-v25 · Local playtest follow-up
+
+Human playthrough coverage and outstanding issues are in [the partial review](PLAYTEST_FOLLOWUP.md). The results below are Unity 6000.3.29f1 Editor checks in OvertimePrototype. These checks preceded the local v26 build.
+
+- Office rules passed at 24, 30, 60 and 120 Hz. The first recess adjustment missed a witnessed bite at 24 Hz by 0.1304 units. Returning to the shared floor during the grab passed 20 attacks and 619 contact checks with a maximum error of 0.000001. No thresholds changed.
+- Security doors passed wiring, four desks, touch, keypad, patrol, retry and gate checks. The Rescue passed the muted route through the lobby with a missed signal, capture, retries and paired controls.
+- The Road Home passed threshold, rider, release, stall, impacts, retries, four routes and scripted collision checks. Extended the roadside test to verify a straight approach without reversal.
+- The Run Home passed at 24/30/60/90/120 Hz including swipes, buttons, keys and retries. The Broken Promise passed rooms, stairs, letter, six accent inputs, score cues, credits, replay and touch.
+- Check and record opening passed 73 simulated touch checks, ten chapters, checkpoint restoration and completion. Added a check for the difference between chapter 04 fresh entry and checkpoint 19 death retry. Recording under local Builds/Opening-20261226-201947.mp4 covers the opening only.
+- Inspected local desk day/night frames, service gate, cover, switch, windshield, run, gate and ending captures in Library/ArtReview. The first landing cutaway exposed a rectangular doorway edge. Reframed the insert and inspected the corrected callback. One Unity MCP websocket warning occurred during a domain reload. The subsequent check sessions returned no console warnings or errors.
+- No physical device, full audio or continuous manual campaign review. These tests do not establish smoothness on the streamed device.
+
 ## Post-v24 · Untimed letter
 
 Check The Broken Promise passed in Unity Play Mode. Tested the first-page Skip input mapping with virtual touch, immediate skip in the simulated route, immediate final-page Continue, pause, 32 seconds of idle reading without automatic dismissal, score cues and credits. Visually checked first and last pages. No physical Android test.

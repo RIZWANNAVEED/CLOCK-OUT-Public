@@ -1,5 +1,9 @@
 # CLOCK OUT • Known issues
 
+**[v29](PROJECT_STATUS.md)**
+
+Confirm the v29 mix on phone speakers and headphones. Editor playback checks cannot establish perceived loudness, device frame pacing or update compatibility on every handset.
+
 ## v21 · The Broken Promise
 
 Device upgrade and frame rate remain untested. The house uses staged 2D poses and cinematic stills. The attack uses a distant silhouette and caption. The letter is typeset. The original three-person family photo is retained in memories and a four-person portrait appears at the bedside.
@@ -8,35 +12,35 @@ Device upgrade and frame rate remain untested. The house uses staged 2D poses an
 
 The Rescue uses authored cover spans on a single walkable rail and fixed restart poses. A button press before reaching the lever can order Sana to wait away from it. Recall her with Follow and move nearer. Character expressions rely on posture, head direction and the available profile artwork. Contact with hands, the cabinet, grille and steps is approximate. The door, switch and metal sounds reuse the Workday library. Dedicated voice and mechanism recordings remain outstanding. Validate mobile ergonomics, save migration, GPU load and memory on real hardware.
 
-## Level 08 • The Run Home
+## Chapter 09 · The Run Home · v27 Batch 11
 
-* Physical Android validation is pending. Simulated touches in a 1920 × 840 Editor Game View do not establish device performance, thermal behaviour, screen cutout fit or input latency.
-* Street panoramas recur along the 620 m route. The rig uses authored joint poses, lane offsets and depth sorting. Precise hand contact with individual bars and the damaged door is approximate. The memory with the children is new reference-based artwork.
-* The original checkout ended at the tree. No earlier Level 08 checkpoint data or authored phone interaction was present for comparison. The new wreck interaction uses a thrown phone alarm and four pushes against the door.
+* Android performance, latency, thermal behaviour, cutouts and one-handed use remain unverified. The tap tests assume the second press within 0.72 seconds. Check comfort on a phone before tightening the timing.
+* The 3D runner transitions to the existing side-view skeleton for the gate and house approach. Wall and window contacts use authored poses and projected hand and foot targets. The gate shot hides the landing behind the brick wall before Ayaan becomes visible behind the bars. There are four attackers at the wreck using two source rigs. Shopfronts and street faces can repeat.
+* The checkpoint still reads Society gate. The wall and gate are parts of that entrance. The earlier iron-bar climb images are historical.
 
-## Current Editor revision after v17
+## Historical Editor review after v17
 
 - Editor automation and 1920 × 840 visual review passed. Physical touchscreen feel, frame rate, timing difficulty for a first-time player and other aspect ratios still need review. The existing APK retains the old sequence.
 - The windshield uses four layered photographic cutouts with timed contact and release motion. Street runners use the existing Walker frames. The tree collision is scripted and the aftermath remains an illustrated insert. Dedicated engine and braking audio remains outstanding.
 
-## v17 • The Road Home
+## The Road Home · v27 Batch 10
 
 - **P1 validation gap.** No phone appeared in ADB. Android frame pacing, memory, thermal behavior, touch reach, real save migration and display cutouts need hardware evidence. The automated driver verifies reachable paths, leaving human reaction time and difficulty ungraded.
-- **P2 presentation.** The world mixes 3D road geometry with textured cutouts. Close side views can reveal flat traffic, repeated shopfronts, side-window contact over the windshield edge and static mirror imagery. The hands rotate as one layer with the wheel. The crash uses an interior impact and an illustrated aftermath. There is no simulated vehicle-body deformation.
-- **P2 sound.** Existing breath, glass, impact, knock and growl clips supply cues. Engine revs, tyres and mechanical braking need dedicated recordings. Independent muted comprehension remains untested.
+- **P2 presentation.** The street and hood use the same four character appearances. Repetition remains possible in groups. The world mixes 3D road geometry with textured cutouts. Close side views can reveal flat traffic, repeated shopfronts, side-window contact over the windshield edge and static mirror imagery. The hands rotate as one layer with the wheel. The crash uses an interior impact and an illustrated aftermath. There is no simulated vehicle-body deformation.
+- **P2 sound.** A short synthesized tyre slip accompanies braking before the strike. Existing breath, glass, impact, knock and growl clips supply the other cues. Dedicated vehicle recordings and an on-device mix pass remain open. Independent muted comprehension remains untested.
 - **P3 polish.** Review the existing car badge and small baked sign lettering before public distribution. The scripted collision uses a constrained path. Driving physics are tuned for a short avoidance level.
 
-## v16 • The Last Exit
+## The Last Exit · v27 Batch 09
 
 - No ADB device was attached. Physical touch ergonomics, cutouts, frame pacing, thermal behaviour, speaker balance and upgrading an actual v15 save remain unverified.
 - Garage cover and contact use two horizontal lanes and authored spans. The security booth is protected while the puzzle is open. Walkers approach and remain active outside. Retries restore checkpoint presets, including a safe accessory configuration after the ignition puzzle. Individual switch choices and partial slider positions are not persisted across deaths.
 - The side-view door and window contact are procedural. The dashboard and road use still artwork with live UI, camera and light effects. The cabin artwork includes a recognizable steering-wheel badge. Review branding, repeated vehicles, hand contact and head clearance for release.
-- Dedicated starter, idle, gate motor and acceleration recordings could not be saved into the project. The build uses existing cues and visual captions. A new-player muted readability review remains open.
+- The garage uses synthesized starter, idle and impact effects, with pitch following the drive-out. The gate uses the existing motor cue. Phone speaker balance, player recognition of the wheel trim and first-time understanding of the owner card puzzle need a device review.
 
-## v15 • The Detour
+## The Detour · v27 Batch 08
 
 - The shutter boundaries use BoxCollider2D components paired with explicit lane checks for scripted motion. Storage is a background lane. The main path stays clear. Checkpoints restore designed starting positions, not frame-by-frame snapshots.
-- The floor reuses existing office plates, the lobby reception sign and sound cues. The shelter and glass visuals need a device review. Dark glass fragments and the meter may be hard to read on a dim screen.
+- The workshop and storage enclosure reuse office and utility art. Check the reflective glass, grille motion, sound levels and the four calibration buttons on a dim phone display. The guard stays active during service. Test a quiet approach and a noisy one.
 - Rizwan tested v15 on mobile. Independent first-time player testing and device performance measurements remain open. Test old saves, different safe areas, interruptions, PA clarity and terminal-to-lift timing. The automated run uses simulated touches and direct commands.
 
 ## v13 • Scope and limitations
@@ -49,7 +53,7 @@ The Rescue uses authored cover spans on a single walkable rail and fixed restart
 
 ## Lobby Escape
 
-The Sound bell could not be saved locally. The current build uses Workday/Siren in the 18-second window. Wheel, click, metal and key effects reuse existing clips. Audio mix and physical device timing need review. The side room is a doorway on the main lane. Cart and hands use layered sprites and approximate contact. The glass and fallen items use scripted motion. The reception approach uses a separate depth lane until the crash. The alarm can be rewound after ringing expires.
+The Sound bell could not be saved locally. The current build uses Workday/Siren in the 18-second window. Wheel, click, metal and key effects reuse existing clips. Audio mix and physical device timing need review. The side room is a doorway on the main lane. The trolley and hand contact use layered sprites and a two-joint reach. Glass and fallen items use scripted motion. Ayaan and the casters stay on the near floor. The five active Walkers approach through gaps in the sofa backs. The painted crowd on the staircase is still part of the background. The alarm can be rewound after ringing expires.
 
 ## Power Failure limitations
 

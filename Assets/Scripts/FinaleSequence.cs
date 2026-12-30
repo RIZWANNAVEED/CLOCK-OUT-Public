@@ -50,6 +50,7 @@ namespace ClockOut
         float lastFoot;
         void BeginFinale(int checkpoint)
         {
+            ApplyQueuedDifficulty();
             ReleaseHome();ReleaseRescue();ReleaseRoad();ReleaseFinale();
             hud.SetVisible(false);sound.EndTitle();
             Finale=new FinaleRun(checkpoint);
@@ -132,14 +133,18 @@ namespace ClockOut
             {
                 bool At(float sec)=>age<sec && r.Age>=sec;
                 AudioClip clip=null;
-                if(r.State==Beat.TryLatch && At(.83f) || r.Crossing && At(r.Age-r.DoorTime+.51f))clip=latch;
+                if(r.State==Beat.Enter && At(FinaleRun.PorchContact) ||
+                   r.State==Beat.TryLatch && At(.83f) || r.Crossing && At(r.Age-r.DoorTime+.51f))clip=latch;
                 if(r.State==Beat.Knock && (At(1.45f)||At(2.84f)||At(5.11f)) ||
                    r.State==Beat.Blocked && (At(3.27f)||At(3.99f)||At(5.72f)))clip=knock;
                 if(r.State==Beat.Push && stroke>r.Duration*.54f && r.Stroke<=r.Duration*.54f)
                     clip=r.Attempts<3?latch:r.Attempts==3?knock:impact;
                 if(clip)houseAudio.PlayOneShot(clip,.47f);
                 float phase=r.State==Beat.Climb?r.StairIndex:r.Stride*2;
-                if(Mathf.Floor(lastFoot)!=Mathf.Floor(phase) && Mathf.Abs(r.Speed)>.1f)sound.DayStep(houseAudio);
+                bool land=r.State==Beat.Enter
+                    ?At(.35f)||At(.73f)||At(1.05f)||At(1.46f)||At(2.47f)||At(2.94f)
+                    :Mathf.Floor(lastFoot)!=Mathf.Floor(phase) && Mathf.Abs(r.Speed)>.1f;
+                if(land)sound.DayStep(houseAudio);
                 lastFoot=phase;
             }
             houseStage.Render(r,dt);

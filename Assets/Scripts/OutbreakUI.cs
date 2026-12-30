@@ -80,7 +80,18 @@ namespace ClockOut
                 Block(battery,"Empty",2,2,28,11,new Color32(13,23,28,255),2);
                 Block(battery,"Remaining charge",3,3,3,9,HeartRed,1);
                 foreach(var item in phone.GetComponentsInChildren<Text>(true))
-                    if(item.text=="5G"){item.text="3%";item.color=HeartRed;item.fontSize=23;}
+                    if(item.text=="5G")
+                    {
+                        item.text="10%";
+                        item.color=HeartRed;
+                        item.fontSize=21;
+                        item.rectTransform.anchoredPosition+=Vector2.left*7;
+                        for(int i=0;i<phone.childCount;i++)
+                        {
+                            var icon=(RectTransform)phone.GetChild(i);
+                            if(icon.name=="Signal")icon.anchoredPosition+=Vector2.left*12;
+                        }
+                    }
                 interlude.alpha=0;
             }
             Rect a=Screen.safeArea;
@@ -124,7 +135,7 @@ namespace ClockOut
                 callView.gameObject.SetActive(!emergency && c>=3);
                 broadcast.gameObject.SetActive(emergency);
                 bool lost=c>=6.38f && c<8.51f || c>=11.99f && t<plan.outside;
-                callState.text=lost?"Call Failed":t>=plan.outside?"Contacts":"Calling...";
+                callState.text=lost?"Call Failed":t>=plan.outside?"Wife":"Calling...";
                 callState.color=lost?new Color32(255,123,110,255):Paper;
                 callContact.text=lost?"Unable to connect.":t>=plan.outside?"Recent calls":"Wife";
             }

@@ -86,7 +86,7 @@ namespace ClockOut
                 if(f.phase.ReadValue()!=UnityEngine.InputSystem.TouchPhase.Canceled &&
                     Abs(delta.x)>76 && Abs(delta.x)>1.35f*Abs(delta.y))
                 {
-                    input.left|=delta.x<0;input.right|=delta.x>0;
+                    input.left|=delta.x<0;input.right|=delta.x>0;input.swipe=true;
                     swipeId=-1;
                 }
                 if(f.press.wasReleasedThisFrame)swipeId=-1;
@@ -129,7 +129,7 @@ namespace ClockOut
         {
             int n=climb?HomeRun.ClimbTaps:HomeRun.EscapeTaps;
             Fill(new Rect(459,23,522,104),Ink,9);
-            Text(new Rect(468,24,504,61),climb?"CLIMB THE SECURITY GATE":"BREAK FREE!",30,Color.white);
+            Text(new Rect(468,24,504,61),climb?"CLIMB THE WALL":"BREAK FREE!",30,Color.white);
             for(int i=0;i<n;i++)Fill(new Rect(491+460f/n*i,87,460f/n-4,12),i<r.Count?Gold:new Color(.24f,.28f,.29f),2);
             Fill(new Rect(460,120,520*Clamp01(1-r.Age/r.Deadline),6),Red);
             Key(4,climb?"CLIMB   /   UP":"BREAK FREE",true);
@@ -147,30 +147,50 @@ namespace ClockOut
             Fill(new Rect(47,77,312,11),new Color(.18f,.23f,.25f),3);
             Fill(new Rect(47,77,312*r.Energy*.01f,11),effort,3);
             Fill(new Rect(47,100,312*(1-r.Lead/6),5),Red,2);
-            Key(0,"◀");Key(1,"▶");
-            if(r.HasNext && r.Gap<Tuning.Warning)
+            if(r.ObstacleHits>0)
+                Text(new Rect(25,126,190,38),r.ObstacleHits==1?"HITS  1 / 3":"HITS  2 / 3",22,Red);
+            if(!r.Turning)
+            {
+                Key(0,r.Primed<0?"◀   1/2":"◀",r.Primed<0);
+                Key(1,r.Primed>0?"1/2   ▶":"▶",r.Primed>0);
+            }
+            if(r.Turning)
+            {
+                Fill(new Rect(513,25,414,58),Ink,8);
+                Text(new Rect(513,25,414,58),"SOCIETY ENTRANCE    ▶",25,Ice);
+            }
+            else if(r.Metres<8 || r.Metres<30 && r.Gap>=r.Warning)
+            {
+                Fill(new Rect(467,25,506,56),Ink,8);
+                Text(new Rect(472,25,496,56),"TAP TWICE OR SWIPE PER LANE",25,Ice);
+            }
+            if(r.HasNext && r.Gap<r.Warning && r.Metres>=8)
             {
                 var h=r.Next;
                 bool clear=!h.Occupies(r.Lane);
                 int exit=h.Exit(r.Lane);
-                string prompt=clear?"HOLD YOUR LANE":
-                    !h.Pair && h.lane==0?"DODGE LEFT OR RIGHT":exit<r.Lane?
-                    (r.Lane-exit>1?"LEFT TWICE":"DODGE LEFT"):(exit-r.Lane>1?"RIGHT TWICE":"DODGE RIGHT");
+                int d=exit-r.Lane;
+                bool either=!h.Pair && h.lane==0;
+                bool started=r.Primed!=0 && (either || r.Primed==Sign(d));
+                string prompt=clear?(h.Hits(r.Depth)?"CHANGING LANE":"HOLD YOUR LANE"):either && !started?"DOUBLE TAP LEFT OR RIGHT":
+                    (either?r.Primed<0:d<0)?
+                    (d<-1?(started?"3 TAPS LEFT":"4 TAPS LEFT"):started?"TAP LEFT AGAIN":"2 TAPS LEFT"):
+                    (d>1?(started?"3 TAPS RIGHT":"4 TAPS RIGHT"):started?"TAP RIGHT AGAIN":"2 TAPS RIGHT");
                 Color cue=clear?Ice:r.Gap<4?Red:Gold;
-                Fill(new Rect(535,24,370,93),Ink,9);
-                Text(new Rect(535,29,370,48),prompt,26,cue);
+                Fill(new Rect(487,24,466,93),Ink,9);
+                Text(new Rect(487,29,466,48),prompt,26,cue);
                 for(int lane=-1;lane<=1;lane++){
                     float x=720+lane*94;
                     Fill(new Rect(x-42,83,84,7),h.Occupies(lane)?Red:Ice,2);
                 }
                 Fill(new Rect(713+94*r.Depth,79,14,15),Color.white,5);
-                Fill(new Rect(536,111,368*Clamp01(r.Gap/Tuning.Warning),5),cue,2);
+                Fill(new Rect(488,111,464*Clamp01(r.Gap/r.Warning),5),cue,2);
             }
             if(r.Stumble>.03f)Voice("[Impact • They're gaining on me!]",Min(1,r.Stumble*3));
             else if(r.Metres<16)Voice("I have to get home.");
             else if(r.Lead<2)Voice("[Infected closing in]");
             else if(r.Energy<28 && r.Recovering)Voice("Just keep breathing.");
-            if(metres<5)Fade(1-metres*.21f);
+            if(r.Turning)Fade(SmoothStep(0,1,InverseLerp(1.34f,0,HomeRun.Length-r.Metres)));
         }
         void WreckShot(HomeRun r,bool reduced)
         {
@@ -255,8 +275,8 @@ namespace ClockOut
                 case Beat.Memory:Recall(r);break;
                 case Beat.Grab:Effort(r,false);break;
                 case Beat.Gate:
-                    Heading("CLIMB THE SECURITY GATE");
-                    Voice(a<2.5f?"No... The gate's locked.":"I'm so close. I have to climb over it.");
+                    Heading("CLIMB THE WALL");
+                    Voice(a<2.5f?"No... The gate's locked.":"I'm so close. I'll climb the wall.");
                     Fade(1-a*2);break;
                 case Beat.Climb:Effort(r,true);break;
                 case Beat.Vault:
@@ -265,7 +285,7 @@ namespace ClockOut
                 case Beat.Walk:
                     Heading("REACH YOUR HOME",333);
                     Key(0,"◀");Key(1,"▶");
-                    if(r.WalkX<3)Voice("Hold RIGHT to walk.");
+                    if(r.WalkX<3)Voice("Hold RIGHT to run.");
                     else if(r.WalkX>19 && r.WalkX<24.5f)Voice("I'm finally here.");
                     else if(r.WalkX>14 && r.WalkX<=19)Voice("That's my house.");
                     Fade(1-a*1.6f);break;

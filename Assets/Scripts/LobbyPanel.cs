@@ -23,7 +23,7 @@ namespace ClockOut
                 Fill(new Rect(82,163,592,411),ink,6);
                 if(g.DrawerKey)Item(DrawerHit,2);
                 Item(new Rect(84,115+323*g.Lift,588,510-261*g.Lift),3);
-                TextAt(new Rect(30,643,696,65),g.DrawerKey?"Take the emergency key":"Pull open the drawer",28,paper);
+                TextAt(new Rect(30,643,696,65),g.DrawerKey?"Set the key on the counter   /   Tap or E":"Pull open the drawer",28,paper);
                 return;
             }
             GUI.DrawTextureWithTexCoords(new Rect(161,94,434,434),kit4,UV(4));

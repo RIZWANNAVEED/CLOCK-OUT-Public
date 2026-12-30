@@ -67,7 +67,19 @@ namespace ClockOut
         public const float Extra=4.6f;
         public int DeskIndex=>Mathf.Clamp(Mathf.RoundToInt((Player+5.46f)/4.51f),0,3);
         public static float Station(int i)=>-5.46f+i*4.51f;
-        public readonly AccessCircuit Circuit=Tuning.Wiring();
+        public AccessCircuit Circuit {get;private set;}=Tuning.Wiring();
+        internal void RetuneUnstarted(float seconds,int presses)
+        {
+            if(Engineering && TimeLeft<0)
+            {
+                Circuit=Tuning.Wiring();
+                Limit=seconds*Tuning.TimeBudget;
+            }
+            // A fault makes the board accessible. After that its state belongs to the player.
+            if(InLiftArea && Floor==null && Parking==null && Phase==LiftPhase.Landing &&
+                Relays.Changes==0 && !Relays.Solved)Relays=new RelayBoard(false);
+            if(Lobby && Pushes==0 && !Broken)RequiredPushes=Tuning.Trolley(presses);
+        }
         public readonly ShiftProfile File;
         public float TimeLeft {get;private set;}=-1;
         public float Limit=35*Tuning.TimeBudget;
@@ -80,6 +92,7 @@ namespace ClockOut
         public int Failures {get;private set;}
         public string Digits {get;private set;}="";
         public bool Searched {get;private set;}
+        public bool RegisterRead {get;private set;}
         float startX, anchor;
         bool raised;
         public void Close()
@@ -131,6 +144,7 @@ namespace ClockOut
             if(Panel==View.Desk || Panel==View.Furniture || Panel==View.Reception)
             {
                 Lift=Mathf.MoveTowards(Lift,raised?1:0,dt*2.6f);
+                if(Records && Panel==View.Desk && Lift>.9f && DeskIndex==0)RegisterRead=true;
                 if(Records && Panel==View.Desk && Lift>.9f && DeskIndex==File.slip && !File.found){File.found=true;File.Save();}
             }
             if(Timed)

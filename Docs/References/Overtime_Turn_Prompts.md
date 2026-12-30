@@ -1,5 +1,9 @@
 # Overtime v4 artwork sources
 
+**[v29](../PROJECT_STATUS.md)**
+
+Historical reference. Keep the original brief with its milestone. Use the current handoff for the Android build, booth scale and audio changes.
+
 These three assets were generated for the office prototype using the built-in image generation tool. The two transparent sheets supply individual joints for the Unity rigs. The records corridor is a background for the escape shot. The images here are source art. The v4 Play mode captures are linked from [Visual design](../VISUAL_DESIGN.md).
 
 ## Turn views

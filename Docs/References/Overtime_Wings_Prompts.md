@@ -1,5 +1,9 @@
 # Overtime v7 office artwork
 
+**[v29](../PROJECT_STATUS.md)**
+
+Historical reference. Keep the original brief with its milestone. Use the current handoff for the Android build, booth scale and audio changes.
+
 The built-in image generation tool produced three original source sheets for CLOCK OUT. The full game views and the animation studies in [visual design](../VISUAL_DESIGN.md) come from Unity. The first two sheets contain scenery.
 
 ## Second Walker

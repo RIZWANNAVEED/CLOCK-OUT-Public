@@ -96,7 +96,9 @@ namespace ClockOut
             check.SetActive(complete);
             objective.alpha=Held?0:complete?Ease(age,9.2f,9.43f)*(1-Ease(age,10.23f,10.52f)):
                 Playing?Ease(age,.05f,.44f):0;
-            kicker.text=complete?"OBJECTIVE COMPLETE":age<3.6f?"NEW OBJECTIVE    /    9:35 AM":"12F    /    ENGINEERING    •    9:35 AM";
+            kicker.text=complete?"OBJECTIVE COMPLETE":visit?
+                (age<3.6f?"NEW OBJECTIVE    /    9:35 AM":"12F    /    ENGINEERING    •    9:35 AM"):
+                (age<3.6f?"NEW OBJECTIVE    /    9:40 AM":"12F    /    ENGINEERING    •    9:40 AM");
             line.rectTransform.anchoredPosition=new Vector2(complete?84:27,-44);
             line.text=complete?"Talk to your boss.":visit?"Talk to your boss about taking tomorrow off.":"Return to your desk.";
             marker.gameObject.SetActive(Playing && !Held);
