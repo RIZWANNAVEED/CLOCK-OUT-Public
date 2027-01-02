@@ -15,8 +15,15 @@ namespace ClockOut.Editor
         [MenuItem("CLOCK OUT/Check office rules")]
         public static void Verify()
         {
-            foreach (int rate in new[] { 24, 30, 60, 120 }) VerifyAt(rate);
-            Debug.Log("Office checks passed at 24, 30, 60 and 120 Hz.");
+            // The assertions below use the authored Medium sight and phone durations.
+            var previous=Difficulty.Mode;
+            try
+            {
+                Difficulty.ReviewMode(GameDifficulty.Medium);
+                foreach (int rate in new[] { 24, 30, 60, 120 }) VerifyAt(rate);
+                Debug.Log("Office checks passed at 24, 30, 60 and 120 Hz.");
+            }
+            finally { Difficulty.ReviewMode(previous); }
         }
 
         static void VerifyAt(int rate)
@@ -168,6 +175,8 @@ namespace ClockOut.Editor
                 if (skip >= 0) continue;
                 WalkTo(game.ExitX-.94f);
                 Step(use:true);
+                Require(game.BoxInspected && !game.BoxOpen && !game.Timed, "Inspection started wiring");
+                Step(use:true);
                 AccessReview.Route(game);
                 Wait(.65f);
                 WalkTo(game.ExitX);
@@ -234,13 +243,21 @@ namespace ClockOut.Editor
                 for(int j=0;j<16*rate && Mathf.Min(game.Walker,game.Second.X)<game.Player+1.3f;j++)Step();
                 Require(game.Hidden && game.Outcome==Result.Playing,"Backtrack "+i);
                 Step(use:true);Wait(.6f);
-                WalkTo(Station(i-1));game.Inspect();game.Examine();Wait(.55f);
-                Require(game.KeyVisible && !game.HasKey,"Visual discovery "+i);
+                game.Inspect();game.Examine();Wait(.55f);
+                game.TryOpenBox();game.TakeKey();
+                Require(game.LockboxSeen && !game.LockboxOpen && !game.HasKey,"Locked box "+i);
+                game.Close();
+                WalkTo(Station(game.BoxKeyDesk));game.Inspect();game.Examine();Wait(.55f);
+                Require(game.BoxKeyVisible && !game.HasKey,"Visual discovery "+i);
                 game.TakeKey();
                 Step(use:true);Wait(.6f);Step(call:true);
                 for(int j=0;j<18*rate && (!game.SafeToLeave || game.Ringing);j++)Step();
-                Require(game.SafeToLeave && game.Hidden && game.HasKey,"Key route "+i);
+                Require(game.SafeToLeave && game.Hidden && game.HasBoxKey && !game.HasKey,"Key route "+i);
                 Step(use:true);Wait(.6f);
+                WalkTo(Station(Supervisor));game.Inspect();game.Examine();Wait(.55f);
+                game.TryOpenBox();
+                Require(game.KeyVisible && !game.HasBoxKey && !game.HasKey,"Open box "+i);
+                game.TakeKey();
                 WalkTo(game.ExitX);Step(use:true);Wait(3.7f);
                 Require(game.GateOpen && !game.Departing,"Unlock "+i);
                 for(int j=0;j<rate && !game.Departing;j++)Step(1);

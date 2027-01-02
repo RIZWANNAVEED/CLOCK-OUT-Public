@@ -20,6 +20,7 @@ namespace ClockOut
         {
             if(Event.current.type==EventType.Repaint && Menu!=null && !Menu.Visible && access!=null)
             {
+                if(Crossing!=null){crossPanel.Draw(Crossing,crossStage);return;}
                 if(Finale!=null){finalePanel.Draw(Finale);return;}
                 if(Rescue!=null){rescuePanel.Draw(Rescue);return;}
                 if(Home!=null){homePanel.Draw(Home,profile.reduceFlashes);return;}
@@ -57,6 +58,7 @@ namespace ClockOut
         {
             get
             {
+                if(Crossing!=null)return Crossing.Resting;
                 if(Finale!=null)return true;
                 if(Home!=null)return Home.State is HomeRun.Beat.Blackout or HomeRun.Beat.Memory or
                     HomeRun.Beat.Wake or HomeRun.Beat.Wreck or HomeRun.Beat.Exit or HomeRun.Beat.Gate or HomeRun.Beat.Walk or HomeRun.Beat.Outside;
@@ -84,7 +86,8 @@ namespace ClockOut
             if(!queuedDifficulty || !CanRetune)return;
             ApplyQueuedDifficulty();
             if(Home!=null && Home.Metres>=HomeRun.Length)Home.Index=HomeRun.RowCount;
-            if(Finale==null && Home==null && Rescue==null)
+            if(Crossing!=null)Crossing.Retune();
+            else if(Finale==null && Home==null && Rescue==null)
                 Game.RetuneUnstarted(circuitSeconds,trolleyPresses);
         }
 
@@ -105,7 +108,11 @@ namespace ClockOut
 #endif
         }
 
-        public void SetHud(bool visible){hud.SetVisible(visible && Finale==null && Rescue==null && Home==null && Game.Panel==OfficeEncounter.View.Closed && (Game.Road==null || Game.Road.Done));
+        public void SetHud(bool visible){hud.SetVisible(visible && Crossing==null && Finale==null && Rescue==null && Home==null && Game.Panel==OfficeEncounter.View.Closed && (Game.Road==null || Game.Road.Done));
+            // A gesture belongs to one uninterrupted stretch of play, including Android suspension.
+            if(!visible)CancelHomeInput();
+            crossPanel?.Cancel();
+            crossStage?.Pause(!visible);
             if(driveFX){if(visible)driveFX.UnPause();else driveFX.Pause();}
             if(endingSong){if(visible)endingSong.UnPause();else endingSong.Pause();}
             if(houseAudio){if(visible)houseAudio.UnPause();else houseAudio.Pause();}
@@ -116,10 +123,13 @@ namespace ClockOut
 
         public void LoadCheckpoint(int index)
         {
+            if(!Campaign.Playable(index) && index!=Campaign.Finished)return;
+            ReleaseCrossing();
             queuedDifficulty=false;
             Difficulty.Use(profile.Mode);
             saving = true;
-            if(index>=Campaign.House){BeginFinale(index);return;}
+            if(Campaign.Crossing(index)){BeginCrossing(index);return;}
+            if(Campaign.Finale(index)){BeginFinale(index);return;}
             if(index>=19){BeginRescue(index);return;}
             if(index>=16){BeginHome(index);return;}
             if(index>=14)
@@ -170,7 +180,7 @@ namespace ClockOut
         void StartSection(OfficeEncounter.Area section, bool checkpoint,bool retryBox=false,int detour=0)
         {
             ApplyQueuedDifficulty();
-            ReleaseFinale();ReleaseRescue();ReleaseHome();
+            ReleaseCrossing();ReleaseFinale();ReleaseRescue();ReleaseHome();
             ReleaseRoad();
             Game = new OfficeEncounter(section, checkpoint,profile,retryBox){Limit=circuitSeconds*Tuning.TimeBudget,RequiredPushes=Tuning.Trolley(trolleyPresses)};
             if(detour>=11)Game.BeginParking(detour);
@@ -219,6 +229,19 @@ namespace ClockOut
             Enter(area);
         }
 #endif
+        void CancelHomeInput()
+        {
+            Home?.CancelTap();
+            homePanel?.CancelSwipe();
+        }
+        void OnApplicationFocus(bool focused)
+        {
+            if(!focused){CancelHomeInput();crossPanel?.Cancel();
+#if !UNITY_EDITOR
+                if(Crossing!=null)Menu.Pause();
+#endif
+            }
+        }
         void OnApplicationPause(bool paused)
         {
             if (paused && Menu != null) Menu.Pause();
@@ -232,6 +255,7 @@ namespace ClockOut
             if (Menu.Visible) { Menu.Update(); return; }
             if (Time.deltaTime <= 0) return;
             ApplyWhenSafe();
+            if(Crossing!=null){CrossFrame(Time.deltaTime,crossPanel.Read(Crossing));return;}
             if(Finale!=null){FinaleFrame(Time.deltaTime,finalePanel.Read(Finale));return;}
             if(Rescue!=null){RescueFrame(Time.deltaTime,rescuePanel.Read(Rescue));return;}
             if(Home!=null){HomeFrame(Time.deltaTime,homePanel.Read(Home));return;}
@@ -256,6 +280,7 @@ namespace ClockOut
 
         public void Advance(float dt, OfficeHud.Commands input)
         {
+            if(Crossing!=null){CrossFrame(dt,default);return;}
             if(Finale!=null){FinaleFrame(dt,default);return;}
             if(Rescue!=null){RescueFrame(dt,default);return;}
             if(Home!=null){HomeFrame(dt,default);return;}
@@ -274,8 +299,8 @@ namespace ClockOut
                 {
                     if(Game.Section==OfficeEncounter.Area.MeetingSuite)
                     {
-                        BeginRescue(19);
-                        // Rescue now owns the view. Do not redraw the outgoing black curtain.
+                        BeginCrossing(Campaign.Stairs);
+                        // No Way Down now owns the view. Do not redraw the outgoing black curtain.
                         return;
                     }
                     else Enter(Game.Section + 1);
@@ -298,6 +323,7 @@ namespace ClockOut
                 float x = Game.Player;
                 bool hadCheckpoint = Game.Checkpoint;
                 if(Game.Lobby && (input.Up || input.Inspect))Game.Push();
+                else if(input.Inspect && Game.NearBox)input.Use=true;
                 else if(input.Inspect)Game.Inspect();
                 if(input.ToggleDown)Game.ToggleLow();
                 Game.Tick(dt, input.Move, input.Run, input.Use, input.Call,input.Down || Game.LowMode,input.Basement,input.Push);
@@ -354,7 +380,7 @@ namespace ClockOut
         {
             if (runtime)
             {
-                ReleaseFinale();ReleaseRescue();ReleaseHome();
+                ReleaseCrossing();ReleaseFinale();ReleaseRescue();ReleaseHome();
                 ReleaseRoad();
                 Menu?.Dispose();
                 Menu = null;

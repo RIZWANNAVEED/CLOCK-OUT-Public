@@ -133,7 +133,7 @@ namespace ClockOut
             {
                 case Beat.Arrival:
                     Fade(.42f*InOut(a,4.5f));
-                    Centre("L E V E L    1 0",186,25,Gold,InOut(a,4.5f));
+                    Centre("L E V E L    1 1",186,25,Gold,InOut(a,4.5f));
                     Centre("THE BROKEN PROMISE",241,61,Paper,InOut(a,4.5f));break;
 
                 case Beat.Drawer:case Beat.KeyTaken:
@@ -202,7 +202,7 @@ namespace ClockOut
             {
                 Fill(new Rect(28,24,492,102),Ink,8);Fill(new Rect(28,24,5,102),Gold);
                 string place=r.State==Beat.Room?FinaleRun.Rooms[(int)r.Room]:r.Upstairs?"UPPER FLOOR":r.LeftWing?"LEFT HALL":"RIGHT HALL";
-                Text(new Rect(36,32,475,34),"10    /    "+place,21,Ice);
+                Text(new Rect(36,32,475,34),Campaign.Number(23)+"    /    "+place,21,Ice);
                 Text(new Rect(36,66,475,50),r.Objective,25,Paper);
                 if(r.State==Beat.Hall || r.State==Beat.Room)
                 {

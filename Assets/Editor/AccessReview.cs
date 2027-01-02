@@ -16,11 +16,39 @@ namespace ClockOut.Editor
         {
             if(!ok)throw new System.Exception(Status="FAILED "+label);
         }
+        // Find a solution independently of the definitions used by the player.
+        static int[][] Solve(AccessCircuit c)
+        {
+            var paths=new System.Collections.Generic.List<int>[c.Wires.Length];
+            var used=new bool[c.Width*c.Width];
+            used[c.Damage]=true;
+            for(int j=0;j<paths.Length;j++)paths[j]=new(){c.Ends[2*j]};
+            int nodes=0;
+            bool Visit(int pair,int cell)
+            {
+                if(++nodes>100000)return false;
+                if(cell==c.Ends[2*pair+1])return pair+1==paths.Length || Visit(pair+1,c.Ends[2*pair+2]);
+                used[cell]=true;
+                var path=paths[pair];
+                for(int next=0;next<used.Length;next++)
+                {
+                    if(used[next] || c.Terminal(next)>=0 && next!=c.Ends[2*pair+1])continue;
+                    if(Mathf.Abs(cell%c.Width-next%c.Width)+Mathf.Abs(cell/c.Width-next/c.Width)!=1)continue;
+                    path.Add(next);
+                    if(Visit(pair,next))return true;
+                    path.RemoveAt(path.Count-1);
+                }
+                used[cell]=false;
+                return false;
+            }
+            Check(Visit(0,c.Ends[0]),"Unsolvable board "+c.Width+" "+c.Damage);
+            return System.Array.ConvertAll(paths,p=>p.ToArray());
+        }
         public static void Route(OfficeEncounter g)
         {
             Check(g.Panel==View.Circuit,"Panel closed");
             var routes=Difficulty.Guided ? new[]{new[]{0,1,2,3,4},new[]{5,6,7,8,9},new[]{20,21,22,23,24}} :
-                Difficulty.Minimal ? new[]{new[]{0,5,10,15,20,21,22,23,24,19,14,9,4},new[]{1,6,11,16,17,18,13,8,3},new[]{2,7}} : Lines;
+                g.DoublePanel ? Solve(g.Circuit) : Lines;
             foreach(var line in routes)
             {
                 g.Circuit.Start(line[0]);
@@ -43,6 +71,7 @@ namespace ClockOut.Editor
         {
             Status="Starting";
             var wait=new WaitForEndOfFrame();
+            var previous=Difficulty.Mode;
             bool bg=Application.runInBackground;
             var settings=InputSystem.settings;
             var old=settings.backgroundBehavior;
@@ -84,6 +113,20 @@ namespace ClockOut.Editor
                 yield return Touch(x,y,Phase.Began);
                 yield return Touch(x,y,Phase.Ended);
             }
+            IEnumerator CabinetPress(string label)
+            {
+                var key=(RectTransform)GameObject.Find("Overtime HUD/Safe area/USE").transform;
+                Check(key.GetComponentInChildren<UnityEngine.UI.Text>().text==label,"expected "+label);
+                var point=key.TransformPoint(key.rect.center);
+                id++;
+                foreach(var phase in new[]{Phase.Began,Phase.Stationary,Phase.Ended})
+                {
+                    InputSystem.QueueStateEvent(device,new TouchState{touchId=id,position=point,phase=phase});
+                    yield return wait;
+                    if(r.Game.Panel==View.Closed)r.Advance(1f/60,r.ReadLobbyInput());
+                    else {r.ReadPanel();Step();}
+                }
+            }
             try
             {
                 var issued=new ShiftProfile();
@@ -94,6 +137,19 @@ namespace ClockOut.Editor
                     Check(issued.access>=1000&&issued.access<=9999,"four digits");
                 }
                 Check(desks==14 && codes.Count>1,"randomization");
+                for(int stage=0;stage<2;stage++)
+                for(int index=0;index<AccessCircuit.LayoutCount;index++)
+                for(int turn=0;turn<4;turn++)
+                {
+                    var board=AccessCircuit.HardBoard(stage,index,turn);
+                    for(int i=0;i<board.Width*board.Width;i++)Check(board.Cell(board.Center(i))==i,"touch mapping");
+                    foreach(var line in Solve(board))
+                    {
+                        board.Start(line[^1]);
+                        for(int j=line.Length-2;j>=0;j--)Check(board.Extend(line[j]),"reverse drag");
+                    }
+                    Check(board.Powered,"Hard orientation");
+                }
                 var c=new AccessCircuit();
                 c.Start(10);
                 Check(!c.Extend(15)&&!c.Extend(16)&&!c.Extend(5),"damage diagonal terminal");
@@ -111,11 +167,18 @@ namespace ClockOut.Editor
                 Check(r.Game.Locked,"early unlock");
                 yield return Shot("Locked");
                 Walk(r.Game.ExitX-.94f);
-                Step(use:true);
+                Check(!r.Game.BoxInspected && !r.Game.BoxOpen && GameObject.Find("Interlock lid").GetComponent<SpriteRenderer>().enabled,"closed cabinet");
+                yield return Shot("Inspect");
+                yield return CabinetPress("INSPECT");
                 var g=r.Game;
+                Wait(12);
+                Check(g.BoxInspected && !g.Timed && g.Panel==View.Closed && !g.BoxOpen,"inspect before open");
+                yield return Shot("Inspected");
+                yield return CabinetPress("OPEN");
                 Check(g.Timed,"Timer");
                 float start=g.Local.X;
-                Wait(12);
+                Wait(22);
+                Check(g.BoxOpen && !GameObject.Find("Interlock lid").GetComponent<SpriteRenderer>().enabled,"open cabinet");
                 yield return Shot("Board");
                 foreach(int cell in Lines[2])
                 {
@@ -219,17 +282,38 @@ namespace ClockOut.Editor
                     Check(g.Panel==View.Desk,"desk "+i);
                     float before=g.Walker;
                     yield return Tap(230,320);Wait(29);
-                    Check(g.Lift>.9f && g.KeyVisible==(i==0),"search "+i);
+                    Check(g.Lift>.9f && g.BoxKeyVisible==(i==0) && !g.KeyVisible,"search "+i);
+                    if(i==Supervisor)
+                    {
+                        Check(g.BoxVisible && !g.LockboxSeen && !g.ShowBoxThought,"papers only reveal box");
+                        yield return Shot("PlainBox");
+                        yield return Tap(250,376);
+                        Check(!g.HasKey && !g.LockboxOpen && g.LockboxSeen && !g.ShowBoxThought,"lock message first");
+                        yield return Shot("BoxLocked");
+                        Wait(45);yield return Tap(230,320);Wait(32);
+                        Check(g.ShowBoxThought && g.BoxVisible && !g.LockboxOpen,"thought follows, repeated tap keeps box visible");
+                    }
                     if(i==2)Check(before!=g.Walker || g.State==Guard.Search,"active AI");
                     yield return Shot("Search"+i);
                     if(i==0)yield return Tap(250,376);
                     else yield return Tap(675,58);
                 }
-                Check(g.HasKey && !g.SearchingKey && g.Locked,"manual pickup");
+                Check(g.HasBoxKey && !g.HasKey && g.SearchingKey && g.Locked,"small key only");
                 Step(use:true);Wait(35);Step(call:true);
                 for(int j=0;j<1100 && (!g.SafeToLeave||g.Ringing);j++)Step();
                 Check(g.SafeToLeave,"return distraction");
                 Step(use:true);Wait(35);
+                Walk(Station(Supervisor));Step(inspect:true);
+                yield return Tap(230,320);Wait(29);
+                yield return Shot("BoxReturn");
+                yield return Tap(250,376);
+                Check(!g.HasBoxKey && !g.HasKey && g.KeyVisible,"unlock separately");
+                yield return Shot("BoxOpen");
+                yield return Tap(675,58);
+                Step(inspect:true);yield return Tap(230,320);Wait(29);
+                Check(g.KeyVisible,"box stays unlocked");
+                yield return Tap(250,376);
+                Check(g.HasKey && !g.SearchingKey && g.Locked,"manual pickup");
                 Walk(g.ExitX);yield return Shot("Carrying");
                 Step(use:true);Wait(80);yield return Shot("Turning");
                 yield return Tap(675,58);
@@ -249,7 +333,7 @@ namespace ClockOut.Editor
                     Step(use:true);Wait(36);
                 }
                 g=r.Game;
-                Walk(g.ExitX-.94f);Step(use:true);
+                Walk(g.ExitX-.94f);Step(inspect:true);Step(use:true);
                 foreach(int cell in Lines[0])yield return Touch(143+114*(cell%5),197+114*(cell/5),cell==5?Phase.Began:Phase.Moved);
                 yield return Touch(599,311,Phase.Ended);
                 Check(g.Circuit.Complete(0),"drag");
@@ -268,11 +352,55 @@ namespace ClockOut.Editor
                 Check(g.Outcome==Result.Playing,"premature capture");
                 Wait(8);
                 Check(g.Outcome==Result.Caught && g.Panel==View.Closed,"timeout");
-                Wait(160);Step(retry:true);
-                Check(r.Game.NearBox && r.Game.Locked && r.Game.File.slip==site && r.Game.File.access==code,"retry");
-                Status="PASS. Wiring, touch, four desks, pad, pursuit, capture, retry, gate search, cancellation and escape";
+                Wait(160);Difficulty.ReviewMode(GameDifficulty.Hard);Step(retry:true);
+                Check(r.Game.NearBox && r.Game.Locked && !r.Game.BoxInspected && !r.Game.BoxOpen &&
+                    r.Game.File.slip==site && r.Game.File.access==code,"retry");
+                g=r.Game;
+                Step(inspect:true);Step(use:true);
+                Check(g.DoublePanel && g.BoardNumber==1 && g.Circuit.Width==5,"first Hard board");
+                Check(Mathf.Abs(g.Limit-26.25f)<.01f && g.TimeLeft>0,"Hard timer");
+                var previousFirst=g.Circuit;
+                Wait(300);
+                float walker=g.Local.X;
+                Route(g);Step();
+                Check(g.Locked && g.BoardNumber==2 && g.Local.X>=walker-.01f,"Walker must not rewind");
+                var previousSecond=g.Circuit;
+                Wait(60*28);
+                Check(g.Outcome==Result.Caught,"second board timeout");
+                Wait(170);Step(retry:true);g=r.Game;
+                Step(inspect:true);Step(use:true);
+                Check(g.BoardNumber==1 && g.Locked && !g.Circuit.Powered && !System.Linq.Enumerable.SequenceEqual(
+                    g.Circuit.Ends,previousFirst.Ends),"retry changes first board");
+                for(int stage=1;stage<=2;stage++)
+                {
+                    var board=g.Circuit;
+                    yield return Shot("Hard"+stage);
+                    foreach(var line in Solve(board))
+                    {
+                        foreach(int cell in line)
+                        {
+                            var point=board.Center(cell);
+                            yield return Touch(point.x,point.y,cell==line[0]?Phase.Began:Phase.Moved);
+                        }
+                        var end=board.Center(line[^1]);
+                        yield return Touch(end.x,end.y,Phase.Ended);
+                    }
+                    Check(board.Powered,"touch solution "+stage);
+                    if(stage==1)
+                    {
+                        Check(g.Locked && g.BoardNumber==2 && g.Circuit.Width==6 && g.TimeLeft>g.Limit-.1f,"second Hard board");
+                        var next=g.Circuit;
+                        Check(!System.Linq.Enumerable.SequenceEqual(next.Ends,previousSecond.Ends),"retry changes second board");
+                        g.Close();Wait(25);Step(use:true);
+                        Check(next==g.Circuit && g.TimeLeft<g.Limit-.3f,"reopen second board");
+                    }
+                }
+                Check(!g.Locked,"both boards required");
+                yield return Shot("HardPowered");
+                Status="PASS. Touch, 24 Hard layouts, two stages, desks, pad, patrol, retry, box, gate and escape";
             }
             finally{
+                Difficulty.ReviewMode(previous);
                 InputSystem.RemoveDevice(mouse);
                 InputSystem.RemoveDevice(device);
                 settings.backgroundBehavior=old;

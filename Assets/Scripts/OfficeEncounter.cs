@@ -33,8 +33,8 @@ namespace ClockOut
         public string Title => Section switch
         {
             Area.Engineering => EngineeringTitles[Bay],
-            Area.Lift => "05    /    LIFT LANDING",
-            Area.Lobby => "05    /    THE LOBBY",
+            Area.Lift => Campaign.Number(6)+"    /    LIFT LANDING",
+            Area.Lobby => Campaign.Number(5)+"    /    THE LOBBY",
             Area.PrintRoom => "02    /    BLIND SPOT    •    RECORDS",
             _ => "03    /    POWER FAILURE    •    SERVICE GATE"
         };

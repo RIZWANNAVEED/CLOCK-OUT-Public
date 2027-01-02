@@ -302,7 +302,7 @@ namespace ClockOut
             World(34,1.44f,"B   /   MAINTENANCE");World(55,.12f,"SERVICE RESET");
             if(g.Player>=42 && !f.Restored)Tag(new Rect(575,98,290,56),f.Noise<.2f?"QUIET":f.Noise<.8f?"CAUTION":"DANGER",f.Noise<.2f?mint:f.Noise<.8f?amber:red);
             if(f.Pounding && Abs(g.Player-14.5f)<7)Tag(new Rect(480,184,480,49),"[Pounding behind the shutter]",amber,23);
-            if(f.Time<3 && f.Save==8)Tag(new Rect(461,216,518,105),"LEVEL 06\nTHE DETOUR",paper,34);
+            if(f.Time<3 && f.Save==8)Tag(new Rect(461,216,518,105),"LEVEL "+Campaign.Number(8)+"\nTHE DETOUR",paper,34);
             if(f.Restored)
             {
                 Fill(new Rect(-300,0,2040,800),new Color(.85f,.035f,.01f,.054f+.045f*Sin(5*f.Time)));

@@ -102,11 +102,20 @@ namespace ClockOut.Editor
                 throw new InvalidOperationException($"Abrupt reversal on {actor.name} from {lastYaw} to {actor.FacingAngle}");
             tracking = true;
             lastYaw = actor.FacingAngle;
-            faces.Add(head.sprite.name);
+            // Validate the section's wardrobe separately from the actual pose count.
+            string View(string name)
+            {
+                if (!enemy) return name;
+                string prefix = game.Records ? "Executive_" : game.Power ? "Service_" : "Walker_";
+                if (!name.StartsWith(prefix, StringComparison.Ordinal))
+                    throw new InvalidOperationException($"Expected {prefix} in {game.Section}, got {name}");
+                return name.Substring(prefix.Length);
+            }
+            faces.Add(View(head.sprite.name));
             if (!enemy && (actor.FaceView > 3 || Mathf.Abs(actor.FaceView - actor.ChestView) > 1 ||
                 head.sprite.name.EndsWith("_4")))
                 throw new InvalidOperationException($"Excess head turn on {actor.name} with {head.sprite.name}");
-            shirts.Add(chest.sprite.name);
+            shirts.Add(View(chest.sprite.name));
             angles.Add(Mathf.RoundToInt(shin.localEulerAngles.z * 10));
             looked |= actor.LookingBack;
             listened |= actor.Listen > .86f && game.InvestigatingPhone;
@@ -146,7 +155,8 @@ namespace ClockOut.Editor
                     !renderer.sharedMaterial.shader.isSupported)
                     throw new InvalidOperationException($"Check {actor.name} materials and foot contacts. Water {splashed}");
             if (angles.Count < 90 || comparisons < 60 || drift > .002f || stopShift > .035f || !looked || !alarm ||
-                shirts.Count != 3 || (enemy ? !reached || !faces.Contains("Walker_Snarl") || faces.Count != 4 : !raised || faces.Count != 4))
+                shirts.Count != 3 || (enemy ? !reached || !faces.SetEquals(new[]{"Profile","Turn","HeadFront","Snarl"}) ||
+                    !shirts.SetEquals(new[]{"Chest","Quarter","Front"}) : !raised || faces.Count != 4))
                 throw new InvalidOperationException($"{Summary}, faces {faces.Count}, torso views {shirts.Count}, glance {looked}, fear {alarm}, phone {raised}, reach {reached}");
         }
 

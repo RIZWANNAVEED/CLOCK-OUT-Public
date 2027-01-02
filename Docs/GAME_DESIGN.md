@@ -1,5 +1,9 @@
 # CLOCK OUT — game design
 
+## v33 campaign
+
+Ayaan must get through [the office puzzles](SECURITY_DOORS.md) and [the security corridor and skybridge](NO_WAY_DOWN.md) before meeting Sana. No Way Down is Chapter 04. The Rescue through The Broken Promise now occupy Chapters 05–11. The [campaign list](../README.md#campaign) gives the current order. Older notes below use the original numbering.
+
 **[v29](PROJECT_STATUS.md)**
 
 Keep rain and ambient light in the opening and office. No lightning startle or thunder. Preserve audible noise lures in the lobby, maintenance route and wreck.

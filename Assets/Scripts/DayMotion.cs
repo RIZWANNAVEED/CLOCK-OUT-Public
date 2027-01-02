@@ -189,7 +189,7 @@ namespace ClockOut
                     // The short lift between strikes never changes the target desk plane.
                     float tap=g.typing*(.5f+.5f*Sin(12*time+side*1.57f+.45f*Sin(3*time)));
                     float wipe=near?g.rub:0;
-                    Vector2 socket=waist+Rotate(side*.19f,.414f-.79f*slump,-lean);
+                    Vector2 socket=waist+Rotate(0,.408f-.79f*slump,-lean)+Vector2.right*(side*.182f);
                     shoulder=Vector2.Lerp(shoulder,socket,turn);
                     Vector2 bent=new(side*(.293f+.018f*rest),.866f+.018f*tap+.059f*rest);
                     bent.y+=.23f*wipe+.47f*g.stretch;

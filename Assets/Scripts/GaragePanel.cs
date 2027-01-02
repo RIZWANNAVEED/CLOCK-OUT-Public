@@ -436,14 +436,14 @@ namespace ClockOut
             if(p.State==Beat.Next)
             {
                 Fill(bounds,Color.black);
-                TextAt(new Rect(320,309,800,52),"L E V E L    0 8",25,amber);
+                TextAt(new Rect(320,309,800,52),"L E V E L    0 9",25,amber);
                 TextAt(new Rect(229,374,982,98),"THE ROAD HOME",70,paper);
                 return;
             }
             if(p.State==Beat.Arrival)
             {
                 Fill(bounds,new Color(0,0,0,Clamp01(1-p.Age*1.65f)));
-                PlateText(new Rect(462,170,516,120),"LEVEL 07\nTHE LAST EXIT",38,paper);
+                PlateText(new Rect(462,170,516,120),"LEVEL "+Campaign.Number(11)+"\nTHE LAST EXIT",38,paper);
             }
             if(p.Free || p.State==Beat.Arrival)
             {

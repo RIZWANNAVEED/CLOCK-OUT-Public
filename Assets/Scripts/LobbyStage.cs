@@ -19,10 +19,10 @@ namespace ClockOut
         SpriteRenderer cart,pane,tray,opening,alarmLight;
         SortingGroup hero,lead;
         AudioSource bell;
-        AudioClip roller,glass,fall,breath,steps,growl;
+        AudioClip roller,glass,fall,breath,growl;
         int presses,clicks;
         bool shattered,spilled,drawer;
-        float nextFoot;
+        float nextRoll,nextVoice;
         static SortingGroup Group(CharacterMotion actor,int order)
         {
             var g=actor.GetComponent<SortingGroup>();
@@ -122,14 +122,13 @@ namespace ClockOut
                 roller=Resources.Load<AudioClip>("Workday/Roll");
                 glass=Resources.Load<AudioClip>("Workday/Glass");
                 fall=Resources.Load<AudioClip>("Workday/Impact");
-                steps=Resources.Load<AudioClip>("Workday/Steps");
                 breath=Resources.Load<AudioClip>("Workday/Breath");
                 growl=Resources.Load<AudioClip>("Workday/Growl");
             }
             lobby.SetActive(true);hero.enabled=lead.enabled=true;
             PrepareLift(g);
             if(g.InLiftArea)return;
-            shattered=spilled=drawer=false;presses=clicks=0;nextFoot=0;
+            shattered=spilled=drawer=false;presses=clicks=0;nextRoll=nextVoice=0;
             LobbyFrame(g);
         }
         public CharacterMotion LobbyActor(int i,CharacterMotion a,CharacterMotion b)
@@ -195,17 +194,22 @@ namespace ClockOut
             opening.enabled=reveal>0;
             if(reveal>0)opening.sprite=objects[9+reveal];
             alarmLight.color=g.Ring>0?Color.red:Color.gray;
-            if(presses!=g.Pushes){presses=g.Pushes;fx.PlayOneShot(roller,.31f);if(presses%5==1)fx.PlayOneShot(breath,.38f);}
-            if(g.Broken&&!shattered){shattered=true;fx.PlayOneShot(glass);fx.PlayOneShot(fall,.81f);}
-            if(!drawer && g.Lift>.07f){drawer=true;fx.PlayOneShot(latch);}
-            if(g.Lift==0)drawer=false;
-            if(!spilled && g.HasKey){spilled=true;fx.PlayOneShot(clang);fx.PlayOneShot(latch);fx.PlayOneShot(breath);}
-            if(clicks!=g.Clicks){clicks=g.Clicks;fx.PlayOneShot(click);}
-            if(g.Luring && g.Elapsed>nextFoot)
+            if(presses!=g.Pushes)
             {
-                nextFoot=g.Elapsed+2.6f;fx.PlayOneShot(steps,.48f);fx.PlayOneShot(growl,.31f);
+                presses=g.Pushes;
+                if(g.Elapsed>=nextRoll){fx.PlayOneShot(roller,.22f);nextRoll=g.Elapsed+.92f;}
+                if(presses==1)fx.PlayOneShot(breath,.16f);
             }
-            bell.volume=g.Outcome==Result.Playing?fx.volume*.62f:0;
+            if(g.Broken&&!shattered){shattered=true;fx.PlayOneShot(glass,.58f);fx.PlayOneShot(fall,.37f);nextVoice=g.Elapsed+1.4f;}
+            if(!drawer && g.Lift>.07f){drawer=true;fx.PlayOneShot(latch,.53f);}
+            if(g.Lift==0)drawer=false;
+            if(!spilled && g.HasKey){spilled=true;fx.PlayOneShot(clang,.44f);nextVoice=g.Elapsed+1;}
+            if(clicks!=g.Clicks){clicks=g.Clicks;fx.PlayOneShot(click,.31f);}
+            if(g.Luring && g.Ring<=0 && g.Elapsed>nextVoice && g.Outcome==Result.Playing)
+            {
+                nextVoice=g.Elapsed+5.3f;fx.PlayOneShot(growl,.14f);
+            }
+            bell.volume=g.Outcome==Result.Playing?fx.volume*.24f:0;
             if(g.Ring>0 && g.Outcome==Result.Playing && !bell.isPlaying)bell.Play();
             if((g.Ring<=0 || g.Outcome!=Result.Playing) && bell.isPlaying)bell.Stop();
         }

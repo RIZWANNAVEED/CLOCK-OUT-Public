@@ -264,12 +264,13 @@ namespace ClockOut.Editor
                     FinaleReview.Traverse(room);
                     var saved=ShiftProfile.ReadReview();
                     Check(saved.completed && saved.current==25 && saved.Mode==mode,"campaign save");
-                    for(int i=1;i<=25;i++)Check(saved.Available(i),"unavailable "+i);
+                    for(int i=1;i<=29;i++)Check(saved.Available(i),"unavailable "+i);
                     room.Menu.Title();
                     foreach(int slot in Campaign.Slots)
                     {
                         Status=mode+" checkpoint "+slot;
                         yield return Tap("Load Game",Page.Load);
+                        if(room.Menu.LoadPage!=ShiftMenu.PageOf(slot))yield return Tap("Turn page",Page.Load);
                         yield return Tap("Checkpoint "+slot,Page.Playing);
                         Check(Difficulty.Mode==mode && ShiftProfile.ReadReview().current==slot,"load "+slot);
                         room.Menu.Title();

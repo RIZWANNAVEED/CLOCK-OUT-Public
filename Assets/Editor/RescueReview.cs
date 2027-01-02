@@ -91,7 +91,7 @@ namespace ClockOut.Editor
                 test.Reach(5);Check(test.Available(5) && !test.Available(6),"lobby");
                 CheckCrossings();
                 host.ReviewRescue();yield return Play(host,true,screen);
-                Status="PASS muted 04, input, commands, missed sync, capture, retries, shutter, farewell and lobby";
+                Status="PASS muted 05, input, commands, missed sync, capture, retries, shutter, farewell and lobby";
             }
             finally
             {
@@ -338,6 +338,15 @@ namespace ClockOut.Editor
             Sprint(64);
             Check(r.PackNear && r.Infected[5].X>57,"visible pursuit "+r.Infected[5].X);
             if(record)yield return Shot("Lead");
+            if(record)
+            {
+                // Sample a complete stride without changing the duration of the pursuit.
+                for(int j=0;j<7;j++)
+                {
+                    Step(run);
+                    yield return Shot("Stride"+j);
+                }
+            }
             Sprint(71.3f);
             Check(r.Seal==0,"fire door starts open");
             if(record)yield return Shot("FireDoor");

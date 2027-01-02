@@ -32,7 +32,7 @@ namespace ClockOut
         static readonly int Tint=Shader.PropertyToID("_Tint");
         readonly Sprite tile;
         readonly CharacterMotion ayaan;
-        const float ActorScale=1.26f;
+        const float WalkScale=1.16f, SeatScale=1.26f;
         readonly OfficeSound office;
         readonly AudioSource effects;
         readonly AudioClip knock,latch;
@@ -167,7 +167,10 @@ namespace ClockOut
             Contact(shade,x,foot,1.4f);
             shade.gameObject.SetActive(visible);
             ayaan.gameObject.SetActive(visible);
-            if(visible && ayaan.DayPose(x,foot,ActorScale*(1f-depth*.06f),dx,direction,dt,age,gesture))
+            // The workstation is on the near plane. Keep the keyboard and chair contacts
+            // registered as he leaves the narrower aisle and sits down.
+            float size=SmoothStep(WalkScale,SeatScale,gesture.sit)*(1f-depth*.06f);
+            if(visible && ayaan.DayPose(x,foot,size,dx,direction,dt,age,gesture))
                 office.DayStep(effects);
         }
 

@@ -92,14 +92,21 @@ namespace ClockOut
     {
         public sealed partial class Patrol
         {
-            internal float gait,moving,StrideScale=1;
-            internal void Track(float dt,float destination,float speed)
+            internal const float RearScale=.84f;
+            internal float gait,moving,StrideScale=1,LaneScale=1,RunBlend;
+            internal float Cycle=>Lerp(1.48f,2.52f,RunBlend)*StrideScale;
+            internal void Track(float dt,float destination,float speed,float depthScale=1)
             {
                 float old=X;
                 X=MoveTowards(X,destination,speed*dt);
                 if(X!=old)Facing=X>old?1:-1;
                 moving=MoveTowards(moving,X==old?0:1,dt*6);
-                gait=Repeat(gait+Abs(X-old)/((speed>2.5f?2.95f:1.48f)*StrideScale),1);
+                // Drive the pose and foot travel from the same distance, including
+                // the staggered launch and braking as the pack bunches up.
+                LaneScale=MoveTowards(LaneScale,depthScale,dt*.56f);
+                float actual=dt>0?Abs(X-old)/dt:0;
+                RunBlend=MoveTowards(RunBlend,SmoothStep(0,1,InverseLerp(1.58f,2.62f,actual)),dt*5);
+                gait=Repeat(gait+Abs(X-old)/(Cycle*LaneScale),1);
             }
             // Shared sight distances, phone investigation and patrol state. The
             // partition, duct floor and shutter split this stage into distinct lanes.
@@ -129,12 +136,14 @@ namespace ClockOut
                 if(State==Guard.Search)
                 {
                     searchAge+=dt;
-                    Track(dt,Clamp(Sweep(target,searchAge,.35f),low,high),.84f);
+                    Track(dt,Clamp(Sweep(target,searchAge,.35f),low,high),.84f,both?RearScale:1);
                     if((searchTime-=dt)<=0)Go(Guard.Return,Abs(X-left)<Abs(X-right)?right:left);
                 }
                 else
                 {
-                    Track(dt,Clamp(target,low,high),State==Guard.Chase?2.43f*Tuning.Chase:State==Guard.Investigate?1.62f:pace*Tuning.Patrol);
+                    bool closing=State==Guard.Chase && best<1.8f;
+                    Track(dt,Clamp(target,low,high),State==Guard.Chase?2.43f*Tuning.Chase:State==Guard.Investigate?1.62f:pace*Tuning.Patrol,
+                        both && !closing?RearScale:1);
                     if(Abs(X-Clamp(target,low,high))<.01f && State!=Guard.Chase)
                     {
                         if(State==Guard.Investigate)StartSearch(1.6f*Tuning.Search,X);

@@ -112,6 +112,8 @@ namespace ClockOut
             layers[(int)Joint.NearWrist].sortingOrder=rearView?2:across?11:10;
             layers[(int)Joint.FarWrist].sortingOrder=office?-2:across?13:3;
             layers[(int)Joint.FarElbow].sortingOrder=office?-1:across?12:4;
+            // Both sleeve caps tuck under the back of the shirt at the keyboard.
+            layers[(int)Joint.NearElbow].sortingOrder=rearView?-1:across?10:11;
         }
 
         internal void PortraitMaterial(Material material)

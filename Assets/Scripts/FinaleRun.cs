@@ -142,7 +142,6 @@ namespace ClockOut
         void Move(float dt,HouseInput k,float min,float max)
         {
             int direction=(k.right?1:0)-(k.left?1:0);
-            if(direction!=0)Facing=direction;
             float pace=State==Beat.Room?1.48f:Upstairs && X>44?1.69f:2.35f;
             if(State==Beat.Hall)
             {
@@ -154,6 +153,9 @@ namespace ClockOut
             float before=X;
             X=Clamp(X+Speed*dt,min,max);
             if(before==X)Speed=0;
+            // Brake on the current support leg before turning into the new stride.
+            if(Speed!=0)Facing=Speed>0?1:-1;
+            else if(direction!=0)Facing=direction;
             Stride=Repeat(Stride+Abs(X-before)/1.48f,1);
         }
         void Travel(float target,float phase,float dt)

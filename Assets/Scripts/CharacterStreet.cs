@@ -9,7 +9,7 @@ namespace ClockOut
     internal struct StreetPose
     {
         public int side;
-        public float recoil;
+        public float recoil,cycle,runBlend;
         public float bow,drop,nod,grip,treads;
         public Vector2 nearGoal,farGoal;
         public bool house,settled;
@@ -46,22 +46,27 @@ namespace ClockOut
         }
         internal void Street(Vector2 position,int order,float dt,StreetPose p,OfficeEncounter capture=null,float age=0)
         {
+            // Independent rooms have different origins. Never blend across a camera cut.
+            bool cut=Abs(position.x-transform.localPosition.x)>1.5f;
             transform.localPosition=position;
             laneOrder.sortingOrder=order;
             if(walker)rig.Dress(Role);
             if(capture!=null){Grapple(capture,dt,age);return;}
             clock+=dt;
-            pivot.Advance(p.side==0?1:p.side,.23f,dt,false);
+            pivot.Advance(p.side==0?1:p.side,.23f,cut?0:dt,p.pace>.05f);
             float front=pivot.Frontal;
             rig.Face(pivot.Side,false,front);
             rig.Resist(false);
             float rest=Sin(clock*(walker?4.4f:5.7f));
             float wobble=Sin(4*PI*(p.stride-.12f));
-            float running=p.walking?0:p.pace;
+            bool tracking=walker && p.cycle>0;
+            float running=tracking?p.runBlend*p.pace:p.walking?0:p.pace;
             float move=p.pace*(1-p.slide)*(1-p.climb);
             float bob=.017f*rest+.044f*wobble*move;
+            if(tracking)bob=Lerp(bob,-.053f*Cos(4*PI*(p.stride-.085f)),running);
             float lean=(walker?23:7)+running*11+6*p.effort+rest*2*p.effort-6*p.relief;
             if(walker)lean+=WalkerCast.Posture(Role,p.stride,move)*(1-p.grip);
+            if(tracking)lean-=running*(5+2.4f*Sin(2*PI*p.stride))*(1-p.grip);
             lean=Lerp(lean,14,p.climb);
             lean=Lerp(lean,-37,p.slide)+25*p.slip+5*p.push-54*p.recoil;
             lean=Lerp(lean,48,p.vault);
@@ -81,29 +86,53 @@ namespace ClockOut
             // Keep the pelvis still during the exchange. Breathing stays above the waist.
             if(p.settled){h=1.105f;lean=3+.55f*rest+p.gesture*2;}
             var hip=new Vector2(-.08f*p.push,h);
-            var waist=hip+Rotate(0,walker?.065f:.119f,-lean*.52f);
+            var waist=hip+Rotate(0,walker?.065f:.119f,-lean*.52f*(1-front));
             float angle=-lean*(1-front);
             rig.Place(Joint.Spine,front>.7f?Piece.Front:front>.18f?Piece.Quarter:Piece.Chest,waist,angle);
             var neck=waist+Rotate(0,walker?.55f:.522f,angle);
             Piece face=walker?front>.7f?Piece.HeadFront:front>.18f?Piece.Turn:Piece.Profile:
                 front>.7f?Piece.FearCentre:front>.18f?Piece.FearQuarter:p.relief>.54f?Piece.Profile:Piece.Fear;
             rig.Place(Joint.Head,face,neck,(-p.nod-22*p.crawl-5-9*p.slip-6*p.effort+17*p.climb+9*p.relief+14*p.slide+rest*1.5f)*(1-front));
+            float bone=walker?.555f:.538f;
             var left=Foot(true);var right=Foot(false);
+            if(p.crawl<=.01f)
+            {
+                // Resolve both supports together in stage space before mirroring the rig.
+                // Keep authored wall, ladder and stair contacts on their exact targets.
+                if(!pivot.Active || p.wall<=0 && p.climb<=0 && p.stairs<=0 && p.foothold<=0 && p.vault<=0)
+                    pivot.Feet(position.x,ref left,ref right);
+                Plant(ref left,true);
+                Plant(ref right,false);
+            }
             RememberImpact(hip,left,right);
             Arm(true);Arm(false);
 
+            void Plant(ref (Vector2 ankle,float pitch) target,bool near)
+            {
+                Vector2 socket=hip+Vector2.right*((near?.09f:-.09f)*front*pivot.HipSide);
+                target.ankle=socket+Vector2.ClampMagnitude(target.ankle-socket,2*bone);
+                Leg(socket,target.ankle,target.pitch,bone,near,0);
+            }
             (Vector2,float) Foot(bool near)
             {
                 float phase=Repeat(p.stride+(near?0:.5f),1);
-                float support=p.walking?.55f:.31f;
+                float support=tracking?Lerp(.55f,.34f,p.runBlend):p.walking?.55f:.31f;
                 float lift=Clamp01((phase-support)/(1-support));
-                float span=(p.walking?1.48f:2.95f)*support*(walker?WalkerCast.Stride(Role):1);
+                float span=tracking?p.cycle*support:(p.walking?1.48f:2.95f)*support*(walker?WalkerCast.Stride(Role):1);
                 float sweep=phase<support?.5f-phase/support:SmoothStep(-.5f,.5f,lift);
                 float rise=Sin(PI*lift);
                 float sole=walker?.106f:.097f;
                 float pitch=-(p.walking?19:52)*rise*(1-lift)*1.6f*move;
                 var foot=new Vector2(Lerp(near?.22f:-.24f,sweep*span,move),
                     sole+move*rise*(p.walking?.135f:.445f));
+                if(tracking)
+                {
+                    // Fold at toe-off, recover under the hip and flatten the sole before loading.
+                    float roll=rise*(1-lift);
+                    foot.x-=.19f*roll*running;
+                    foot.y=sole+move*rise*rise*Lerp(.115f,.38f,p.runBlend);
+                    pitch=-roll*Lerp(27,81,p.runBlend)*move+9*rise*lift*lift*running;
+                }
                 foot=Vector2.Lerp(foot,new Vector2(near?.99f:.69f,sole+.04f),p.slide);
                 pitch=Lerp(pitch,near?49:21,p.slide);
                 if(p.foothold>0)foot=Vector2.Lerp(foot,near?p.nearFoot:p.farFoot,p.foothold);
@@ -130,11 +159,9 @@ namespace ClockOut
                     foot=Vector2.Lerp(foot,near?p.nearFoot:p.farFoot,p.wall);
                     pitch=Lerp(pitch,0,p.wall);
                 }
-                // Limit extension at toe-off to the reach of the two original bones.
-                float bone=walker?.555f:.538f;
-                foot=hip+Vector2.ClampMagnitude(foot-hip,2*bone);
                 if(p.crawl>.01f)
                 {
+                    foot=hip+Vector2.ClampMagnitude(foot-hip,2*bone);
                     // Support travels the same distance as the root in the opposite direction.
                     float drop=near?p.hang:0;
                     var knee=new Vector2(-.21f+.85f*support*sweep,.089f+.13f*rise);
@@ -149,7 +176,6 @@ namespace ClockOut
                     rig.Place(near?Joint.NearShin:Joint.FarShin,Piece.Calf,knee,DownAngle(foot-knee),(foot-knee).magnitude/bone);
                     rig.Place(near?Joint.NearShoe:Joint.FarShoe,Piece.Shoe,foot,pitch);
                 }
-                else Leg(hip,foot,pitch,bone,near,0);
                 return (foot,pitch);
             }
             void Arm(bool near)
@@ -160,6 +186,13 @@ namespace ClockOut
                 float upper=walker?42+21*swing:-6+Lerp(20,46,running)*swing;
                 float lower=walker?81+19*swing:upper+Lerp(35,80,running);
                 if(walker)WalkerCast.Arms(Role,near,swing,ref upper,ref lower);
+                if(tracking)
+                {
+                    float drive=-s*Cos(2*PI*(p.stride-.035f));
+                    float lag=-s*Cos(2*PI*(p.stride-.116f));
+                    upper+=running*(35*drive-21*swing-14);
+                    lower+=running*(25*lag-19*swing-6);
+                }
                 upper=Lerp(upper,near?-35:44,p.slide);
                 lower=Lerp(lower,near?10:100,p.slide);
                 upper=Lerp(upper,60+17*p.push,p.reach);
@@ -194,6 +227,15 @@ namespace ClockOut
                     float dir=DownAngle(aim);
                     upper=LerpAngle(upper,dir-bend,grip);
                     lower=LerpAngle(lower,dir+bend,grip);
+                }
+                // Open the shoulders into the front view. Keep reaching hands on their props.
+                if(front>0 && grip<1)
+                {
+                    float square=front*(1-grip)*(1-p.climb)*(1-p.wall);
+                    float side=-s*pivot.Side;
+                    shoulder.x=Lerp(shoulder.x,waist.x+side*.19f,square);
+                    upper=LerpAngle(upper,side*(walker?25:14),square);
+                    lower=LerpAngle(lower,-side*(walker?12:24),square);
                 }
                 var elbow=shoulder+Rotate(0,-length,upper);
                 rig.Place(near?Joint.NearElbow:Joint.FarElbow,Piece.Sleeve,shoulder,upper);

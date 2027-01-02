@@ -202,6 +202,10 @@ namespace ClockOut
             }
         }
 
+        const int PerPage=16;
+        int loadPage;
+        public int LoadPage=>loadPage;
+        public static int PageOf(int id)=>System.Math.Max(0,System.Array.IndexOf(Campaign.Slots,id))/PerPage;
         void Show(Page page, int focus = 0)
         {
             if (story!=null)
@@ -255,17 +259,22 @@ namespace ClockOut
                         host.CanRetune?"Applies on resume. Your progress stays intact.":"Saved on confirm. Applies at the next safe point or reload.");
                     break;
                 case Page.Load:
-                    Header("LOAD GAME");
-                    for(int slot=0;slot<Campaign.Slots.Length;slot++)
+                    loadPage=focus<0 ? -focus-1 : PageOf(profile.current);
+                    focus=0;
+                    Header("LOAD GAME     "+(loadPage+1)+" / 2");
+                    int start=loadPage*PerPage;
+                    for(int slot=start;slot<Min(start+PerPage,Campaign.Slots.Length);slot++)
                     {
                         int cp=Campaign.Slots[slot];
                         bool open=profile.Available(cp);
                         string detail=Campaign.Stop(cp).ToUpperInvariant();
                         string status=!open?"LOCKED":cp==profile.current?"CURRENT":"";
-                        Button("Checkpoint "+cp,Campaign.Label(cp),slot%4*269,205+83*(slot/4),264,
+                        if(open && cp==profile.current)focus=choices.Count;
+                        Button("Checkpoint "+cp,Campaign.Label(cp),slot%4*269,246+101*((slot-start)/4),264,
                             open ? ()=>StartAt(cp) : null,detail+(detail!="" && status!=""?"   /   ":"")+status);
                     }
                     Button("Back","BACK",0,712,305,Back);
+                    Button("Turn page",loadPage==0?"NEXT  →":"←  PREVIOUS",696,712,375,()=>Show(Page.Load,loadPage-2));
                     Foot(profile.current == 0 ? "Start a new game to unlock checkpoints." :
                         "Select a level or a checkpoint.");
                     break;
@@ -288,6 +297,7 @@ namespace ClockOut
                     Button("Difficulty","DIFFICULTY",0,396,539,ChangeMode);
                     Button("Settings","SETTINGS",0,489,539,Settings);
                     Button("Main Menu","MAIN MENU",0,582,539,Title);
+                    if(host.Crossing!=null)Button("Restart checkpoint","RETRY CHECKPOINT",0,675,620,()=>{Resume();host.RetryCrossing();});
                     Foot("Returning to the title keeps your last checkpoint.");
                     break;
                 case Page.Settings:
@@ -444,7 +454,7 @@ namespace ClockOut
 
         public void Title()
         {
-            host.ReleaseFinale();host.ReleaseRescue();
+            host.ReleaseCrossing();host.ReleaseFinale();host.ReleaseRescue();
             host.ReleaseHome();
             parked = false;
             sound.EndTitle();

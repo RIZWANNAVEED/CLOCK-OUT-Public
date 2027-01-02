@@ -24,6 +24,43 @@ namespace ClockOut
             Wires=new List<int>[Ends.Length/2];
             for(int i=0;i<Wires.Length;i++)Wires[i]=new List<int>(width*width);
         }
+        // Shared panel coordinates keep the drawn contacts and touch targets aligned.
+        public float Pitch=>570f/Width;
+        public Vector2 Center(int i)=>new(86+(i%Width+.5f)*Pitch,140+(i/Width+.5f)*Pitch);
+        public int Cell(Vector2 p)
+        {
+            int x=Mathf.FloorToInt((p.x-86)/Pitch),y=Mathf.FloorToInt((p.y-140)/Pitch);
+            return x<0 || x>=Width || y<0 || y>=Width ? -1 : y*Width+x;
+        }
+        // Validated in AccessReview in each orientation. Rotate the fault with the contacts.
+        public const int LayoutCount=3;
+        static readonly int[][] first={
+            new[]{12,0,4,1,3,2,7}, new[]{14,4,6,3,12,19,10}, new[]{20,13,10,0,11,16,23}
+        };
+        static readonly int[][] second={
+            new[]{20,0,16,27,23,26,10,28,25}, new[]{14,2,22,33,4,10,21,25,3}, new[]{9,1,20,35,13,18,10,24,34}
+        };
+        static readonly int[] lastLayout={-1,-1};
+        internal static AccessCircuit NextHard(int stage)
+        {
+            int last=lastLayout[stage];
+            int index=last<0 ? Random.Range(0,LayoutCount) : (last+Random.Range(1,LayoutCount))%LayoutCount;
+            lastLayout[stage]=index;
+            return HardBoard(stage,index,Random.Range(0,4));
+        }
+        public static AccessCircuit HardBoard(int stage,int index,int turns)
+        {
+            int width=stage==0?5:6;
+            int[] layout=(stage==0?first:second)[index];
+            int Rotate(int cell)
+            {
+                for(int j=0;j<turns;j++)cell=cell%width*width+width-1-cell/width;
+                return cell;
+            }
+            var ends=new int[layout.Length-1];
+            for(int i=0;i<ends.Length;i++)ends[i]=Rotate(layout[i+1]);
+            return new AccessCircuit(width,Rotate(layout[0]),ends);
+        }
         public int Terminal(int cell)
         {
             int i=System.Array.IndexOf(Ends,cell);
@@ -83,9 +120,13 @@ namespace ClockOut
         public readonly ShiftProfile File;
         public float TimeLeft {get;private set;}=-1;
         public float Limit=35*Tuning.TimeBudget;
+        public int BoardNumber {get;private set;}=1;
+        public bool DoublePanel {get;private set;}
         public bool Timed=>Engineering && Locked && TimeLeft>=0;
         public bool NearBox=>Engineering && Locked && Mathf.Abs(Player-(ExitX-.94f))<.73f;
         public bool PanelRetry {get;private set;}
+        public bool BoxInspected {get;private set;}
+        public bool BoxOpen=>Engineering && TimeLeft>=0;
         public float Lift {get;private set;}
         public float UnlockedAge {get;private set;}
         public float Denied {get;private set;}
@@ -130,8 +171,15 @@ namespace ClockOut
         }
         void Connect()
         {
+            if(!BoxInspected)
+            {
+                BoxInspected=true;
+                return;
+            }
             Panel=View.Circuit;
             if(TimeLeft>=0)return;
+            DoublePanel=Tuning.Minimal;
+            if(DoublePanel)Circuit=AccessCircuit.NextHard(0);
             TimeLeft=Limit;
             PanelRetry=true;
             startX=Local.X;
@@ -149,7 +197,15 @@ namespace ClockOut
             }
             if(Timed)
             {
-                if(Circuit.Powered)Locked=false;
+                if(Circuit.Powered && DoublePanel && BoardNumber==1)
+                {
+                    BoardNumber=2;
+                    Circuit=AccessCircuit.NextHard(1);
+                    // Give the second circuit a fresh clock without moving the Walker back.
+                    startX=Local.X;
+                    TimeLeft=Limit;
+                }
+                else if(Circuit.Powered)Locked=false;
                 else TimeLeft=Mathf.Max(0,TimeLeft-dt);
             }
             if(!Locked)

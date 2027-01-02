@@ -187,7 +187,7 @@ namespace ClockOut.Editor
                     Check(current==previous || current==previous+1,"ordered chapter "+slot);
                     previous=current;
                 }
-                Check(previous==10,"ten chapters");
+                Check(previous==11 && Campaign.Level(Campaign.Finished)==11 && Campaign.Slots.Length==28,"eleven chapters and credits");
                 foreach(float ratio in new[]{4f/3,16f/9,18f/9,19.5f/9,20f/9,21f/9})
                 {
                     var safe=new Rect(48,24,900*ratio-96,852);
@@ -196,8 +196,8 @@ namespace ClockOut.Editor
                         safe.Contains(safe.center+new Vector2(-696,377)*scale),"safe margins "+ratio);
                     Check(32*scale>=24,"paper size "+ratio);
                 }
-                var legacy=JsonUtility.FromJson<ShiftProfile>("{\"current\":21,\"furthest\":18,\"rescueReached\":3}");
-                Check(legacy.Available(21) && !legacy.Available(23) && Campaign.Level(legacy.current)==4,"v20 slot mapping");
+                var legacy=ShiftProfile.UpgradeFixture("{\"current\":21,\"furthest\":18,\"rescueReached\":3}");
+                Check(legacy.current==21 && legacy.Available(21) && !legacy.Available(23) && legacy.Available(26) && !legacy.Available(27) && Campaign.Level(legacy.current)==5 && Campaign.Title(legacy.current)=="THE RESCUE","v20 slot mapping");
                 yield return wait;
                 Wait(84);Check(r.State==Beat.Outside,"manual entrance");
                 Touch(2,Phase.Began);yield return wait;Check(host.ReadHouse().act,"enter touch");
@@ -298,7 +298,7 @@ namespace ClockOut.Editor
                 host.ManualAdvance=true;AudioListener.volume=0;Application.runInBackground=true;
                 int frames=0;
                 foreach(var (w,h) in new[]{(1280,720),(1920,1080),(2160,1080),(2340,1080),
-                    (2400,1080),(2520,1080),(2048,1536)})
+                    (2400,1080),(2520,1080),(2640,1080),(2048,1536)})
                 {
                     Status="Checking "+w;
                     host.ReviewFinale(23);
@@ -396,7 +396,7 @@ namespace ClockOut.Editor
                     Check(host.Finale.Upstairs && host.Finale.GroundDone && !host.Finale.Read,"restore");
                     yield return null;
                 }
-                Status="PASS seven house viewports, "+frames+" frames";
+                Status="PASS eight house viewports, "+frames+" frames";
             }
             finally
             {

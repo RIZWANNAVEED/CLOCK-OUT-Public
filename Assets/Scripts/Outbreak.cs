@@ -6,7 +6,7 @@ namespace ClockOut
 {
     sealed partial class PromiseScene
     {
-        bool realFloor,doorShut;
+        bool realFloor;
         float previousX;
         readonly string[] times={"10:00 AM","1:30 PM","5:30 PM","6:00 PM","7:15 PM","9:30 PM","11:45 PM","2:37 AM"};
         static float Pulse(float t,float a,float b,float c,float d)=>Ease(t,a,b)*(1-Ease(t,c,d));
@@ -76,9 +76,9 @@ namespace ClockOut
                 if(entrance>=0 && t<plan.broadcast)
                 {
                     floor.Entrance(room.Menu.OfficeMask,entrance,jolt);
-                    room.StageDoor(entrance);
+                    // The impact is heard from the corridor. The interlock still has no power.
+                    room.StageDoor(0);
                 }
-                else if(entrance>=0 && !doorShut){room.StageDoor(0);doorShut=true;}
             }
             else Shelter(t-plan.hide,dt,jolt);
             NightUI(t,fade);

@@ -246,11 +246,18 @@ namespace ClockOut.Editor
                                         break;
                                     case 3:
                                         if(game.Cover>0)break;
-                                        if(game.Player>OfficeEncounter.Station(game.File.keyDesk-1)+.1f)press="<";
+                                        if(!game.LockboxSeen)
+                                        {
+                                            if(game.Panel==OfficeEncounter.View.Closed){game.Inspect();game.Examine();}
+                                            else if(game.BoxVisible)game.TryOpenBox();
+                                            break;
+                                        }
+                                        if(game.Panel!=OfficeEncounter.View.Closed)game.Close();
+                                        if(game.Player>OfficeEncounter.Station(game.BoxKeyDesk)+.1f)press="<";
                                         else {game.Inspect();game.Examine();serviceStep++;}
                                         break;
                                     case 4:
-                                        if(game.KeyVisible){game.TakeKey();serviceStep++;}
+                                        if(game.BoxKeyVisible){game.TakeKey();serviceStep++;}
                                         break;
                                     case 5:
                                         if(game.Hidden){press="CALL";serviceStep++;}
@@ -258,6 +265,13 @@ namespace ClockOut.Editor
                                         break;
                                     case 6:
                                         if(game.SafeToLeave && !game.Ringing){press="USE";serviceStep++;}
+                                        break;
+                                    case 7:
+                                        if(game.Cover>0)break;
+                                        if(game.Player<OfficeEncounter.Station(OfficeEncounter.Supervisor)-.1f)press=">";
+                                        else if(game.Panel==OfficeEncounter.View.Closed){game.Inspect();game.Examine();}
+                                        else if(game.KeyVisible){game.TakeKey();serviceStep++;}
+                                        else if(game.BoxVisible)game.TryOpenBox();
                                         break;
                                     default:
                                         if(game.Departing)Next();
@@ -271,7 +285,7 @@ namespace ClockOut.Editor
                             else if (game.Locked && (game.NearBox || print && game.AtDoor))
                             {
                                 if(i%2==0) still="Release";
-                                press="USE";
+                                if(previous!="USE")press="USE";
                             }
                             else if (game.Player < game.ExitX - .2f)
                             {
@@ -287,11 +301,18 @@ namespace ClockOut.Editor
                             if (age == 20) press = "USE";
                             if (age == 57) still = "Departure";
                             crossed |= door.Opening > .95f && shirt.sprite.name == "Ayaan_Back" && lead.position.y > -2.12f;
-                            if(game.Lobby && game.Outcome==OfficeEncounter.Result.Playing && sections==2)
+                            // Both interludes keep the last office outcome until the lobby opens.
+                            if(room.Crossing!=null)CrossingReview.Traverse(room);
+                            if (room.Rescue != null)
                             {
+                                if (sections != 2 || !game.Power || !game.GateOpen ||
+                                    game.Outcome != OfficeEncounter.Result.Crossing ||
+                                    room.Rescue.Save != 19 || room.Rescue.State != RescueRun.Beat.GlassRoom)
+                                    throw new InvalidOperationException("Incorrect service gate handoff. " + Status);
                                 sections++;
-                                LobbyReview.Traverse(room);
-                                age=0;
+                                still = "Escaped";
+                                Next();
+                                break;
                             }
                             if (game.Outcome == OfficeEncounter.Result.Playing && game.Elapsed < .3f && age > 60)
                             {
@@ -302,12 +323,27 @@ namespace ClockOut.Editor
                                 age = 0;
                                 stage = 1;
                             }
-                            if (game.Outcome == OfficeEncounter.Result.Escaped && age > 90)
-                            { still = "Escaped"; Next(); }
                             break;
                         case 7:
-                            if (age == 10) press = "RETRY";
-                            if (game.Outcome == OfficeEncounter.Result.Playing && game.Elapsed < .3f) Next();
+                            if (age == 10 && room.Rescue != null)
+                            {
+                                // Accelerated handoff check. No retry button exists after a successful crossing.
+                                float volume = AudioListener.volume;
+                                try
+                                {
+                                    AudioListener.volume = 0;
+                                    RescueReview.Traverse(room);
+                                    if (!room.Game.Lobby || room.Game.Outcome != OfficeEncounter.Result.Playing)
+                                        throw new InvalidOperationException("Missing reception handoff");
+                                    LobbyReview.Traverse(room);
+                                    if (room.Home?.State != HomeRun.Beat.Complete)
+                                        throw new InvalidOperationException("Missing arrival at number 27");
+                                }
+                                finally { AudioListener.volume = volume; }
+                                room.BeginReview();
+                            }
+                            if (room.Rescue == null && game.Engineering &&
+                                game.Outcome == OfficeEncounter.Result.Playing && game.Elapsed < .3f) Next();
                             break;
                         case 8:
                             if (age == 1) CheckReset();
@@ -352,7 +388,7 @@ namespace ClockOut.Editor
                             File.WriteAllBytes("Library/ArtReview/TouchMotion.png", sheet.EncodeToPNG());
                             player.Verify();
                             walker.Verify();
-                            Status = $"PASS. {turns} turns. Four Engineering crossings in {engineeringFrames} frames. Blind Spot, pair, escape, retry, capture, retry. {player.Summary}. {walker.Summary}. {i} frames. {path}";
+                            Status = $"PASS. {turns} turns. Four Engineering crossings in {engineeringFrames} frames. Blind Spot, pair, gate, accelerated Rescue to house, office restart, capture, retry. {player.Summary}. {walker.Summary}. {i} frames. {path}";
                             yield break;
                     }
 

@@ -1,4 +1,10 @@
-# CLOCK OUT • Phase 0F test report
+# CLOCK OUT — test report
+
+## Android v33 · Unity 6000.3.29f1
+
+The recorded Unity Play Mode security door check covered 24 Hard layouts, the two-stage unlock, retry, locked box, tagged key and gate escape. No warnings or errors were reported during that check. The developer reported successful play on a Pixel 7. This is a single device report. Performance on other phones and all Android upgrade paths remain unverified.
+
+The debug-signed ARM64 test APK is 354,115,847 bytes. SHA-256 is 943060e0a8f39122dd7a956dfa0faae648611e64aec918f726acd4e281544871.
 
 **[v29](PROJECT_STATUS.md)**
 

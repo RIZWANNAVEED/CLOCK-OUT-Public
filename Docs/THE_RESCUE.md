@@ -1,5 +1,13 @@
 # CLOCK OUT • The Rescue
 
+## Chapter 05 in v32
+
+[No Way Down](NO_WAY_DOWN.md) hands off at 19 after the fire door is bolted. On a continuous run, the camera looks back through the service door as Ayaan steps into the workshop. He clears the threshold before turning right. A direct load at 19 skips this arrival. The first appearance of Sana stays here. The existing 19–22 stops, followed by lobby stop 5, retain their save IDs. References below to the original chapter number are historical.
+
+## Patrol depth and pursuit after v30
+
+The patrol behind the sofas uses 84% scale at the feet and moves to foreground scale on approach. Each pursuer's distance travelled drives the same stride length for leg reach and animation phase. The blend between walking and running follows measured speed. The step also drives compression, heel lift and delayed forearm motion. Pursuit speeds, sight checks, rescue taps and checkpoints stay unchanged. Check The Rescue saves the lead frame and seven successive stride frames in Library/ArtReview.
+
 **[v29](PROJECT_STATUS.md)**
 
 Check that the reception handoff preserves intentional distractions. The quieter elevator cycle follows the lobby section.
@@ -13,6 +21,8 @@ At slot 21, wait for the patrol to pass left. Crouch right until Sana reaches th
 The chair falls as Sana passes and the last urgent line plays as control returns. At the grab, approach from the right and use distinct pushes. The attacker stays behind Sana while its near forearm reaches across her shoulder. A single press followed by a long delay results in capture. After a successful release, the chase remains live until both people clear the fire door. Its hinge and exit sign are visible on approach. The door closes before the landing and the lead walker strikes it during the caption. Ayaan gives Sana room to climb and the reception opening shows the Chapter 05 lobby.
 
 ## v27 Batch 05 · From the glass to the reunion
+
+On arrival from No Way Down, Ayaan finishes walking through the service door before the first Glass Room cue. The view continues across the workshop toward the infected. A direct load or retry skips the doorway crossing.
 
 Sana raises her hand and mouths her words through the glass. The speaker label identifies the silent exchange. Ayaan answers in kind. The two walkers below the duct use different character rigs. Their opening routes are separated, with a movement limit during investigation that still permits both to hear activity.
 

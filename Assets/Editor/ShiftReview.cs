@@ -223,16 +223,18 @@ namespace ClockOut.Editor
                 taps++;
                 ScreenCapture.CaptureScreenshot("Library/ArtReview/OpeningLoad.png");
                 Require(ShiftProfile.ReadReview().rescueComplete,"saved Rescue completion");
-                for(int slot=19;slot<=24;slot++)
+                foreach(int slot in new[]{26,27,28,29,19,20,21,22,23,24})
                 {
+                    if(room.Menu.LoadPage!=ShiftMenu.PageOf(slot))yield return Tap("Turn page",Page.Load);
                     yield return Tap("Checkpoint "+slot,Page.Playing);
-                    Require((room.Rescue?.Save==slot || room.Finale?.Save==slot) && ShiftProfile.ReadReview().current==slot,"restore interlude "+slot);
+                    Require((room.Crossing?.Save==slot || room.Rescue?.Save==slot || room.Finale?.Save==slot) && ShiftProfile.ReadReview().current==slot,"restore interlude "+slot);
                     if(room.Finale!=null)yield return Tap("Pause",Page.Paused);
                     else {room.Menu.Pause();yield return wait;}
                     yield return Tap("Main Menu",Page.Main);
                     Require(room.Rescue==null,"release interlude");
                     yield return Tap("Load Game",Page.Load);
                 }
+                if(room.Menu.LoadPage!=0)yield return Tap("Turn page",Page.Load);
                 yield return Tap("Checkpoint 2",Page.Playing);
                 Require(room.Game.Checkpoint && room.Game.Bay==2 && ShiftProfile.ReadReview().furthest==18,"Midpoint replay");
                 yield return Tap("Pause",Page.Paused);
@@ -256,7 +258,7 @@ namespace ClockOut.Editor
                 yield return Tap("Skip",Page.Playing);
                 Require(room.Game.Bay==0 && ShiftProfile.ReadReview().current==1 &&
                     ShiftProfile.ReadReview().furthest==18,"Restart keeps unlocked checkpoints");
-                Status = $"PASS. {taps} touch checks, ten levels, original and added checkpoints, completion, settings, escape. Peak {peak:F3}. {path}";
+                Status = $"PASS. {taps} touch checks, eleven levels, original and added checkpoints, completion, settings, escape. Peak {peak:F3}. {path}";
             }
             finally
             {
@@ -305,7 +307,9 @@ namespace ClockOut.Editor
                     Step(use:true);
                     Wait(36);
                 }
-                if(game.Engineering){Walk(game.ExitX-.94f);Step(use:true);AccessReview.Route(game);Wait(40);}
+                if(game.Engineering){Walk(game.ExitX-.94f);Step(use:true);Step(use:true);AccessReview.Route(game);Wait(2);
+                    if(game.DoublePanel){Require(game.Locked && game.BoardNumber==2,"Second circuit");AccessReview.Route(game);}
+                    Wait(40);}
                 if(game.Records)
                 {
                     if(Difficulty.Mode!=GameDifficulty.Medium)
@@ -326,16 +330,22 @@ namespace ClockOut.Editor
                     Walk(OfficeEncounter.Station(3));Step(use:true);Wait(34);
                     for(int j=0;j<900 && Mathf.Min(game.Walker,game.Second.X)<game.Player+1.3f;j++)Step();
                     Step(use:true);Wait(35);
-                    Walk(OfficeEncounter.Station(game.File.keyDesk-1));
+                    game.Inspect();game.Examine();Wait(32);game.TryOpenBox();game.Close();
+                    Require(game.LockboxSeen && !game.HasKey,"Discover supervisor box");
+                    Walk(OfficeEncounter.Station(game.BoxKeyDesk));
                     game.Inspect();game.Examine();Wait(32);game.TakeKey();
-                    Require(game.HasKey,"Collect key");
+                    Require(game.HasBoxKey && !game.HasKey,"Collect small key");
                     Step(use:true);Wait(34);Step(call:true);
                     for(int j=0;j<1100 && (!game.SafeToLeave || game.Ringing);j++)Step();
                     Step(use:true);Wait(35);
+                    Walk(OfficeEncounter.Station(OfficeEncounter.Supervisor));
+                    game.Inspect();game.Examine();Wait(32);game.TryOpenBox();game.TakeKey();
+                    Require(game.HasKey && !game.HasBoxKey,"Collect gate key");
                     Walk(game.ExitX);Step(use:true);Wait(222);for(int j=0;j<60 && !game.Departing;j++)Step(1);
                 }
                 Require(game.Departing,"Departure "+area);
                 if(game.Outcome==OfficeEncounter.Result.Crossing) Wait(128);
+                if(room.Crossing!=null)CrossingReview.Traverse(room);
                 if(room.Rescue!=null)RescueReview.Traverse(room);
             }
             Require(room.Home?.State==HomeRun.Beat.Complete,"Reach the doorstep");

@@ -190,8 +190,17 @@ namespace ClockOut.Editor
             room.StartCoroutine(Mix(room));
         }
 
+        [MenuItem("CLOCK OUT/Audit/Capture lobby audio")]
+        public static void LobbySound()
+        {
+            var room=Current();
+            if(AudioSettings.speakerMode!=AudioSpeakerMode.Stereo)
+                throw new InvalidOperationException("Stereo required for lobby recording.");
+            room.StartCoroutine(Mix(room,true));
+        }
+
         // Existing game output only. Keep audio capture separate from profiling and video.
-        static IEnumerator Mix(Overtime room)
+        static IEnumerator Mix(Overtime room,bool lobby=false)
         {
             int rate = AudioSettings.outputSampleRate;
             int original = Time.captureFramerate;
@@ -207,7 +216,8 @@ namespace ClockOut.Editor
                 Time.captureFramerate = 30;
                 started = AudioRenderer.Start();
                 if (!started) throw new InvalidOperationException("Audio capture unavailable");
-                using var file = new BinaryWriter(File.Create(Output + "mix.wav"));
+                string path=Output+(lobby?"lobby":"mix");
+                using var file = new BinaryWriter(File.Create(path+".wav"));
                 file.Write(Encoding.ASCII.GetBytes("RIFF"));
                 file.Write(0);
                 file.Write(Encoding.ASCII.GetBytes("WAVEfmt "));
@@ -220,18 +230,45 @@ namespace ClockOut.Editor
                 file.Write((short)16);
                 file.Write(Encoding.ASCII.GetBytes("data"));
                 file.Write(0);
-                foreach (var label in new[] { "Ambience", "Printer", "Attack" })
+                foreach (var label in lobby?new[]{"Lobby"}:new[] { "Ambience", "Printer", "Attack" })
                 {
                     Result = "Capturing " + label;
-                    room.ReviewFrom(label == "Printer" ? OfficeEncounter.Area.PrintRoom : OfficeEncounter.Area.Engineering);
+                    room.ReviewFrom(lobby?OfficeEncounter.Area.Lobby:label == "Printer" ? OfficeEncounter.Area.PrintRoom : OfficeEncounter.Area.Engineering);
                     var game = room.Game;
                     var sources = room.GetComponentsInChildren<AudioSource>();
                     var ring = Array.Find(sources, x => x.clip && x.clip.name == "Desk extension");
                     bool leave = false, opened = false;
                     int ticks = 0;
-                    for (int i = 0; i < 600; i++)
+                    int scannerFrames=0,cartFrames=0;
+                    for (int i = 0; i < (lobby?2100:600); i++)
                     {
                         var cmd = new OfficeHud.Commands();
+                        if(lobby)
+                        {
+                            // Render the approach too. Advancing the scanner and return trip in
+                            // one Editor frame would sum all those footsteps into one transient.
+                            cmd.Down=!game.Gripping && !game.Broken;
+                            if(!game.ScannerOffline)
+                            {
+                                if(game.Player<game.ExitX-.05f)cmd.Move=1;
+                                else cmd.Use=true;
+                            }
+                            else if(game.Panel==OfficeEncounter.View.Scanner)
+                            {
+                                if(++scannerFrames>=78)game.Close();
+                            }
+                            else if(!game.Gripping && !game.Broken && game.Player>OfficeEncounter.Cart+.98f)cmd.Move=-1;
+                            else if(!game.Broken)
+                            {
+                                cmd.Up=cartFrames==0 || cartFrames>=21 && (cartFrames-21)%12==0;
+                                cartFrames++;
+                            }
+                            else if(game.CrashAge>1.1f && !game.Hidden && !game.Busy)
+                            {
+                                if(game.Player<OfficeEncounter.Sofas[0]-.04f)cmd.Move=1;
+                                else cmd.Use=true;
+                            }
+                        }
                         if (label == "Attack") cmd.Move = 1;
                         if (label == "Printer" && !game.Departing)
                         {
@@ -261,10 +298,14 @@ namespace ClockOut.Editor
                         }
                         report.AppendLine(FormattableString.Invariant($"{label},{i},{game.Player:F2},{game.Walker:F2},{game.State},{ring.isPlaying},{max:F6},{Math.Sqrt(sum / length):F6}"));
                         count++;
+                        if(lobby && max>=1)throw new InvalidOperationException("Clipped lobby mix at frame "+i);
+                        if(lobby && game.CrashAge>=16)break;
                         if (label == "Ambience" && i == 119) break;
                         if (game.Departing) opened = true;
                         if (game.Outcome != OfficeEncounter.Result.Playing && ++ticks >= 60) break;
                     }
+                    if(lobby && (!game.Hidden || !game.ClearDesk || game.Patrols.Length!=5))
+                        throw new InvalidOperationException("Missing five-patrol pass");
                     if (label == "Printer" && !opened || label == "Attack" && game.Captor == null)
                         throw new InvalidOperationException("Incomplete cue sequence " + label);
                 }
@@ -273,7 +314,7 @@ namespace ClockOut.Editor
                 file.Write(bytes - 8);
                 file.Seek(40, SeekOrigin.Begin);
                 file.Write(bytes - 44);
-                File.WriteAllText(Output + "mix.csv", report.ToString());
+                File.WriteAllText(path+".csv", report.ToString());
                 Result = $"Audio complete. {count} frames at 30 Hz, {rate} Hz stereo.";
             }
             finally

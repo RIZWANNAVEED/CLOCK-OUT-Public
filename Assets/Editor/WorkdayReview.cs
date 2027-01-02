@@ -123,6 +123,10 @@ namespace ClockOut.Editor
             var chest=GameObject.Find("Ayaan/Body/Spine").transform;
             var head=GameObject.Find("Ayaan/Body/Head").transform;
             float centre=back.position.x+.62f;
+            var left=GameObject.Find("Ayaan/Body/FarElbow").GetComponent<SpriteRenderer>();
+            var right=GameObject.Find("Ayaan/Body/NearElbow").GetComponent<SpriteRenderer>();
+            Check(Mathf.Abs(left.transform.position.y-right.transform.position.y)<.012f &&
+                left.sortingOrder==right.sortingOrder,"Uneven seated sleeve joints");
             Check(Mathf.Abs(centre+1.704f)<.025f && Mathf.Abs(chest.position.x-centre)<.04f &&
                 Mathf.Abs(head.position.x-centre)<.105f,"Seat, spine and monitor out of line");
             if(resting)
@@ -218,6 +222,8 @@ namespace ClockOut.Editor
                         if(tag=="Calls" && (age>=44 && age<44.08f || age>=50 && age<50.08f)
                             || tag=="Broadcast" && age>=73 && age<73.08f)CheckHandset(false);
                         if(tag=="Outside" && age>=57.4f && age<57.48f)CheckHandset(true);
+                        if(tag=="Outside" && age>=66.5f)
+                            Check(Object.FindFirstObjectByType<OfficeDoor>().Opening==0,"Premature fire door opening");
                         if(first)
                         {
                             Check(room.PresentingThreat==(tag=="Calls" || tag=="Outside" || tag=="Broadcast" ||

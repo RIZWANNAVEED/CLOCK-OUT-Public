@@ -1,5 +1,21 @@
 # CLOCK OUT • Security doors
 
+## v33 office puzzles
+
+**Hard wiring** has two boards. Connect the three pairs on a 5 × 5 board, then the four pairs on a 6 × 6 board. Match the letters or colors. Each stage has 26.25 seconds with the current scene settings. The Walker keeps his position when the next board starts. Retry returns to board one. Each stage picks a different pattern from its previous attempt in this session, with a random rotation. Closing the panel preserves completed wires on the current board and leaves the clock running. Easy and Medium remain single boards.
+
+**Power Failure** requires two separate keys on every difficulty. Inspect the locked gate. Once both Walkers pass, inspect the supervisor’s desk and move the papers. Tap the plain metal box. The panel says “Box is locked. You need to find the key.” Ayaan’s thought follows after 1.25 seconds of play. The search starts on the tap, so you can close the panel immediately. Search Administration, Technical Support and Maintenance for a small key with a red tag. Return to the supervisor, move the papers, tap the box and then take the longer gate key. E or Space also works inside the desk panel. The small key cannot open the gate. The unlocked box stays open if you close the panel. Patrols stay active during the search.
+
+Retry restarts the search with the same small key location. The first three saved desk values keep their original desks. For saves pointing to the supervisor, the existing slip number chooses one of the other three desks. Save fields and checkpoint IDs are unchanged. Earlier desk pictures below predate the box.
+
+## v31 service gate
+
+The physical key and turn still open the MeetingSuite gate. Its completion now loads **26 · Blocked stairs**. Progress through [No Way Down](NO_WAY_DOWN.md) to enter The Rescue. Direct loads at 19 continue to open the original glass-room encounter.
+
+## Engineering after v30
+
+Approach the closed steel cabinet to the left of the fire door. Tap **INSPECT** to identify the power failure. Tap **OPEN** to swing the lid aside and start the timed wiring puzzle. These are two presses of the same contextual control. Inspecting alone never starts the timer. Closing the puzzle keeps the wiring and countdown active. Retrying after timeout resets the cabinet to its closed, uninspected state. The corridor only becomes visible after power is restored.
+
 **[v29](PROJECT_STATUS.md)**
 
 Check office puzzles under the steady rainy light. The two later parking inspections use separate photographs for the wire and the security ID.
@@ -14,13 +30,13 @@ Use **Check office rules** for the timed and phone routes. Run **Check security 
 
 ## Current third section • Power Failure
 
-The old Meeting Suite slot is now [the service aisle](References/Power_Service.png). Press GATE to reveal the [padlock](References/Power_Gate.png). Closing the panel leaves the patrol investigating. Use the east desk to let the pair pass. The key changes desks with each new game and remains there after a retry. The inventory [key](References/Power_Carrying.png) is consumed after [turning the lock](References/Power_Turning.png). Move right to cross the [open gate](References/Power_GateOpen.png).
+The old Meeting Suite slot is now [the service aisle](References/Power_Service.png). Press GATE to reveal the [padlock](References/Power_Gate.png). Closing the panel leaves the patrol investigating. Use the east desk to let the pair pass. The small key’s desk is chosen at New Game and stays the same after a retry. The inventory [key](References/Power_Carrying.png) is consumed after [turning the lock](References/Power_Turning.png). Move right to cross the [open gate](References/Power_GateOpen.png).
 
 The Editor test selects Administration to exercise the longest return route. See [Administration](References/Power_Search0.png), [Technical Support](References/Power_Search1.png), [Maintenance](References/Power_Search2.png) and [Supervisor](References/Power_Search3.png). The fixed test placement is confined to the review profile.
 
 ## Player route
 
-New Game follows the existing morning story and starts Overtime under the Software desk. The four Engineering crossings and Networks midpoint remain. The final East Wing door blocks travel. The red electrical cabinet is immediately left of the door. PANEL starts the countdown. Drag between like terminals, turning at cell centers. Starting at either end replaces that color. Backtracking one cell undoes a segment. Lifting before the second terminal cancels that incomplete path. Close preserves completed routes and leaves the clock running. Pause holds gameplay. When power returns, walk to the open door and use EXIT.
+New Game follows the existing morning story and starts Overtime under the Software desk. The four Engineering crossings and Networks midpoint remain. The final East Wing door blocks travel. The red electrical cabinet is immediately left of the door. OPEN starts the countdown. Drag between like terminals, turning at cell centers. Starting at either end replaces that color. Backtracking one cell undoes a segment. Lifting before the second terminal cancels that incomplete path. Close preserves completed routes and leaves the clock running. Pause holds gameplay. When power returns, walk to the open door and use EXIT.
 
 The East Wing Walker approaches during wiring. An unattended panel can still get Ayaan caught. Retry after a panel failure places him beside the cabinet with a fresh board. This nearby retry lasts for the current attempt. Persistent Continue still uses the earlier campaign checkpoints.
 

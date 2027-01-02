@@ -2,7 +2,30 @@ using UnityEngine;
 
 namespace ClockOut
 {
-    // Original synthesized cues for testing timing and direction on headphones or a phone.
+    // Short, mono shoe contacts shared by the campaign. Infected use the two duller takes.
+    sealed class FootstepSet
+    {
+        readonly AudioClip[] clips=new AudioClip[5];
+        int player,infected;
+        public FootstepSet()
+        {
+            for(int i=0;i<clips.Length;i++)clips[i]=Resources.Load<AudioClip>("Workday/TileFoot"+i);
+        }
+        public AudioClip Next(bool walker=false)
+        {
+            int i=walker?3+infected:player;
+            if(walker)infected=1-infected;
+            else player=(player+1)%3;
+            return clips[i];
+        }
+        public void Play(AudioSource source,float gain,bool walker=false)
+        {
+            var clip=Next(walker);
+            if(clip)source.PlayOneShot(clip,gain);
+        }
+    }
+
+    // Tile foley follows the rig contacts. Alert and attack cues use the game clock.
     public sealed class OfficeSound
     {
         const int Rate = 22050;
@@ -10,9 +33,11 @@ namespace ClockOut
         readonly AudioSource ring, room, steps, heart, music;
         public bool HasMusic => music.clip != null;
         float level = 1;
-        readonly AudioClip shoe, drag, latch;
+        readonly AudioClip drag, latch;
         readonly AudioClip snarl, grab, bite, fall;
         bool chasing;
+        readonly FootstepSet feet=new();
+        float nextScuff;
 
         public OfficeSound(GameObject owner)
         {
@@ -34,7 +59,7 @@ namespace ClockOut
                 low += .14f * (Noise() - low);
                 rain += .18f * (low - rain);
                 float edge = Mathf.Clamp01(Mathf.Min(t, 6 - t) * 80);
-                return .43f * rain * edge + .095f * Wave(55, t) + .045f * Wave(82.5f, t);
+                return .43f * rain * edge;
             });
             room.volume = RainVolume;
             room.loop = true;
@@ -56,7 +81,6 @@ namespace ClockOut
             ring.volume = .42f;
             ring.panStereo = -.55f;
             ring.loop = true;
-            shoe = Clip("Shoe", .21f, t => (.4f * Noise() + .42f * Wave(104 - 105 * t, t)) * Mathf.Exp(-27 * t));
             drag = Clip("Scuff", .36f, t => (.44f * lowPass(Noise()) + .37f * Wave(73, t)) * Mathf.Exp(-10 * t));
             latch = Clip("Fire door", 1.42f, t =>
             {
@@ -117,7 +141,8 @@ namespace ClockOut
             if(room)room.volume=Mathf.MoveTowards(room.volume,RainVolume*level*gain,dt*.077f);
         }
 
-        public void DayStep(AudioSource source) => source.PlayOneShot(shoe,.105f);
+        public void DayStep(AudioSource source) => feet.Play(source,.16f);
+        public void WalkerStep(AudioSource source) => feet.Play(source,.15f,true);
 
         public void Morning(bool active)
         {
@@ -144,13 +169,14 @@ namespace ClockOut
         public void Update(OfficeEncounter game, bool footfall, float scuff, float fear)
         {
             bool playing = game.Outcome == OfficeEncounter.Result.Playing;
-            if (game.Elapsed == 0) steps.Stop();
+            if (game.Elapsed == 0){steps.Stop();nextScuff=0;}
+            bool lobby=game.Lobby || game.InLiftArea && game.Floor==null && game.Parking==null;
             float tension = Mathf.InverseLerp(.47f, 1, fear);
-            heart.volume = playing ? .29f * tension * tension * level : 0;
+            heart.volume = playing ? (lobby?.13f:.29f) * tension * tension * level : 0;
             heart.pitch = Mathf.Lerp(.9f, 1.36f, tension);
             if (game.Ringing && playing && !ring.isPlaying) ring.Play();
             if ((!game.Ringing || !playing) && ring.isPlaying) ring.Stop();
-            if (game.Chase && !chasing) steps.PlayOneShot(snarl, .51f);
+            if (game.Chase && !chasing) steps.PlayOneShot(snarl,lobby?.24f:.51f);
             chasing = game.Chase;
             if (!playing)
             {
@@ -158,11 +184,14 @@ namespace ClockOut
                 else steps.PlayOneShot(grab, .68f);
                 return;
             }
-            if (footfall)
+            if(footfall)feet.Play(steps,game.Crouch>.5f?.048f:game.Running?.22f:.16f);
+            // PoseWalkers supplies the closest audible contact. Limit only crowd sound,
+            // keeping the player's timing and the simulation's hearing rules independent.
+            if(scuff>0 && game.Elapsed>=nextScuff)
             {
-                steps.PlayOneShot(shoe, game.Running ? .52f : game.Crouch>.5f?.035f:.13f);
+                nextScuff=game.Elapsed+(game.Chase?.19f:.26f);
+                feet.Play(steps,scuff*(footfall?.18f:.32f),true);
             }
-            if (scuff > 0) steps.PlayOneShot(drag, scuff);
         }
 
         public void Struggle(OfficeEncounter game, float previous, float current)
@@ -175,7 +204,7 @@ namespace ClockOut
 
         public void Release()
         {
-            foreach (var clip in new[] {room.clip, ring.clip, heart.clip, shoe, drag, latch, snarl, grab, bite, fall})
+            foreach (var clip in new[] {room.clip, ring.clip, heart.clip, drag, latch, snarl, grab, bite, fall})
                 Object.Destroy(clip);
         }
     }

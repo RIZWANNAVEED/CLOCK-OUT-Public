@@ -1,4 +1,10 @@
-# CLOCK OUT — teammate and Codex handoff
+# CLOCK OUT — project status
+
+## Android v33 · 1.0.33 (33)
+
+[Get the Android APK](https://github.com/RIZWANNAVEED/CLOCK-OUT-Public/releases/download/v33/CLOCK-OUT-Overtime-v33.apk) · [Release notes](https://github.com/RIZWANNAVEED/CLOCK-OUT-Public/releases/tag/v33)
+
+The campaign has eleven chapters and 28 playable checkpoints. [No Way Down](NO_WAY_DOWN.md) adds the security desk, speaker routes and skybridge before The Rescue. [Security doors](SECURITY_DOORS.md) explains the two timed boards on Hard and the locked box in Power Failure. Existing saves keep their checkpoint numbers. The following v29 and earlier entries are historical.
 
 ## Android v29 · 1.0.29 (29)
 

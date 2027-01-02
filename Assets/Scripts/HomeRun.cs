@@ -117,9 +117,14 @@ namespace ClockOut
             if(checkpoint==18){Metres=Length;Index=Course.Length;Memory=3;Enter(Beat.Gate);}
             else Enter(checkpoint==17?Beat.Run:Beat.Blackout);
         }
+        internal void CancelTap()
+        {
+            Primed=0;
+            tapRemaining=0;
+        }
         void Enter(Beat state)
         {
-            State=state;Age=0;Count=0;TapAge=1;Primed=0;tapRemaining=0;
+            State=state;Age=0;Count=0;TapAge=1;CancelTap();
             if(state==Beat.Run)Save=17;
             if(state==Beat.Gate){Save=18;Depth=0;Lead=6;Lane=0;}
         }
@@ -224,15 +229,16 @@ namespace ClockOut
         void Run(float dt,RunInput input)
         {
             Stumble=Max(0,Stumble-dt);Recoil=Max(0,Recoil-dt);
-            if((tapRemaining-=dt)<=0 || Turning)Primed=0;
+            // The deadline is exclusive. Absorb float subtraction error across substeps.
+            if(Primed!=0 && ((tapRemaining-=dt)<=.00001f || Turning))CancelTap();
             if(input.left!=input.right && Stumble<.55f && !Turning)
             {
                 int direction=input.left?-1:1;
-                if(Lane==direction)Primed=0;
+                if(Lane==direction)CancelTap();
                 else if(input.swipe || Primed==direction)
                 {
                     Lane+=direction;
-                    Primed=0;
+                    CancelTap();
                 }
                 else
                 {
@@ -260,7 +266,7 @@ namespace ClockOut
             if(Gap>0)return;
             Hazard h=Next;
             bool safe=!h.Hits(Depth);
-            Passed=safe;Index++;Primed=0;
+            Passed=safe;Index++;CancelTap();
             if(safe)return;
             if(h.kind==Kind.Infected && Abs(Depth-h.lane)<Tuning.DodgeRadius)
             {

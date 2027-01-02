@@ -159,21 +159,20 @@ namespace ClockOut
                 previousPhase=g.Phase;
                 switch(g.Phase)
                 {
-                    case LiftPhase.Fault:fx.PlayOneShot(Resources.Load<AudioClip>("Workday/Disconnect"));break;
-                    case LiftPhase.Ready:fx.PlayOneShot(click);break;
+                    case LiftPhase.Fault:fx.PlayOneShot(latch,.48f);break;
+                    case LiftPhase.Ready:fx.PlayOneShot(click,.42f);break;
                     case LiftPhase.Enter:fx.PlayOneShot(roller,.3f);break;
                     case LiftPhase.Closing:fx.PlayOneShot(latch,.45f);break;
-                    case LiftPhase.Descend:fx.PlayOneShot(fall);fx.PlayOneShot(breath);fx.PlayOneShot(roller,.25f);break;
-                    default:fx.PlayOneShot(click);break;
+                    case LiftPhase.Descend:fx.PlayOneShot(fall,.53f);fx.PlayOneShot(breath,.22f);fx.PlayOneShot(roller,.18f);break;
+                    default:fx.PlayOneShot(click,.34f);break;
                 }
             }
-            if(lastButtons>=0 && g.Buttons!=lastButtons){lastButtons=g.Buttons;fx.PlayOneShot(click);}
-            if(g.Hits!=lastHits){lastHits=g.Hits;fx.PlayOneShot(fall);fx.PlayOneShot(steps,.38f);}
+            if(lastButtons>=0 && g.Buttons!=lastButtons){lastButtons=g.Buttons;fx.PlayOneShot(click,.32f);}
+            if(g.Hits!=lastHits){lastHits=g.Hits;fx.PlayOneShot(fall,.36f);}
             if(g.Elapsed>=nextSound && g.Phase<LiftPhase.Descend)
             {
-                nextSound=g.Elapsed+3.6f;
-                fx.PlayOneShot(g.Phase==LiftPhase.Calling?roller:growl,g.Phase<LiftPhase.Enter?.28f:.7f);
-                fx.PlayOneShot(breath,.29f);
+                nextSound=g.Elapsed+4.8f;
+                fx.PlayOneShot(g.Phase==LiftPhase.Calling?roller:growl,g.Phase<LiftPhase.Enter?.12f:.21f);
             }
         }
         public static Rect RelayRect(int i)=>i==10?new Rect(252,621,196,81):i==9?new Rect(469,621,212,81):new Rect(80+201*(i%3),112+166*(i/3),191,157);

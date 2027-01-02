@@ -119,10 +119,10 @@ namespace ClockOut
             else
             {
                 Key(5,"II");
-                if(r.Moving && b!=Beat.Crawl || b is Beat.Grab or Beat.Sync or Beat.GlassRoom)
+                if(!r.Arriving && (r.Moving && b!=Beat.Crawl || b is Beat.Grab or Beat.Sync or Beat.GlassRoom))
                 {
                     Fill(new Rect(24,23,490,94),Ink,7);Fill(new Rect(24,23,5,94),Gold);
-                    Text(new Rect(38,27,460,34),"04     /     THE RESCUE",21,Ice);
+                    Text(new Rect(38,27,460,34),Campaign.Number(19)+"     /     THE RESCUE",21,Ice);
                     Text(new Rect(33,61,474,50),r.Objective,23,White);
                 }
                 if(r.Moving)
@@ -190,7 +190,7 @@ namespace ClockOut
                 }
                 if(b==Beat.Free && r.Age<.52f)Notice(Counter(r.Hits),Mint,514);
                 if(b==Beat.Chase || b==Beat.FinalRun)Notice("Run right. Keep Sana close.",Ice);
-                if(r.Caption.Text!=null)
+                if(!r.Arriving && r.Caption.Text!=null)
                 {
                     var l=r.Caption;var box=new Rect(329,646,776,117);
                     GUI.color=new Color(1,1,1,r.Opacity);
@@ -202,7 +202,7 @@ namespace ClockOut
                 }
                 if(b==Beat.Capture)Fade((r.Age-1.3f)*1.05f);
                 if(b==Beat.Complete)Fade(r.Age);
-                if(b==Beat.GlassRoom)Fade(1-r.Age*1.6f);
+                if(b==Beat.GlassRoom && !r.FromBridge)Fade(1-r.Age*1.6f);
                 if(b==Beat.GrilleFall)Fade((r.Age-1.85f)*2);
             }
             GUI.color=colour;GUI.matrix=saved;

@@ -39,7 +39,7 @@ namespace ClockOut
         public bool BothLow=>Protected && Sana.Low>.55f && Covered(Sana.X);
         public static float Window=>3*Tuning.Window;
         public static readonly (float x,float half,int type)[] Cover={
-            (-.45f,1.15f,3),(2.33f,1.1f,4),(7.85f,.66f,3),(19.34f,1.18f,4),
+            (.24f,.79f,3),(2.33f,1.1f,4),(7.85f,.66f,3),(19.34f,1.18f,4),
             (22.21f,1.57f,3),(25.97f,1.55f,4),(29.43f,1.4f,3),(31.45f,.83f,0),
             (34.99f,1.22f,3),(39.67f,1.56f,4),(42.7f,1.03f,3),(48.85f,1.32f,3),(50.97f,.69f,0),(55f,1.4f,4),(60.6f,1.52f,3),(65.24f,.7f,0),(70.7f,1.47f,4),(74.97f,1.03f,3)};
         public static bool Covered(float x)
@@ -65,6 +65,29 @@ namespace ClockOut
         public bool Open,LeftOn,RightOn,Sprinting,SanaCaught,Crouched;
         bool warned,seen,stage,shuffle,whisper,chairNoise;
         float lastStep,delay;
+        public bool FromBridge {get;private set;}
+        public float ArrivalTime {get;private set;}
+        public const float StepOut=.86f, ClearDoor=1.23f;
+        public float ArrivalDepth=>Arriving?1-Clamp01(ArrivalTime/StepOut):0;
+        public bool Arriving=>FromBridge && ArrivalTime<2.72f;
+        internal void EnterWorkshop(CrossingRun crossing)
+        {
+            FromBridge=true;
+            X=ServiceDoor.InsideX;
+            Stride=crossing.Stride;Speed=0;
+        }
+        void StepInside(float dt)
+        {
+            float before=ArrivalTime;
+            ArrivalTime+=dt;
+            float last=X;
+            if(ArrivalTime>=ClearDoor)X=MoveTowards(X,0,dt*1.38f);
+            Speed=(X-last)/dt;
+            Stride=Repeat(Stride+(X-last)/1.48f,1);
+            if((before<.43f && ArrivalTime>=.43f) || (before<.86f && ArrivalTime>=.86f) ||
+                (before<2.18f && ArrivalTime>=2.18f))CueSound=Sound.Foot;
+            if(before<1.81f && ArrivalTime>=1.81f)CueSound=Sound.Metal;
+        }
         public bool Moving=>State is Beat.Cabinet or Beat.Crawl or Beat.Escort or Beat.Controls or Beat.Passage or Beat.Chase or Beat.FinalRun or Beat.Exit;
         public bool Companion=>State is Beat.Escort or Beat.Controls or Beat.Passage;
         public bool Pair=>State==Beat.Controls && Sana.Ready && Abs(X-SwitchB)<.66f;
@@ -113,7 +136,11 @@ namespace ClockOut
                 else Dialogue(Beat.GlassRoom,Glass);
             }
             else {Case=Vent;Restore(checkpoint);}
-            for(int i=0;i<Infected.Length;i++)Infected[i].StrideScale=WalkerCast.Stride(WalkerCast.Rescue(i));
+            for(int i=0;i<Infected.Length;i++)
+            {
+                Infected[i].StrideScale=WalkerCast.Stride(WalkerCast.Rescue(i));
+                if(i>=2 && i<=4)Infected[i].LaneScale=Patrol.RearScale;
+            }
         }
         void Restore(int id)
         {
@@ -156,16 +183,17 @@ namespace ClockOut
             if(key.duck && State!=Beat.Crawl)Crouched=!Crouched;
             Low=MoveTowards(Low,Crouched?1:0,dt*6);
             int dir=(key.right?1:0)-(key.left?1:0);
-            if(dir!=0)Side=dir;
             bool crawl=State==Beat.Crawl;
             float limit=crawl?1.35f:Low>.45f?1.64f:key.run || State is Beat.Chase or Beat.FinalRun?4.1f:2.35f;
-            if(crawl)Side=1;
             if(crawl && X>WeakStart && X<WeakEnd)limit=.54f;
             Speed=MoveTowards(Speed,dir*limit,dt*(dir==0?24:16));
             float before=X;
             X=Clamp(X+dt*Speed,left,right);
             float dx=Abs(X-before);
             if(dx<.00001f)Speed=0;
+            if(crawl)Side=1;
+            else if(Speed!=0)Side=Speed>0?1:-1;
+            else if(dir!=0)Side=dir;
             Sprinting=Abs(Speed)>2.75f;
             Stride=Repeat(Stride+(crawl?(X-before)/.85f:dx/(Sprinting?2.95f:1.48f)),1);
             lastStep+=dx;
@@ -395,6 +423,9 @@ namespace ClockOut
 
         public void Tick(float dt,RescueInput k)
         {
+            // Only a live crossing plays the entrance. Direct loads and retries keep
+            // their original patrol, dialogue and checkpoint timing.
+            if(Arriving){StepInside(dt);return;}
             Clock+=dt;Age+=dt;Pulse=Max(0,Pulse-dt);Alert=Max(0,Alert-dt);
             if(ChairAge>=0)ChairAge+=dt;
             if(Seal>0 && Seal<1)

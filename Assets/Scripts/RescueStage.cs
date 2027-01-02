@@ -22,6 +22,7 @@ namespace ClockOut
         readonly SortingGroup[] wrists=new SortingGroup[6];
         readonly SpriteRenderer cabinet,bent,grille,outlet,shutter,chair,barrier,signal,glint;
         readonly Transform slider;
+        readonly ServiceDoor serviceDoor;
         readonly Material plain,halo;
         readonly Sprite white;
         readonly Shader shader=Resources.Load<Shader>("RunHome/Street");
@@ -89,6 +90,12 @@ namespace ClockOut
                 if(i==3)s.color=new Color(.81f,.88f,1);
                 if(i==7)s.color=new Color(.72f,.8f,.91f);
             }
+            var doorArt=Resources.Load<Texture2D>("Twelfth/parts");
+            // Reverse angle. Only the bridge glazing is visible back through the doorway.
+            var glass=Resources.Load<Texture2D>("Twelfth/span");
+            var beyond=Part("Bridge through door",-11,Slice(glass,.127f,.035f,.104f,.457f),plain);
+            serviceDoor=new ServiceDoor(ServiceDoor.InsideX,beyond,(name,order,u,v,w,h)=>
+                Part(name,order,Slice(doorArt,u/1774,v/887,w/1774,h/887),plain),true);
             var kit=Tex("Fixtures");var metal=Ink(0,new Color(.81f,.88f,.98f));metal.mainTexture=kit;
             var props=new[]{Slice(kit,.027f,.018f,.27f,.484f),Slice(kit,.339f,.024f,.322f,.474f),
                 Slice(kit,.67f,.026f,.328f,.477f),Slice(kit,.003f,.631f,.322f,.334f),
@@ -194,6 +201,7 @@ namespace ClockOut
         public void Render(RescueRun r,OfficeEncounter game,float dt)
         {
             var b=r.State;float a=r.Age,t=r.Clock;
+            serviceDoor.Swing(r.Arriving?1-S((r.ArrivalTime-1.08f)/.73f):0);
             bool bite=b is Beat.Capture or Beat.Retry;
             bool falling=b==Beat.GrilleFall;
             bool vent=b is Beat.Crawl or Beat.Climb or Beat.Drop;
@@ -223,7 +231,7 @@ namespace ClockOut
                 dust[i].transform.localPosition=new Vector3(Vent+Repeat(i*3.11f+t*.17f,10.14f),3.35f+Sin(i+t*.56f)*.45f);
             var pose=new StreetPose{side=r.Side,stride=r.Stride,pace=Clamp01(Abs(r.Speed)/1.54f),walking=!r.Sprinting,
                 crouch=r.Low,effort=sprint?.97f:.24f};
-            if(b is Beat.GlassRoom or Beat.Rescue or Beat.Stairs || b==Beat.Goodbye && a>=.82f)
+            if((b==Beat.GlassRoom && x>=0) || b is Beat.Rescue or Beat.Stairs || (b==Beat.Goodbye && a>=.82f))
             {
                 pose.settled=true;pose.relief=.66f;pose.effort=0;
                 pose.gesture=r.Caption.Speaker=="AYAAN"?r.Gesture:0;
@@ -284,8 +292,11 @@ namespace ClockOut
             if(b is Beat.Rescue or Beat.Rejoin)y=CabinFloor*r.HeroDepth;
             bool behind=inside && r.HeroDepth>.5f;
             ayaan.transform.localScale=Vector3.one*(inside?Lerp(1,.946f,b==Beat.Drop?S(a):r.HeroDepth):1);
+            if(r.Arriving)y=ServiceDoor.Depth*r.ArrivalDepth;
             if(!falling && b!=Beat.Climb && (b!=Beat.Drop || a>1.72f))Contact(0,x,y,behind?-16:22);
-            ayaan.Street(new Vector2(x,y),behind?-15:25,dt,pose,bite && !r.SanaCaught?game:null,a);
+            if(r.Arriving && r.ArrivalTime<ClearDoor)
+                ayaan.Threshold(new Vector2(x,y),1-S((r.ArrivalTime-StepOut)/(ClearDoor-StepOut)),1-r.ArrivalDepth,true);
+            else ayaan.Street(new Vector2(x,y),behind?-15:25,dt,pose,bite && !r.SanaCaught?game:null,a);
             for(int i=0;i<walkers.Length;i++)
             {
                 var z=r.Infected[i];var w=walkers[i];w.Role=WalkerCast.Rescue(i);float zx=z.X;
@@ -299,7 +310,8 @@ namespace ClockOut
                 if(visible && Abs(zx-x)>12 && b!=Beat.GlassRoom)visible=false;
                 w.gameObject.SetActive(visible);
                 if(!visible)continue;
-                var p=new StreetPose{side=z.Facing,pace=z.moving,walking=!sprint,stride=Repeat(z.gait+i*.27f,1)};
+                var p=new StreetPose{side=z.Facing,pace=z.moving,walking=!sprint,stride=Repeat(z.gait+i*.27f,1),
+                    cycle=z.Cycle,runBlend=z.RunBlend};
                 if(falling || i==1 && vent && Abs(zx-x)<1.65f)
                 {
                     p.side=1;p.grip=falling?1:S((1.65f-Abs(zx-x))/.75f);
@@ -346,6 +358,8 @@ namespace ClockOut
                 bool pack=i>=2 && (sprint || grab || b==Beat.Free || r.Seal>0);
                 float ground=holding?.055f+Detour(zx):catcher?0:pack?.10f+.045f*(i%3)+Detour(zx):
                     i>=2 && b>=Beat.Escort && b<=Beat.Passage?.39f:.247f;
+                // The scale pivot is the sole, so a background guard stays on its floor.
+                w.transform.localScale=Vector3.one*(catcher || holding || p.grip>0?1:z.LaneScale);
                 Contact(2+i,zx,ground,pack?3:-2);
                 w.Street(new Vector2(zx,ground),holding?10:catcher?26:pack?5+i:-1,dt,p,catcher && !r.SanaCaught?game:null,a);
             }
@@ -353,7 +367,15 @@ namespace ClockOut
             if(b==Beat.GlassRoom)
             {
                 bool her=r.Caption.Speaker=="SANA";
-                if(r.Sentence==0){cam=9.57f;size=2.02f;}
+                if(r.Sentence==0 && r.FromBridge)
+                {
+                    // Let him clear the sill before following the sound to the guards.
+                    float pan=S(a/1.42f);
+                    cam=Lerp(0,9.57f,pan);
+                    size=Lerp(ServiceDoor.Zoom(view.aspect),2.02f,pan);
+                    cy=Lerp(1.21f,1.32f,pan);
+                }
+                else if(r.Sentence==0){cam=9.57f;size=2.02f;}
                 else if(her || r.Sentence==1){cam=16.97f;size=1.54f;}
                 else if(r.Sentence==6)cam=10.41f;
                 else if(r.Sentence>=7){cam=4.09f;cy=1.71f;size=2.17f;}

@@ -7,6 +7,9 @@ namespace ClockOut
     public static class Difficulty
     {
         public static GameDifficulty Mode {get; private set;}
+        #if UNITY_EDITOR
+        public static void ReviewMode(GameDifficulty mode)=>Use(mode);
+#endif
         internal static void Use(GameDifficulty mode) => Mode=mode;
         public static GameDifficulty Decode(string value) => value switch {
             "Easy"=>GameDifficulty.Easy, "Hard"=>GameDifficulty.Hard, _=>GameDifficulty.Medium };
@@ -31,7 +34,13 @@ namespace ClockOut
         public static float SightGrace => Guided?.16f*Reaction:0;
 
         public static AccessCircuit Wiring() => Guided ? new AccessCircuit(5,15,new[]{0,4,5,9,20,24})
-            : Minimal ? new AccessCircuit(5,12,new[]{0,4,1,3,2,7}) : new AccessCircuit();
+            : Minimal ? AccessCircuit.HardBoard(0,0,0) : new AccessCircuit();
+        public static int Sequences=>Pick(4,3,2);
+        public static float Latch=>Pick(30f,26f,23f);
+        public static float Downpour=>Pick(6f,4.8f,3.8f);
+        public static float GustWarning=>Pick(1.8f,1.35f,1.05f);
+        public static float GripWindow=>Pick(3f,2.2f,1.7f);
+        public static float BreachLead=>Pick(6f,4.5f,3.5f);
         public static int Sana => Pick(3,5,7);
         public static float Pack => Pick(.8f,1f,1.06f);
         // Authored sprint is 4.1 m/s. Even Hard leaves room to pull ahead.

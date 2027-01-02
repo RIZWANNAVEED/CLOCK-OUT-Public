@@ -20,12 +20,13 @@ namespace ClockOut
         AudioSource rescueAudio;
         AudioClip[] rescueSounds;
         float nextPackStep,nextPackVoice;
-        void BeginRescue(int id,bool retry=false)
+        void BeginRescue(int id,bool retry=false,CrossingRun arrival=null)
         {
             ApplyQueuedDifficulty();
             ReleaseRoad();ReleaseHome();
             hud.SetVisible(false);sound.EndTitle();
             Rescue=new RescueRun(id,retry,retry && Rescue?.BrokenGrille==true);
+            if(arrival!=null)Rescue.EnterWorkshop(arrival);
             if(rescueStage==null)
             {
                 rescueStage=new RescueStage(player,walker,wings.SecondWalker);
@@ -79,13 +80,13 @@ namespace ClockOut
             {
                 if(Rescue.Clock>=nextPackStep)
                 {
-                    sound.DayStep(rescueAudio);
-                    nextPackStep=Rescue.Clock+.32f;
+                    sound.WalkerStep(rescueAudio);
+                    nextPackStep=Rescue.Clock+.37f;
                 }
                 if(Rescue.Clock>=nextPackVoice)
                 {
-                    if(Rescue.Age>1)rescueAudio.PlayOneShot(rescueSounds[(int)RescueRun.Sound.Growl],.32f);
-                    nextPackVoice=Rescue.Clock+3.2f;
+                    if(Rescue.Age>1)rescueAudio.PlayOneShot(rescueSounds[(int)RescueRun.Sound.Growl],.18f);
+                    nextPackVoice=Rescue.Clock+4.6f;
                 }
             }
             rescueStage.Render(Rescue,Game,dt);

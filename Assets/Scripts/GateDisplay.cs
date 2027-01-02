@@ -68,13 +68,22 @@ namespace ClockOut
             props[1].enabled=g.Locked;
         }
         void Item(Rect r,int i)=>GUI.DrawTextureWithTexCoords(r,kit,UV(i));
-        void Inventory()
+        static readonly Rect BoxHit=new(107,194,320,236);
+        void SmallKey(Rect r)
+        {
+            Item(r,2);
+            // A red property tag distinguishes the small box key from the long gate key.
+            Fill(new Rect(r.center.x-4,r.yMax-.19f*r.height,8,r.height*.2f),steel,3);
+            Fill(new Rect(r.center.x-r.width*.21f,r.yMax-.05f*r.height,r.width*.42f,r.height*.17f),new Color(.72f,.16f,.09f),4);
+        }
+        void Inventory(bool small)
         {
             var a=Screen.safeArea;
             float s=a.height*.1f;
             var rect=new Rect(a.center.x-s*.5f,Screen.height-a.yMax+12,s,s);
             Fill(rect,ink,9);
-            Item(rect,2);
+            if(small)SmallKey(new Rect(rect.x+s*.13f,rect.y+s*.04f,s*.74f,s*.74f));
+            else Item(rect,2);
         }
         void LockView(OfficeEncounter g)
         {
@@ -100,6 +109,21 @@ namespace ClockOut
             }
             TextAt(new Rect(40,643,676,58),g.HasKey?"Turning the key…":"Locked. A physical key is required.",28,paper);
         }
+        void Lockbox(OfficeEncounter g)
+        {
+            if(g.LockboxOpen)
+            {
+                Item(new Rect(107,135,320,127),3);
+                Fill(new Rect(85,230,368,317),steel,10);
+                Fill(new Rect(100,246,338,285),ink,7);
+                TextAt(new Rect(116,249,304,37),"SERVICE GATE",21,amber);
+                Item(new Rect(175,281,176,176),2);
+                return;
+            }
+            Item(new Rect(107,152,320,320),3);
+            if(g.LockboxSeen && !g.HasBoxKey)
+                TextAt(new Rect(88,429,360,133),"Box is locked.\nYou need to find the key.",24,amber);
+        }
         void SearchView(OfficeEncounter g)
         {
             int i=g.DeskIndex;
@@ -109,16 +133,17 @@ namespace ClockOut
             Fill(new Rect(33,113,688,602),new Color(.18f,.14f,.11f),8);
             Fill(new Rect(64,172,408,415),steel,9);
             Fill(new Rect(76,184,384,391),ink,7);
-            if(u>.32f)
+            if(g.BoxVisible)Lockbox(g);
+            else if(u>.32f)
             {
                 TextAt(new Rect(79,224,374,78),spare?"Stationery  /  Supplies":notes[i],23,paper);
-                if(g.KeyVisible)
+                if(g.BoxKeyVisible)
                 {
                     if(Tuning.Guided)Fill(new Rect(163,269,200,200),new Color(1,.78f,.31f,.19f),18);
-                    Item(new Rect(175,281,176,176),2);
+                    SmallKey(new Rect(197,292,132,132));
                 }
-                else if(!g.SearchingKey || i+1!=g.File.keyDesk || spare)
-                    TextAt(new Rect(89,345,360,106),spare?"Paper clips and blank forms.":Tuning.Minimal?"":"No key here.",25,amber);
+                else if(u>.95f)
+                    TextAt(new Rect(89,345,360,106),spare?"Paper clips and blank forms.":Tuning.Minimal?"":!g.LockboxSeen?"Check the supervisor’s papers.":"No key here.",24,amber);
             }
             if(item==3)Item(new Rect(53,145+285*u,430,451-250*u),3);
             if(item==5)
@@ -141,7 +166,15 @@ namespace ClockOut
             }
             if(i==2){Item(top,6);Item(bottom,7);Photo(new Rect(bottom.x+32,434,158,158),2);}
             if(i==3){Photo(top,6);Item(new Rect(top.x+36,154,150,170),4);Item(bottom,3);Photo(new Rect(bottom.x+85,350,105,105),2);}
-            TextAt(new Rect(39,642,680,60),g.KeyVisible?Tuning.Minimal?"Inspect contents":"Tap the key to take it":u>.5f?"Tap again to put it back":spare?"Open storage drawer":actions[i],25,paper);
+            if(g.BoxVisible && !g.LockboxOpen)
+            {
+                string hint=g.HasBoxKey?"Tap the box to unlock it":!g.LockboxSeen?"Tap the box to open it":
+                    g.ShowBoxThought?OfficeEncounter.BoxThought:"";
+                TextAt(new Rect(47,632,660,80),hint,25,paper);
+                return;
+            }
+            TextAt(new Rect(39,642,680,60),g.KeyVisible?"Take the gate key":g.BoxKeyVisible?"Take the small key":
+                u>.5f?"Tap again to put it back":spare?"Open storage drawer":actions[i],25,paper);
         }
     }
 }

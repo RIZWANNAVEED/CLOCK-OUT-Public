@@ -14,7 +14,17 @@ namespace ClockOut
         public int rescueReached;
         public bool rescueComplete,completed;
         public int houseReached;
-        public bool Available(int id)=>id==Campaign.Finished?completed:id>=Campaign.House ? id<=Campaign.Upper && id-Campaign.House<houseReached : id>=19 && id<=22
+        public int crossingReached;
+        [SerializeField] int routeVersion;
+        // Only existing players beyond the old gate get the first new stop for replay.
+        void UpgradeRoute()
+        {
+            if(routeVersion==0 && (furthest>=5 && furthest<=18 || rescueReached>0 || houseReached>0 || completed || rescueComplete))
+                crossingReached=Mathf.Max(1,crossingReached);
+            crossingReached=Mathf.Clamp(crossingReached,0,4);
+            routeVersion=1;
+        }
+        public bool Available(int id)=>Campaign.Crossing(id) ? id-Campaign.Stairs<crossingReached : id==Campaign.Finished?completed:id>=Campaign.House ? id<=Campaign.Upper && id-Campaign.House<houseReached : id>=19 && id<=22
             ? id-18<=Mathf.Max(rescueReached,furthest>=5?1:0)
             : id>0 && id<=furthest;
         public string roadHalf;
@@ -48,14 +58,20 @@ namespace ClockOut
 
         static ShiftProfile ReadKey(string key)
         {
+            return Parse(PlayerPrefs.GetString(key,""),key);
+        }
+
+        static ShiftProfile Parse(string json,string key)
+        {
             var p = new ShiftProfile();
-            if (PlayerPrefs.HasKey(key))
+            if (!string.IsNullOrEmpty(json))
             {
-                try { JsonUtility.FromJsonOverwrite(PlayerPrefs.GetString(key), p); }
+                try { JsonUtility.FromJsonOverwrite(json, p); }
                 catch (System.ArgumentException) { p = new ShiftProfile(); }
             }
             p.houseReached=Mathf.Clamp(p.houseReached,0,2);
             p.rescueReached=Mathf.Clamp(p.rescueReached,0,4);
+            p.UpgradeRoute();
             if (p.furthest < 1 || p.furthest > 18 || !p.Available(p.current))
                 p.current = p.furthest = p.rescueReached = 0;
             p.music = Mathf.Clamp(p.music, 0, 10);
@@ -65,6 +81,7 @@ namespace ClockOut
         }
 
 #if UNITY_EDITOR
+        public static ShiftProfile UpgradeFixture(string json)=>Parse(json,null);
         public static ShiftProfile ReadReview() => ReadKey(Key + ".test");
         public static void ClearReview() => PlayerPrefs.DeleteKey(Key + ".test");
 #endif
@@ -77,6 +94,7 @@ namespace ClockOut
 
         public void Save()
         {
+            routeVersion=1;
             if (storage == null) return;
             PlayerPrefs.SetString(storage, JsonUtility.ToJson(this));
             PlayerPrefs.Save();
@@ -84,9 +102,10 @@ namespace ClockOut
 
         public void Reach(int next)
         {
-            if (current == next || next < 1 || next > Campaign.Upper) return;
+            if (current == next || !Campaign.Playable(next)) return;
             current = next;
-            if(next>=Campaign.House)houseReached=Mathf.Max(houseReached,next-Campaign.House+1);
+            if(Campaign.Crossing(next))crossingReached=Mathf.Max(crossingReached,next-Campaign.Stairs+1);
+            else if(Campaign.Finale(next))houseReached=Mathf.Max(houseReached,next-Campaign.House+1);
             else if(next>=19)rescueReached=Mathf.Max(rescueReached,next-18);
             else furthest = Mathf.Max(next, furthest);
             Save();

@@ -159,18 +159,18 @@ namespace ClockOut
         }
 
         static bool Hit(Text key, Vector2 point) =>
-            RectTransformUtility.RectangleContainsScreenPoint(key.rectTransform, point);
+            key.isActiveAndEnabled && RectTransformUtility.RectangleContainsScreenPoint(key.rectTransform, point);
 
-        void Pointer(ref Commands input, Vector2 point, bool pressed)
+        void Pointer(ref Commands input, ref bool west, ref bool east, Vector2 point, bool pressed)
         {
             input.ToggleDown |= pressed && call.isActiveAndEnabled && (call.text=="DOWN" || call.text=="STAND") && Hit(call,point);
-            if (Hit(left, point)) input.Move = -1;
-            if (Hit(right, point)) input.Move = 1;
+            west |= Hit(left, point);
+            east |= Hit(right, point);
             input.Run |= Hit(run, point);
             if (!pressed) return;
-            input.Pause |= pause.isActiveAndEnabled && Hit(pause, point);
-            input.Title |= resultMenu.isActiveAndEnabled && Hit(resultMenu,point);
-            input.Inspect |= inspect.isActiveAndEnabled && Hit(inspect,point);
+            input.Pause |= Hit(pause, point);
+            input.Title |= Hit(resultMenu,point);
+            input.Inspect |= Hit(inspect,point);
             input.Use |= Hit(use, point);
             input.Push |= input.Use && use.text=="PUSH";
             input.Basement |= input.Use && use.text=="B";
@@ -179,19 +179,20 @@ namespace ClockOut
                 Vector2 key=Camera.main.WorldToScreenPoint(new Vector3(OfficeEncounter.BankX,OfficeEncounter.ButtonY,0));
                 input.Basement |= Vector2.Distance(point,key)<=Screen.safeArea.height*.06f;
             }
-            input.Call |= call.isActiveAndEnabled && Hit(call, point);
-            input.Retry |= retry.isActiveAndEnabled && Hit(retry, point);
+            input.Call |= Hit(call, point);
+            input.Retry |= Hit(retry, point);
         }
 
         public Commands Read()
         {
             Fit();
             var input = new Commands();
+            bool west = false, east = false;
             var k = Keyboard.current;
             if (k != null)
             {
-                if (k.aKey.isPressed || k.leftArrowKey.isPressed) input.Move--;
-                if (k.dKey.isPressed || k.rightArrowKey.isPressed) input.Move++;
+                west = k.aKey.isPressed || k.leftArrowKey.isPressed;
+                east = k.dKey.isPressed || k.rightArrowKey.isPressed;
                 input.Run = k.shiftKey.isPressed;
                 input.Pause = k.escapeKey.wasPressedThisFrame;
                 input.ToggleDown=k.downArrowKey.wasPressedThisFrame;
@@ -205,12 +206,14 @@ namespace ClockOut
             }
             var mouse = Mouse.current;
             if (mouse != null && mouse.leftButton.isPressed)
-                Pointer(ref input, mouse.position.ReadValue(), mouse.leftButton.wasPressedThisFrame);
+                Pointer(ref input, ref west, ref east, mouse.position.ReadValue(), mouse.leftButton.wasPressedThisFrame);
             var screen = Touchscreen.current;
             if (screen != null)
                 foreach (var touch in screen.touches)
                     if (touch.press.isPressed || touch.press.wasPressedThisFrame)
-                        Pointer(ref input, touch.position.ReadValue(), touch.press.wasPressedThisFrame);
+                        Pointer(ref input, ref west, ref east, touch.position.ReadValue(), touch.press.wasPressedThisFrame);
+            // Opposing directions cancel regardless of which finger acquired the first touch slot.
+            input.Move = (east ? 1 : 0) - (west ? 1 : 0);
             if (toggle)
             {
                 if (input.Run && !lastPressed) latched = !latched;
@@ -233,8 +236,19 @@ namespace ClockOut
             if(Tuning.Guided || game.RegisterRead && !Tuning.Minimal)return RecordTips[game.File.slip];
             return game.RegisterRead?"Find the slip holder named in the register.":"Trace the access slip in the supervisor’s register.";
         }
-        static readonly string[] GateTips={"","Search administration for the key.","Search technical support for the key.",
-            "Search maintenance for the key.","Search the supervisor’s desk for the key."};
+        static readonly string[] GateTips={"Check Administration for the box key.","Check Technical Support for the box key.",
+            "Check Maintenance for the box key."};
+        static string GateObjective(OfficeEncounter g)
+        {
+            if(g.GateOpen)return "Walk through the open gate.";
+            if(g.HasKey)return "Return to the locked gate.";
+            if(!g.GateSeen)return "Reach the service gate.";
+            if(!g.LockboxSeen)return Tuning.Minimal?"Search the office for the gate key.":"Check the supervisor’s desk for the gate key.";
+            if(g.LockboxOpen)return "Take the gate key from the supervisor’s box.";
+            if(g.RecentBoxThought)return OfficeEncounter.BoxThought;
+            if(g.HasBoxKey)return "Unlock the box at the supervisor’s desk.";
+            return Tuning.Guided?GateTips[g.BoxKeyDesk]:"Find the box key at another desk.";
+        }
 
         public void Show(OfficeEncounter game, Commands input, float endAge)
         {
@@ -255,7 +269,7 @@ namespace ClockOut
             }
             if (game.Outcome != OfficeEncounter.Result.Playing)
             {
-                ending.text = game.Road!=null?(won?"END OF LEVEL 08":
+                ending.text = game.Road!=null?(won?"END OF LEVEL "+Campaign.Number(14):
                     game.Road.State==RoadRun.Beat.Overrun?"GAME OVER\nOverrun by the infected.":"GAME OVER\nVehicle destroyed."):won ? "B   /   BASEMENT\nLobby escaped" : "CAUGHT\nThe Walker bit you.";
                 ending.color = won ? Ice : Danger;
                 retry.text = won ? "PLAY AGAIN" : "RETRY";
@@ -265,7 +279,7 @@ namespace ClockOut
             inspect.transform.parent.gameObject.SetActive(game.CanInspect || game.ByCart || game.Gripping);
             inspect.text=game.Records && game.AtDesk?RecordNames[game.DeskIndex]:
                 game.Records && game.ByFurniture?"STORAGE":"INSPECT";
-            bool assist=Tuning.Guided && game.AtDesk && (game.SearchingKey && game.DeskIndex+1==game.File.keyDesk ||
+            bool assist=Tuning.Guided && game.AtDesk && (game.SearchingKey && game.DeskIndex==game.SearchTarget ||
                 game.Records && !game.File.found && game.DeskIndex==game.File.slip);
             inspect.color=assist?Amber:Paper;
             inspectKey.Display(assist?Amber:Paper,assist);
@@ -308,11 +322,16 @@ namespace ClockOut
             if(game.Records && !chase)
                 objective.text=RecordsObjective(game);
             if(game.Engineering && game.Locked && (game.AtDoor||game.NearBox))
-                objective.text="Door locked. Restore power through the electrical panel.";
-            if(game.Timed)objective.text="Power panel   /   "+Mathf.CeilToInt(game.TimeLeft)+" s remaining";
+                objective.text=!game.NearBox?"Door locked. Check the panel on the left.":
+                    game.BoxInspected?(Tuning.Minimal?"No power. Reconnect both boards to unlock the door.":"No power. Open the panel to reconnect the wires."):"Inspect the electrical panel.";
+            if(game.Timed)objective.text=(game.DoublePanel?game.BoardNumber==1?"Board 1 of 2   /   ":"Board 2 of 2   /   ":"Power panel   /   ")+Mathf.CeilToInt(game.TimeLeft)+" s remaining";
             if(game.Power && !chase)
-                objective.text=game.GateOpen?"Walk through the open gate.":game.HasKey?"Return to the locked gate.":
-                    game.SearchingKey && Tuning.Guided?GateTips[game.File.keyDesk]:game.GateSeen?"Search the office for the gate key.":"Reach the service gate.";
+                objective.text=GateObjective(game);
+            // The key is already in hand. Route guidance alone can send a hidden
+            // player straight into the returning pair after the lure ends.
+            if(game.Power && (game.HasKey || game.HasBoxKey) && game.Hidden && !chase && !lure && !Tuning.Minimal)
+                objective.text=clear?"Clear to leave cover.":game.Cooldown<=0 && game.CanCall?
+                    "Call to draw both Walkers away.":"Stay hidden. Watch both Walkers.";
             if(game.Lobby)
             {
                 objective.text=game.Chase?"Run. Get out of sight.":game.LobbyGoal;
@@ -331,7 +350,7 @@ namespace ClockOut
                 game.Nearest.State == OfficeEncounter.Guard.Return ? "RETURNING" :
                 game.Hidden ? "HIDDEN" : "PATROLLING";
             alert.color = chase ? Danger : lure ? Amber : Ice;
-            use.text = game.Hidden ? "LEAVE" : game.AtRelease ? "PANEL" :
+            use.text = game.Hidden ? "LEAVE" : game.AtRelease ? (game.BoxInspected?"OPEN":"INSPECT") :
                 game.AtDoor ? game.Locked ? game.Records?"KEYPAD":"LOCKED" : "EXIT" : "HIDE";
             use.color = game.AtRelease || game.Records && game.AtDoor ? Amber : !game.Busy && (game.Hidden || game.AtDesk || game.AtDoor && !game.Locked) ? Ice : Muted;
             if(!game.Engineering && !game.Hidden && !game.AtDoor)use.color=Paper;
@@ -367,7 +386,7 @@ namespace ClockOut
             if(game.Floor!=null)
             {
                 var f=game.Floor;
-                section.text="06   /   THE DETOUR";
+                section.text=Campaign.Number(8)+"   /   THE DETOUR";
                 objective.text=f.Goal;
                 callKey.gameObject.SetActive(playing);
                 call.text=game.LowMode?"STAND":"DOWN";
@@ -377,7 +396,7 @@ namespace ClockOut
             }
             if(game.Parking!=null)
             {
-                section.text="07    /    THE LAST EXIT";
+                section.text=Campaign.Number(11)+"    /    THE LAST EXIT";
                 objective.text=game.Parking.Objective;
                 callKey.gameObject.SetActive(true);
                 call.text=game.LowMode?"STAND":"DOWN";

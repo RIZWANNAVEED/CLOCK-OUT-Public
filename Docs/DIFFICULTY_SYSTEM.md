@@ -1,8 +1,10 @@
 # Campaign difficulty
 
-**[v29](PROJECT_STATUS.md)**
+**[v31](PROJECT_STATUS.md)**
 
-The booth scale is visual on every difficulty. Detection, interaction ranges, search order and checkpoint rules are unchanged.
+For chapter 04 see [No Way Down tuning](NO_WAY_DOWN.md#tuning). Its six settings cover PA starts, latch time, downpours, gust warning, grip time and breach lead. All three modes share the speaker order and four-second solution.
+
+The parking booth scale is visual on every difficulty. Detection, interaction ranges, search order and checkpoint rules are unchanged.
 
 New Game keeps the existing overwrite confirmation. Choose a card with touch or the arrow keys and Enter, then Confirm. Back returns to the title. Medium is preselected on every visit. The same picker follows Restart Story in the credits. Continue, Load Game and retries never ask for another choice.
 
@@ -27,9 +29,9 @@ Edit `Assets/Scripts/Difficulty.cs`. Columns below follow the argument order of 
 | Search memory | 0.65× | 1× | 1.50× |
 | Scripted pursuit reaction | 1.50× | 1× | 0.65× |
 | Attack preparation | 1.40× | 1× | 0.75× |
-| Overtime | 52.5 s, three straight rows | 35 s, original paths | 26.25 s, nested routes |
+| Overtime | 52.5 s, three straight rows | 35 s, original paths | Two randomized boards, 5 × 5 then 6 × 6, 26.25 s each |
 | Blind Spot | Named desk and retry help | Original register and code | Read the current night slip in A then B order, ignore expired day records |
-| Power Failure | Named desk after gate, 2.25 s turn | Manual search, 3 s | Neutral drawer text, 3.6 s turn |
+| Power Failure | Named box and key desks, 2.25 s turn | Supervisor clue and manual box key search, 3 s | Search for both the box and its key, 3.6 s turn |
 | Rescue cabinet travel per stroke | 1.33× | 1× | 0.83× |
 | Grille tolerance / switch sync | 1.4× / 4.2 s | 1× / 3 s | 0.75× / 2.25 s |
 | Sana presses / deadline | 3 / 10 s | 5 / 7.3 s | 7 / 6.8 s |
@@ -46,7 +48,7 @@ Edit `Assets/Scripts/Difficulty.cs`. Columns below follow the argument order of 
 | Base dodge prompt / collision radius | 21.6 m / 0.39 lane | 16 m / 0.50 lane | 12.8 m / 0.59 lane |
 | Wreck / break free / climb presses | 3 / 3 / 7 | 4 / 5 / 10 | 6 / 7 / 14 |
 | Break free / climb deadline | 6.3 s / 12 s | 4.5 s / 9 s | 4.1 s / 8 s |
-| Chapter 10 bedroom | 6 separate Open actions | 6 separate Open actions | 6 separate Open actions |
+| Chapter 11 bedroom | 6 separate Open actions | 6 separate Open actions | 6 separate Open actions |
 
 ## Storage
 

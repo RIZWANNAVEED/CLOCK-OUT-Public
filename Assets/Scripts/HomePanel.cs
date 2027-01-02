@@ -21,6 +21,7 @@ namespace ClockOut
         GUIStyle label;
         int remaining=-1;
         int swipeId=-1;
+        internal void CancelSwipe()=>swipeId=-1;
         Vector2 start;
         string distance;
         void Fit(HomeRun r)
@@ -258,7 +259,7 @@ namespace ClockOut
             {
                 case Beat.Blackout:case Beat.Wake:WreckShot(r,reduced);break;
                 case Beat.Wreck:
-                    Heading("09    /    THE RUN HOME",373);
+                    Heading(Campaign.Number(16)+"    /    THE RUN HOME",373);
                     Voice("They're outside. I need a distraction.");
                     Fade(1-a*1.6f);break;
                 case Beat.Phone:Phone();break;
@@ -293,7 +294,7 @@ namespace ClockOut
                 case Beat.Capture:Fade((a-1.48f)*1.3f);break;
                 case Beat.Retry:case Beat.Complete:
                     Fade(1);bool end=r.State==Beat.Complete;
-                    Text(new Rect(140,295,1160,118),end?"LEVEL 09 COMPLETE":"CAUGHT",61,end?Color.white:Red);
+                    Text(new Rect(140,295,1160,118),end?"LEVEL "+Campaign.Number(16)+" COMPLETE":"CAUGHT",61,end?Color.white:Red);
                     Key(4,end?"CONTINUE":"RETRY");break;
             }
             if(r.State!=Beat.Retry && r.State!=Beat.Complete)Key(5,"II");
